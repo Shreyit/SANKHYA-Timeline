@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 52" role="img" aria-labelledby="title">
+<title id="title">Vite 8, vanilla JavaScript, GSAP motion, Lenis scroll, and Three.js Sanku mascot</title>
+<g transform="translate(8 6)">
+<rect width="160" height="40" rx="5" fill="#1B4D32" stroke="#53634B"/>
+<text x="16" y="26" font-family="Arial,sans-serif" font-size="15" fill="#F4E7C3">Vite</text>
+<text x="144" y="26" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#FFD129">8</text>
+</g><g transform="translate(184 6)">
+<rect width="250" height="40" rx="5" fill="#1B4D32" stroke="#53634B"/>
+<text x="16" y="26" font-family="Arial,sans-serif" font-size="15" fill="#F4E7C3">JavaScript</text>
+<text x="234" y="26" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#FFD129">Vanilla</text>
+</g><g transform="translate(450 6)">
+<rect width="220" height="40" rx="5" fill="#1B4D32" stroke="#53634B"/>
+<text x="16" y="26" font-family="Arial,sans-serif" font-size="15" fill="#F4E7C3">GSAP</text>
+<text x="204" y="26" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#FFD129">Motion</text>
+</g><g transform="translate(686 6)">
+<rect width="210" height="40" rx="5" fill="#1B4D32" stroke="#53634B"/>
+<text x="16" y="26" font-family="Arial,sans-serif" font-size="15" fill="#F4E7C3">Lenis</text>
+<text x="194" y="26" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#FFD129">Scroll</text>
+</g><g transform="translate(912 6)">
+<rect width="240" height="40" rx="5" fill="#1B4D32" stroke="#53634B"/>
+<text x="16" y="26" font-family="Arial,sans-serif" font-size="15" fill="#F4E7C3">Three.js</text>
+<text x="224" y="26" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#FFD129">Sanku</text>
+</g>
+</svg>

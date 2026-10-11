@@ -1,186 +1,205 @@
-# SANKHYA '27 — TISS Mumbai
+<p align="center">
+  <img src=".github/readme/hero.svg" width="1200" alt="Sankhya 2027 — Cultural diversity. School of Analytics, TISS Mumbai." />
+</p>
 
-The cultural fest of the School of Analytics, Tata Institute of Social Sciences,
-Mumbai. A 2027 landing page themed **Cultural diversity** and a separate
-Sankhya recap archive.
+<h1 align="center">Many roots. One Sankhya.</h1>
 
-## Run
+<p align="center">
+  The annual cultural fest of the School of Analytics,<br />
+  Tata Institute of Social Sciences, Mumbai.
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> &nbsp; / &nbsp;
+  <a href="#the-experience">The experience</a> &nbsp; / &nbsp;
+  <a href="#edit-the-content">Edit content</a> &nbsp; / &nbsp;
+  <a href="design-kit/README.md">Design kit</a>
+</p>
+
+<p align="center">
+  <img src=".github/readme/stack.svg" width="900" alt="Vite 8, vanilla JavaScript, GSAP, Lenis and Three.js" />
+</p>
+
+A **2027 landing page** themed Cultural diversity, paired with a **2026 recap archive**.
+Indian pop-art colours, a scroll-driven filmstrip, a document library and Sanku,
+the floating festival guide, share a small, modular JavaScript application.
+
+## Quick start
+
+Use **Node.js 22.12 or newer**. The installed Vite 8 package also supports
+Node.js 20.19 and later within the 20.x release line.
 
 ```sh
 npm ci
 npm run dev
-npm run build       # both pages → dist/
-npm run preview
 ```
 
-Vite, vanilla JavaScript, GSAP/ScrollTrigger/SplitText and Lenis. Sanku is a
-lazy-loaded Three.js mascot. The Rive runtime loads only when a page uses it.
-Registration is a coming-soon CTA; a registration backend is not connected yet.
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Start the local Vite development server |
+| `npm run build` | Build both pages into `dist/` |
+| `npm run preview` | Preview the production build locally |
 
-## Brand
+Registration currently opens a coming-soon message. Enable it in
+[`src/data.js`](src/data.js) when the registration destination is ready.
 
-Indian pop-art: crimson, marigold, indigo, charcoal, warm sand and deep maroon.
-The hero uses slightly deeper crimson to keep cream body copy legible. The
-Recap uses forest-green accents on warm paper. Folk ornaments, paper
-grain and halftone details add character; readable grids and
-quiet information sections keep the site practical.
+> Keep original photos and reports in `public/`.
+> The build protects unrecognised files in `dist/` instead of silently deleting them.
 
-See `design-kit/10-THEME-INDIAN-POPART.md` for palette, typography, motif and
-motion rules. This direction overrides the design kit's one-accent defaults.
+## The experience
 
-The navbar, landing hero and footer use the supplied motif-free
-`SANKHYA Graffiti Comic Logo.png`, using its built-in transparency directly.
-The earlier `public/logo/sankhya-popart.svg` vector and its builder remain
-available for reference. The favicon is
-`public/logo/sankhya-popart-mark.svg`. Original supplied images and traced SVG
-remain in `public/logo/` for reference.
+| Page | What it contains |
+| :--- | :--- |
+| [Landing](index.html) | The 2027 cultural invitation, lineup placeholders, registration and committee contacts |
+| [Recap](recap.html) | The Circle of Life archive, event filmstrip, festival statistics and sustainability reports |
 
-To rebuild the wordmark, install Python's `fonttools` package and run:
+**Event snippets.** A gently waving, perforated filmstrip advances with desktop
+scroll. Phones, short screens and reduced motion use a native horizontal
+carousel. Only photographs appear inside the strip; event names, descriptions
+and results follow underneath. The scroll distance is bounded, and one
+photograph produces one frame.
 
-```sh
-npm run logo
-# Uses Georgia Bold from the macOS system font directory by default.
-# To provide that font on another system:
-python3 scripts/logo/build_popart.py --font /path/to/Georgia-Bold.ttf
-```
+**Sustainability records.** Three clickable covers open the verification
+statement, the GHG inventory report and the full sustainability report on
+LinkedIn. The two PDFs also have download links. A slim ISO 14064-3:2019 pill
+opens the official standard page.
 
-The font is outlined at build time and is never downloaded by site visitors.
-Normal Vite builds use the checked-in SVGs and do not require Python or fonts.
-The retired green wordmark and tracing scripts remain for reference.
+**Navigation and motion.** Tinted glass navigation pills, quiet text reveals
+and a forest-green page curtain use the existing GSAP and Lenis clock.
+Sanku's Three.js scene loads when the browser is idle; Rive loads only on pages
+that request it.
 
-## Graffiti site wordmark
+## Edit the content
 
-The navbar, landing hero and footer share the supplied
-`public/logo/SANKHYA Graffiti Comic Logo.png`. Its oversized S, sweeping
-headline, marigold print texture and indigo extrusion are retained. No decorative
-motifs or hover animation are added to the lettering.
+Most editable content lives in [`src/data.js`](src/data.js).
+Page headings and the report library live in the HTML page shells.
 
-The supplied PNG has built-in transparency and is displayed directly, without
-the older image's outline mask. CSS crops transparent canvas margins only.
-The artwork is preloaded and also works without JavaScript. The old PNG,
-outline mask, ornate layers and builders remain as unused references.
+| Update | Where to change it |
+| :--- | :--- |
+| Open registration | Set `fest.registrationOpen` and `fest.registerUrl` |
+| Add an archive photograph | Add responsive files to its event folder, then register `eventId`, URLs, dimensions and alt text in `recap.photos` |
+| Add an event result | Set the matching event's `result` text |
+| Add team contacts | Fill the `committee` names, emails and phone numbers |
+| Update sustainability documents | Update the covers and links in [`recap.html`](recap.html); keep source files in [the reports folder](public/reports/sankhya-2026/README.md) |
 
-## Cultural diversity assets and research
+All **16 scheduled events** have [their own folders](public/img/recap/events/README.md).
+Empty folders remain invisible until real photos are registered. The current
+fashion-show original is preserved in `re-vogue/`; the browser loads its
+960px or 1600px WebP copy instead of the 11 MB JPEG.
 
-`public/elements/motifs/shared/` and `public/elements/motifs/regional/` are ready
-for independently chosen artwork. `public/elements/textures/` is reserved for
-static material tiles. `catalog.json` records asset files, tradition/place,
-maker, source and credit; its lists are empty until the artwork is selected.
+<details>
+<summary><strong>Report library and verification scope</strong></summary>
 
-See [the asset guide](public/elements/README.md) and
-[regional art and texture research](design-kit/11-CULTURAL-DIVERSITY-RESEARCH.md).
-The research proposes paper grain, contained textile details and compact print
-patterns, with source links and a CSS recipe. No new regional motifs or textures
-are active yet.
+| Document | Destination |
+| :--- | :--- |
+| GHG verification statement | [4-page PDF](public/reports/sankhya-2026/ghg-verification-report.pdf) |
+| TISS X Sankhya GHG inventory | [39-page PDF](public/reports/sankhya-2026/ghg-inventory-report.pdf) |
+| Circle of Life sustainability report | [LinkedIn post](https://lnkd.in/p/duPw553P) |
 
-## Content and structure
+The featured **1.46 tCO2e reported inventory** was independently verified by
+Adyra ESG Technologies LLP with limited assurance under ISO 14064-3:2019.
+Attendee travel is excluded. The complete verification statement records
+the reporting boundary, observations and approval.
 
-`src/data.js` contains archive stats, days, events, committee contacts, cultural
-invitation cards and the registration configuration. The page shells contain
-hero copy and 2027 lineup placeholders.
+The site describes the inventory verification; it does not claim
+festival-wide ISO certification. PDF thumbnails are direct first-page
+renders, and the red LinkedIn cover is the supplied screenshot.
+PDFs are requested only when opened.
 
-- Open registration: set `fest.registrationOpen` and `fest.registerUrl`.
-- Add an archive photo: place responsive WebP copies in its folder under
-  `public/img/recap/events/`, then add `eventId`, URLs, dimensions and alt text
-  to `recap.photos`. The event's name, day and description appear below the film.
-  [The event folder guide](public/img/recap/events/README.md) lists all 16 folders.
-- Add a result: set an event's `result` text.
-- Add contacts: fill `committee` names, emails and phones.
+</details>
+
+## Architecture
+
+<p>
+  <img src=".github/readme/architecture.svg" width="1200" alt="Page shells initialize main.js, which wires shared modules; Vite builds both pages into dist." />
+</p>
 
 ```text
-index.html, recap.html       Page shells
-src/main.js                 Boot and module wiring
-src/data.js                 Editable content
-src/style.css               Tokens, responsive layout and print styling
-src/brand/motifs.js          Shared hand-drawn folk motif paths
-src/fx/motifField.js         Canvas spotlight; static when idle or on touch
-src/fx/motif-fields.js       Hero/footer motif mounting
-src/features/               Content renderer, nav, pointer effects, archive controls
-src/features/film-gallery.js Scroll-driven photo reel and native carousel controls
-src/core/                   Environment, GSAP, Lenis and section tracking
-src/motion/                 Scroll choreography, text reveals and a GSAP title curtain
-src/mascot/                 Sanku, section-aware tips and Three.js scene
-public/patterns/             Grain, rangoli linework and folk border SVGs
-public/elements/             Future regional motifs, textures and asset credits
-scripts/logo/build_graffiti.py Retired outline-mask builder for the earlier PNG
-scripts/logo/build_popart.py Vector wordmark builder
+index.html / recap.html    Page shells
+src/main.js                Application boot
+src/data.js                Editable festival and archive content
+src/style.css              Palette, layout, typography and responsive rules
+src/core/                  Environment, GSAP, Lenis and section tracking
+src/features/              Rendering, navigation, pointer effects and filmstrip
+src/motion/                Scroll choreography and page transitions
+src/brand/                 Shared SVG motif paths
+src/fx/                    Pointer-revealed motif fields
+src/mascot/                Sanku's scene and section-aware tips
+public/elements/           Motifs, textures, film assets and source credits
+public/img/recap/events/   Event photographs and responsive copies
+public/reports/            Report PDFs and first-page previews
+design-kit/                Brand direction and component notes
+.github/readme/            Self-contained README SVG artwork
 ```
 
-Reduced motion disables scroll choreography. The wordmark is static. The
-motif field remains static on touch, follows the pointer without animation for
-reduced-motion users, and pauses rendering when hidden or out of view. Mobile
-navigation supports Escape, contained keyboard focus and scroll locking. Internal
-page changes use a single forest-green GSAP title curtain (280ms cover, 680ms
-reveal), with a pre-paint handoff and a decorative loading line. The recap also
-has this entrance on a direct visit. A font-ready timeout keeps it from stalling;
-Sanku starts after the reveal. Anchors, external links and new-tab clicks retain
-native behaviour. Reduced motion skips the curtain, and Back/Forward clears it
-on restore. There are no smoke filters, animated blur or bounce on the recap mark.
+The two pages share the application bundle. Each feature checks for its
+own elements before initializing. This keeps page-specific behaviour in
+small modules rather than separate applications.
 
-`vite.config.js` refuses to erase unrecognised files in `dist/`. Put photos and
-other static content in `public/`, rather than hand-placing them in `dist/`.
+## Brand and artwork
 
-## Archive filmstrip
+**Crimson. Marigold. Indigo. Warm paper.** The landing page uses the supplied
+graffiti wordmark; the archive uses forest green and the owner's outlined
+recap reference, including its larger S and exact letter placement.
 
-Achievements includes the independently verified 2026 greenhouse gas inventory,
-with the supplied report statement in `public/reports/sankhya-2026/`.
-The feature states the ISO 14064-3:2019 limited assurance scope and credits
-Adyra ESG Technologies and Switch Climate Tech. It does not claim festival-wide
-ISO certification. Its markup is in `recap.html` and remains available without
-JavaScript.
+| Guide | Purpose |
+| :--- | :--- |
+| [Brand direction](design-kit/10-THEME-INDIAN-POPART.md) | Palette, type, navigation and motion rules |
+| [Cultural diversity research](design-kit/11-CULTURAL-DIVERSITY-RESEARCH.md) | Regional art references, attribution and texture ideas |
+| [Asset library](public/elements/README.md) | Shared motifs, future regional artwork, textures and credits |
+| [Filmstrip specification](design-kit/12-RECAP-FILMSTRIP.md) | Photo framing, scroll behaviour and accessibility |
 
-**Event snippets** is a simple, gently waving filmstrip with perforated edges.
-The strip contains photographs only. Event titles, categories, descriptions,
-results and photo controls live below it and follow the selected photograph.
-It replaces the separate event-card grid.
-Desktop scrolling advances the reel; mobile and reduced motion use a native
-horizontal carousel. Multiple photos enable arrow buttons and keyboard
-navigation. One actual photograph produces one frame, with no repetitions.
-The pin's scroll distance is bounded so the gallery does not become a long page.
+Regional motif and texture catalogs are prepared but remain empty until
+artwork is selected and credited. Existing generic folk-inspired decorations
+do not claim a specific regional provenance.
 
-All 16 scheduled events have folders in `public/img/recap/events/`. The fashion
-original and its responsive copies are in `re-vogue/`. Empty folders produce
-no frames until their photographs are registered in `recap.photos`.
+<details>
+<summary><strong>Wordmarks and SVG rebuilds</strong></summary>
 
-The original 11 MB photograph is retained. Responsive 960px and 1600px WebP
-copies (about 22 KB / 47 KB) are lazy-loaded by the browser. UI assets come from
-[Lucide on GitHub](https://github.com/lucide-icons/lucide), with their license
-included. The film frame uses native SVG and CSS; no carousel dependency or
-animation runtime is added. See [the component notes](design-kit/12-RECAP-FILMSTRIP.md).
+The landing hero, navbar and footer use the supplied
+`public/logo/SANKHYA Graffiti Comic Logo.png` with its native transparency.
+Only transparent canvas margins are cropped.
 
-## Recap wordmark and motion references
-
-The recap hero says **SANKHYA recap**. Its S is preserved from the original
-`public/img/Sankhya_white.svg`; ANKHYA uses Merienda Black (weight 900), outlined
-as SVG paths with a lower baseline, heavier brush strokes and tighter spacing.
-The recap hero mark is slightly smaller within its section. No display font
-is requested by visitors and the mark stays still. Regenerate it with:
+The recap SVG is derived from
+`scripts/logo/references/recap-wordmark-reference.png`.
+Subpixel vector contours preserve the larger S, outlined angular ANKHYA,
+and supplied placement. The source screenshot stays unchanged.
+No display font or raster wordmark is requested by the recap page.
 
 ```sh
+# Optional: rebuild the reference-derived recap SVG.
+python3 -m pip install Pillow
 python3 scripts/logo/build_recap.py
+
+# Refresh the README artwork after changing the wordmark.
+python3 scripts/build_readme_assets.py
 ```
 
-The resulting wordmark is `public/logo/sankhya-recap.svg`. The Merienda source
-and its SIL OFL license are bundled in `scripts/logo/fonts/`; the earlier
-Knewave font remains for reference. [Merienda source](https://github.com/etunni/merienda).
+Normal Vite builds use the checked-in assets and need no Python tooling.
+Retired fonts, their OFL licenses, earlier wordmarks and builders remain
+as references. The legacy pop-art vector can still be rebuilt with
+`npm run logo` after installing `fonttools`; it uses Georgia Bold from
+the macOS system font directory by default.
 
-The navigation uses translucent tinted glass, a static edge highlight and a
-single transform/opacity reflection sweep on hover or keyboard focus. The
-reflection is confined to each pill and disabled on touch and reduced motion.
-The larger TISS mark is 36px wide, with a 28px size on narrow phones.
+</details>
 
-Motion guidance reviewed for this implementation:
-- [GSAP motion skill](https://github.com/Hendo10X/gsap-skills/blob/main/SKILL.md)
-- [Official GSAP timelines](https://gsap.com/docs/v3/GSAP/Timeline/)
-- [Lenis GSAP integration](https://github.com/darkroomengineering/lenis#gsap-scrolltrigger)
+## Motion and accessibility
 
-The site's existing npm GSAP setup is retained; the skill's older CDN setup
-and licensing examples are not used. The curtain animates transform/opacity
-and coordinates with the existing Lenis clock.
+- Reduced motion disables scroll choreography and the page curtain.
+- The recap wordmark stays still; the filmstrip falls back to native scrolling.
+- Mobile navigation supports Escape, focus containment and scroll locking.
+- Same-page anchors, external links, downloads and new-tab clicks retain
+  native behaviour.
+- The mascot starts after the transition clears. A 350ms font-ready fallback
+  prevents the loading curtain from waiting indefinitely.
+- Large moving background ornaments and smoke filters are removed.
+  Small motif fields pause when settled, hidden or outside the viewport.
+- The README's SVG animations honour reduced motion and contain no scripts,
+  external fonts or embedded bitmaps.
 
-## Background performance
+Check layouts at **320, 375, 768, 1024, 1440 and 1920px**, alongside keyboard
+navigation, reduced motion and the no-JavaScript document links.
 
-Large background rangoli ornaments and their hover/parallax handlers have been
-removed from the hero, about, recap, CTA and loading screen. The recap's subtle
-green wash is static. Existing small generic hover motif fields remain, along
-with the transition's small motif band. The old logo sprite runtime is removed.
+<p align="center">
+  <sub>School of Analytics · Tata Institute of Social Sciences, Mumbai</sub>
+</p>

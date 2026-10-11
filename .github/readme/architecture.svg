@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 176" role="img" aria-labelledby="title desc">
+<title id="title">Application architecture</title>
+<desc id="desc">The two page shells boot main.js, which initializes shared feature, motion and brand modules. Vite outputs both pages into dist.</desc>
+<style>.connector{animation:pulse 4s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.connector{animation:none;opacity:1}}</style>
+<rect width="1200" height="176" rx="8" fill="#F0EAD3"/>
+<g transform="translate(28 44)">
+<rect width="260" height="96" rx="6" fill="#F4E7C3" stroke="#1B4D32" stroke-opacity=".25"/>
+<text x="20" y="36" font-family="Arial,sans-serif" font-size="19" fill="#1B4D32">Page shells</text>
+<text x="20" y="66" font-family="Arial,sans-serif" font-size="13" fill="#53634B">index.html / recap.html</text>
+</g><path class="connector" d="M296 92h18m-5-5 5 5-5 5" fill="none" stroke="#236942" stroke-width="2"/><g transform="translate(322 44)">
+<rect width="260" height="96" rx="6" fill="#F4E7C3" stroke="#1B4D32" stroke-opacity=".25"/>
+<text x="20" y="36" font-family="Arial,sans-serif" font-size="19" fill="#1B4D32">Application boot</text>
+<text x="20" y="66" font-family="Arial,sans-serif" font-size="13" fill="#53634B">src/main.js</text>
+</g><path class="connector" d="M590 92h18m-5-5 5 5-5 5" fill="none" stroke="#236942" stroke-width="2"/><g transform="translate(616 44)">
+<rect width="260" height="96" rx="6" fill="#F4E7C3" stroke="#1B4D32" stroke-opacity=".25"/>
+<text x="20" y="36" font-family="Arial,sans-serif" font-size="19" fill="#1B4D32">Shared modules</text>
+<text x="20" y="66" font-family="Arial,sans-serif" font-size="13" fill="#53634B">features / motion / brand</text>
+</g><path class="connector" d="M884 92h18m-5-5 5 5-5 5" fill="none" stroke="#236942" stroke-width="2"/><g transform="translate(910 44)">
+<rect width="260" height="96" rx="6" fill="#F4E7C3" stroke="#1B4D32" stroke-opacity=".25"/>
+<text x="20" y="36" font-family="Arial,sans-serif" font-size="19" fill="#1B4D32">Production build</text>
+<text x="20" y="66" font-family="Arial,sans-serif" font-size="13" fill="#53634B">dist / both pages</text>
+</g>
+</svg>

@@ -38,19 +38,21 @@ on hovering. Retain mask reveals, quiet fade-ups and a scrolling cultural band.
 
 Small sand text on poster crimson has a 4.67:1 contrast ratio; sand on indigo
 has 6.42:1. The brighter primary red remains available for decorative accents.
-Interactive targets are at least 44px. Check 320, 375, 768, 1024, 1440 and 1920px.
+Navigation and film controls retain 44px targets. The compact ISO link is a
+28px pill. Check 320, 375, 768, 1024, 1440 and 1920px.
 
 The 2026 archive has its own forest-green accents (`--p-green: #236942`,
-`--p-green-dark: #1B4D32`) on warm paper, including headings, tabs, filters,
+`--p-green-dark: #1B4D32`) on warm paper, including headings, film controls,
 focus rings and cursor. The landing-page indigo remains part of the pop-art brand.
 
 Between documents, use a forest-green GSAP title curtain: a single solid
-composited panel, the brush SANKHYA mark, a recap/home caption and a thin
+composited panel, the outlined SANKHYA mark, a recap/home caption and a thin
 loading cue. Departure lasts 280ms; arrival clears in 680ms. No SVG turbulence,
 animated blur, full-screen filters or elastic easing. The original S remains
-static on hover. ANKHYA uses outlined Merienda Black at weight 900, with brush
-terminals and a lower baseline beside the S. Tighter spacing and a 92% hero
-width keep the recap wordmark compact; the original S contours remain intact.
+static on hover. The recap wordmark matches the owner's supplied reference:
+a larger S with outlined angular ANKHYA, including the reference's placement
+and spacing. The builder traces antialiased subpixel contours into native SVG
+paths. A 92% hero width keeps the mark within the page; no display font loads.
 
 The recap also shows this entrance on a direct visit. Begin the page's quiet
 intro under the curtain and defer the mascot until it clears. Fonts must never

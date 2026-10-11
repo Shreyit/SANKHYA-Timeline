@@ -78,7 +78,7 @@ export const SECTIONS = [
   },
   {
     key: 'achievements', selector: '.achievements', label: 'Achievements', mood: 'proud',
-    tips: ['Our 2026 greenhouse gas inventory was independently verified with limited assurance under ISO 14064-3:2019.', 'Open the statement to read the verification scope and technical support credits.'],
+    tips: ['Our 2026 greenhouse gas inventory was independently verified with limited assurance under ISO 14064-3:2019.', 'The document covers open the verification PDF, GHG inventory PDF and full sustainability report on LinkedIn.'],
   },
   // ── both ─────────────────────────────────────────────
   {
