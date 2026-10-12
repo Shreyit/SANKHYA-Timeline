@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="lt ld">
+<title id="lt">Three locks</title>
+<desc id="ld">Every rule is enforced three times: in the browser form, in the Edge Function, and by Postgres constraints, so a bad application can never be stored even if someone skips the website.</desc>
+<style>@media(prefers-reduced-motion:reduce){.token{display:none}}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1E1412"/></marker></defs>
+<rect width="1200" height="300" rx="10" fill="#F4E7C3"/>
+<text x="70" y="40" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#685047">EVERY APPLICATION PASSES THE SAME RULES THREE TIMES</text>
+<g>
+<rect x="76" y="66" width="300" height="120" rx="14" fill="#1E1412"/>
+<rect x="70" y="60" width="300" height="120" rx="14" fill="#FFD129" stroke="#1E1412" stroke-width="2.5"/>
+<text x="90" y="90" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#1E1412" opacity=".7">LOCK 1 · BROWSER</text>
+<text x="90" y="118" font-family="Georgia,serif" font-size="23" fill="#1E1412">The form</text><text x="90" y="142" font-family="Arial,sans-serif" font-size="14" fill="#1E1412" opacity=".78">instant hints while typing</text>
+</g><g>
+<rect x="456" y="66" width="300" height="120" rx="14" fill="#1E1412"/>
+<rect x="450" y="60" width="300" height="120" rx="14" fill="#E61E25" stroke="#1E1412" stroke-width="2.5"/>
+<text x="470" y="90" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#FFF3D5" opacity=".7">LOCK 2 · EDGE FUNCTION</text>
+<text x="470" y="118" font-family="Georgia,serif" font-size="23" fill="#FFF3D5">The server</text><text x="470" y="142" font-family="Arial,sans-serif" font-size="14" fill="#FFF3D5" opacity=".78">same rules again · 422 reply</text>
+</g><g>
+<rect x="836" y="66" width="300" height="120" rx="14" fill="#1E1412"/>
+<rect x="830" y="60" width="300" height="120" rx="14" fill="#236942" stroke="#1E1412" stroke-width="2.5"/>
+<text x="850" y="90" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#FFF3D5" opacity=".7">LOCK 3 · POSTGRES</text>
+<text x="850" y="118" font-family="Georgia,serif" font-size="23" fill="#FFF3D5">The table</text><text x="850" y="142" font-family="Arial,sans-serif" font-size="14" fill="#FFF3D5" opacity=".78">CHECK + UNIQUE constraints</text>
+</g>
+<path id="l1" d="M376 120 H442" fill="none" stroke="#1E1412" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="0" y="0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#1E1412"></text>
+<g class="token"><circle r="9" fill="#FFD129" stroke="#1E1412" stroke-width="2.5" opacity="0">
+<animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.033;0.144;1"><mpath href="#l1"/></animateMotion>
+<animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.032;0.033;0.144;0.145;1"/>
+</circle></g>
+<path id="l2" d="M756 120 H822" fill="none" stroke="#1E1412" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="0" y="0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#1E1412"></text>
+<g class="token"><circle r="9" fill="#FFD129" stroke="#1E1412" stroke-width="2.5" opacity="0">
+<animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.167;0.278;1"><mpath href="#l2"/></animateMotion>
+<animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.166;0.167;0.278;0.279;1"/>
+</circle></g>
+<g class="token"><circle cx="1110" cy="120" r="0" fill="#FFD129" stroke="#1E1412" stroke-width="2.5">
+<animate attributeName="r" dur="9s" repeatCount="indefinite" values="0;0;12;12;0" keyTimes="0;.3;.33;.6;.62"/></circle></g>
+<g><rect x="70" y="236" width="128" height="34" rx="17" fill="#FFF8E7" stroke="#1E1412" stroke-width="2"/><text x="134" y="258" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#1E1412">TISS email only</text></g><g><rect x="210.0" y="236" width="166" height="34" rx="17" fill="#FFF8E7" stroke="#1E1412" stroke-width="2"/><text x="293" y="258" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#1E1412">course ↔ batch match</text></g><g><rect x="388.0" y="236" width="181" height="34" rx="17" fill="#FFF8E7" stroke="#1E1412" stroke-width="2"/><text x="479" y="258" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#1E1412">Finance: BSASS 2024-28</text></g><g><rect x="581.2" y="236" width="227" height="34" rx="17" fill="#FFF8E7" stroke="#1E1412" stroke-width="2"/><text x="695" y="258" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#1E1412">2nd committee: BSASS 2024-28</text></g><g><rect x="820.0" y="236" width="234" height="34" rx="17" fill="#FFF8E7" stroke="#1E1412" stroke-width="2"/><text x="937" y="258" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#1E1412">no duplicate email / WhatsApp</text></g>
+</svg>

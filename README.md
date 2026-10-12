@@ -12,17 +12,24 @@
 <p align="center">
   <a href="#quick-start">Quick start</a> &nbsp; / &nbsp;
   <a href="#the-experience">The experience</a> &nbsp; / &nbsp;
+  <a href="#volunteer-registration-supabase">Registration backend</a> &nbsp; / &nbsp;
   <a href="#edit-the-content">Edit content</a> &nbsp; / &nbsp;
   <a href="design-kit/README.md">Design kit</a>
 </p>
 
 <p align="center">
-  <img src=".github/readme/stack.svg" width="900" alt="Vite 8, vanilla JavaScript, GSAP, Lenis and Three.js" />
+  <img src=".github/readme/stack.svg" width="900" alt="Vite 8, vanilla JavaScript, GSAP, Lenis, Supabase and Vercel" />
 </p>
 
-A **2027 landing page** themed Cultural diversity, paired with a **2026 recap archive**.
-Indian pop-art colours, a scroll-driven filmstrip, a document library and Sanku,
-the floating festival guide, share a small, modular JavaScript application.
+A **2027 landing page** themed Cultural diversity, a **volunteer drive** and a
+**2026 recap archive**. Indian folk pop-art stickers, a scroll-driven filmstrip,
+a document library and Sanku, the floating festival guide, share a small,
+modular JavaScript application. Volunteer applications are stored in
+**Supabase** and confirmed by email; the site itself is static and hosted on
+**Vercel**.
+
+Live: **[sankhya-timeline.vercel.app](https://sankhya-timeline.vercel.app)** ·
+volunteer drive: **[/volunteer.html](https://sankhya-timeline.vercel.app/volunteer.html)**
 
 ## Quick start
 
@@ -37,11 +44,13 @@ npm run dev
 | Command | Purpose |
 | :--- | :--- |
 | `npm run dev` | Start the local Vite development server |
-| `npm run build` | Build both pages into `dist/` |
+| `npm run build` | Build all three pages into `dist/` |
 | `npm run preview` | Preview the production build locally |
 
-Registration currently opens a coming-soon message. Enable it in
-[`src/data.js`](src/data.js) when the registration destination is ready.
+The Register buttons open the volunteer drive (`fest.registerUrl` in
+[`src/data.js`](src/data.js)). The form sends applications to the address in
+[`.env.production`](.env.production); for local work, copy
+[`.env.example`](.env.example) to `.env.local`.
 
 > Keep original photos and reports in `public/`.
 > The build protects unrecognised files in `dist/` instead of silently deleting them.
@@ -50,7 +59,8 @@ Registration currently opens a coming-soon message. Enable it in
 
 | Page | What it contains |
 | :--- | :--- |
-| [Landing](index.html) | The 2027 cultural invitation, lineup placeholders, registration and committee contacts |
+| [Landing](index.html) | The 2027 cultural invitation, the two-day events list (tentative), and the convenors' contacts |
+| [Volunteer](volunteer.html) | The volunteer drive for BSASS and MSc Analytics: a six-step form, nine committee tiles and a live application card |
 | [Recap](recap.html) | The Circle of Life archive, event filmstrip, festival statistics and sustainability reports |
 
 **Event snippets.** A gently waving, perforated filmstrip advances with desktop
@@ -64,10 +74,11 @@ statement, the GHG inventory report and the full sustainability report on
 LinkedIn. The two PDFs also have download links. A slim ISO 14064-3:2019 pill
 opens the official standard page.
 
-**Navigation and motion.** Tinted glass navigation pills, quiet text reveals
-and a forest-green page curtain use the existing GSAP and Lenis clock.
-Sanku's Three.js scene loads when the browser is idle; Rive loads only on pages
-that request it.
+**Navigation and motion.** Paper-sticker navigation pills, quiet text reveals
+and two page curtains (a red mela panel with folk stickers, and the recap's
+forest green) run on the shared GSAP and Lenis clock. Sanku is a folk-art
+sticker that becomes a different animal or character in each section, with
+tips that follow you. Rive loads only on pages that request it.
 
 ## Edit the content
 
@@ -108,31 +119,106 @@ PDFs are requested only when opened.
 
 </details>
 
+## Volunteer registration (Supabase)
+
+<p>
+  <img src=".github/readme/registration-flow.svg" width="1200" alt="The volunteer page loads from Vercel; the browser posts to a Supabase Edge Function, which saves to Postgres, replies, and emails a confirmation through Gmail. A GitHub Action pings it every three days. Convenors read the table in the Supabase dashboard." />
+</p>
+
+There is **no server of our own**. The website is static files on Vercel. The
+only backend is one **Supabase Edge Function** and one **Postgres table**.
+Both are always on, so an application is saved in about a second.
+
+1. **Load.** Vercel serves `volunteer.html` and its JavaScript.
+2. **Send.** The form POSTs the application as JSON to the function
+   (`VITE_VOLUNTEER_URL`, baked in at build time from `.env.production`).
+3. **Save.** The function checks every rule, then inserts the row with the
+   service-role key. That key exists only inside Supabase, never in the browser.
+4. **Reply.** It answers `201` at once, and the page shows the stamp. Errors come
+   back as a plain sentence: `422` for a rule, `409` for a duplicate.
+5. **Email.** After replying, it sends the folk-art confirmation over Gmail SMTP
+   and records `email_sent` / `email_error` on the row.
+6. **Read.** Convenors open **Table Editor → volunteers** (or the
+   `volunteer_counts` view) and use **Export → CSV**.
+
+A [GitHub Action](.github/workflows/keep-supabase-awake.yml) calls
+`?ping=1` every three days. The call reads the table and saves nothing; it
+stops the free project from pausing after seven quiet days.
+
+<p>
+  <img src=".github/readme/three-locks.svg" width="1200" alt="Every rule is enforced three times: in the browser form, in the Edge Function, and by Postgres constraints." />
+</p>
+
+### The rules
+
+| Rule | Detail |
+| :--- | :--- |
+| Who can apply | BS Analytics & Sustainability Studies (BSASS) and MSc Analytics only |
+| Email | `@stud.tiss.ac.in` or `@tiss.edu`, picked from a menu |
+| Batches | BSASS: 2023-27, 2024-28, 2025-29, 2026-30 · MSc: 2025-27, 2026-28 |
+| Committees | Logistics, PR & Sponsorship, Finance, Design, Digital Media, Sustainability, Decor, Stalls, Stage & Anchoring |
+| Finance | BSASS 2024-28 only |
+| Second committee | BSASS 2024-28 may pick one or two (`committee`, `committee_2`); everyone else picks one |
+| Duplicates | One application per email and per WhatsApp number |
+
+### Where it lives
+
+| Piece | File | Where it runs |
+| :--- | :--- | :--- |
+| Form, live card, client checks | [`src/features/volunteer.js`](src/features/volunteer.js) | Browser |
+| Courses, batches, committees | [`src/features/volunteer-options.js`](src/features/volunteer-options.js) | Browser |
+| Validation, insert, email | [`supabase/functions/volunteer/index.ts`](supabase/functions/volunteer/index.ts) | Supabase Edge Function `quick-function` |
+| Table, constraints, view | [`supabase/migrations/`](supabase/migrations/) | Supabase Postgres |
+| Email artwork | [`public/email/`](public/email/) | Served by Vercel |
+| Keep-alive | [`.github/workflows/keep-supabase-awake.yml`](.github/workflows/keep-supabase-awake.yml) | GitHub Actions |
+
+**Secrets** live only in Supabase (**Edge Functions → Secrets**):
+`SMTP_USER`, `SMTP_PASS` (a Gmail app password), and optionally
+`ALLOWED_ORIGINS`, `MAIL_REPLY_TO`, `SITE_URL` and `VOLUNTEERS_OPEN`.
+Never commit them. The function address in `.env.production` is public by
+design.
+
+### Everyday tasks
+
+| Task | How |
+| :--- | :--- |
+| See applications | Supabase → Table Editor → `volunteers`; counts in `volunteer_counts` |
+| Download a list | Table Editor → Export → CSV |
+| Mark people | Edit the `status` column: `applied`, `selected`, `waitlisted`, `withdrawn` |
+| Close the drive | Add the secret `VOLUNTEERS_OPEN` = `false`; the form shows "closed". Delete it to reopen |
+| Change the function | Edit `index.ts`, then paste it into Edge Functions → quick-function → Code → **Deploy updates**. Keep **Verify JWT** off |
+| Change the table | Add a new file in `supabase/migrations/` and run it in the SQL Editor |
+| Add or rename a committee | Change all three: `volunteer-options.js`, `COMMITTEES` in `index.ts`, and the CHECK lists in SQL. Then add `public/email/c-<id>.png` |
+
+Set-up from scratch is in [`supabase/README.md`](supabase/README.md).
+
 ## Architecture
 
 <p>
-  <img src=".github/readme/architecture.svg" width="1200" alt="Page shells initialize main.js, which wires shared modules; Vite builds both pages into dist." />
+  <img src=".github/readme/architecture.svg" width="1200" alt="Page shells initialize main.js, which wires shared modules; Vite builds all three pages into dist." />
 </p>
 
 ```text
-index.html / recap.html    Page shells
+index.html / recap.html / volunteer.html   Page shells
 src/main.js                Application boot
-src/data.js                Editable festival and archive content
+src/data.js                Editable festival, events, contacts and archive content
 src/style.css              Palette, layout, typography and responsive rules
 src/core/                  Environment, GSAP, Lenis and section tracking
-src/features/              Rendering, navigation, pointer effects and filmstrip
+src/features/              Rendering, navigation, filmstrip and the volunteer form
 src/motion/                Scroll choreography and page transitions
-src/brand/                 Shared SVG motif paths
-src/fx/                    Pointer-revealed motif fields
-src/mascot/                Sanku's scene and section-aware tips
-public/elements/           Motifs, textures, film assets and source credits
+src/brand/                 Folk artifact stickers (SVG) and ornament glyphs
+src/fx/                    Sticker animations and the pointer-revealed artifact field
+src/mascot/                Sanku, the sticker guide, and its section tips
+supabase/                  Edge Function, SQL migrations and set-up guide
+public/email/              Confirmation email artwork (PNG/JPG)
 public/img/recap/events/   Event photographs and responsive copies
 public/reports/            Report PDFs and first-page previews
 design-kit/                Brand direction and component notes
 .github/readme/            Self-contained README SVG artwork
+.github/workflows/         Supabase keep-alive ping
 ```
 
-The two pages share the application bundle. Each feature checks for its
+The three pages share the application bundle. Each feature checks for its
 own elements before initializing. This keeps page-specific behaviour in
 small modules rather than separate applications.
 

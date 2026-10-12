@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="ft fd">
+<title id="ft">How a volunteer application travels</title>
+<desc id="fd">The volunteer page loads from Vercel. The browser posts the application to a Supabase Edge Function, which checks it, saves it in Postgres, replies at once, then emails a confirmation through Gmail. A GitHub Action pings the function every three days so the free project never pauses. Convenors read the table in the Supabase dashboard.</desc>
+<style>@media(prefers-reduced-motion:reduce){.token{display:none}}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1E1412"/></marker>
+<pattern id="fdots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#1E1412" opacity=".08"/></pattern></defs>
+<rect width="1200" height="640" rx="10" fill="#F4E7C3"/><rect width="1200" height="640" rx="10" fill="url(#fdots)"/>
+<g>
+<rect x="46" y="46" width="290" height="120" rx="14" fill="#1E1412"/>
+<rect x="40" y="40" width="290" height="120" rx="14" fill="#FFF8E7" stroke="#1E1412" stroke-width="2.5"/>
+<text x="60" y="70" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#1E1412" opacity=".7">HOSTING · VERCEL</text>
+<text x="60" y="98" font-family="Georgia,serif" font-size="23" fill="#1E1412">Static website</text><text x="60" y="122" font-family="Arial,sans-serif" font-size="14" fill="#1E1412" opacity=".78">index · recap · volunteer.html</text><text x="60" y="142" font-family="Arial,sans-serif" font-size="14" fill="#1E1412" opacity=".78">rebuilt on every push to main</text>
+</g>
+<g>
+<rect x="446" y="46" width="320" height="120" rx="14" fill="#1E1412"/>
+<rect x="440" y="40" width="320" height="120" rx="14" fill="#FFF8E7" stroke="#1E1412" stroke-width="2.5"/>
+<text x="460" y="70" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#1E1412" opacity=".7">GITHUB ACTIONS</text>
+<text x="460" y="98" font-family="Georgia,serif" font-size="23" fill="#1E1412">Keep-alive ping</text><text x="460" y="122" font-family="Arial,sans-serif" font-size="14" fill="#1E1412" opacity=".78">every 3 days: GET ?ping=1</text><text x="460" y="142" font-family="Arial,sans-serif" font-size="14" fill="#1E1412" opacity=".78">touches the table, saves nothing</text>
+</g>
+<g>
+<rect x="46" y="266" width="290" height="120" rx="14" fill="#1E1412"/>
+<rect x="40" y="260" width="290" height="120" rx="14" fill="#FFD129" stroke="#1E1412" stroke-width="2.5"/>
+<text x="60" y="290" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#1E1412" opacity=".7">BROWSER · PHONE</text>
+<text x="60" y="318" font-family="Georgia,serif" font-size="23" fill="#1E1412">Volunteer form</text><text x="60" y="342" font-family="Arial,sans-serif" font-size="14" fill="#1E1412" opacity=".78">checks every field as you type</text><text x="60" y="362" font-family="Arial,sans-serif" font-size="14" fill="#1E1412" opacity=".78">shows errors from the server</text>
+</g>
+<g>
+<rect x="446" y="266" width="320" height="120" rx="14" fill="#1E1412"/>
+<rect x="440" y="260" width="320" height="120" rx="14" fill="#E61E25" stroke="#1E1412" stroke-width="2.5"/>
+<text x="460" y="290" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#FFF3D5" opacity=".7">SUPABASE · EDGE FUNCTION</text>
+<text x="460" y="318" font-family="Georgia,serif" font-size="23" fill="#FFF3D5">quick-function</text><text x="460" y="342" font-family="Arial,sans-serif" font-size="14" fill="#FFF3D5" opacity=".78">validates · blocks duplicates</text><text x="460" y="362" font-family="Arial,sans-serif" font-size="14" fill="#FFF3D5" opacity=".78">replies, then sends the email</text>
+</g>
+<g>
+<rect x="876" y="266" width="290" height="120" rx="14" fill="#1E1412"/>
+<rect x="870" y="260" width="290" height="120" rx="14" fill="#FFF8E7" stroke="#1E1412" stroke-width="2.5"/>
+<text x="890" y="290" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#1E1412" opacity=".7">SUPABASE · POSTGRES</text>
+<text x="890" y="318" font-family="Georgia,serif" font-size="23" fill="#1E1412">volunteers table</text><text x="890" y="342" font-family="Arial,sans-serif" font-size="14" fill="#1E1412" opacity=".78">CHECK rules · row level security</text><text x="890" y="362" font-family="Arial,sans-serif" font-size="14" fill="#1E1412" opacity=".78">view: volunteer_counts</text>
+</g>
+<g>
+<rect x="446" y="486" width="320" height="120" rx="14" fill="#1E1412"/>
+<rect x="440" y="480" width="320" height="120" rx="14" fill="#FFF8E7" stroke="#1E1412" stroke-width="2.5"/>
+<text x="460" y="510" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#1E1412" opacity=".7">GMAIL SMTP</text>
+<text x="460" y="538" font-family="Georgia,serif" font-size="23" fill="#1E1412">Confirmation email</text><text x="460" y="562" font-family="Arial,sans-serif" font-size="14" fill="#1E1412" opacity=".78">folk-art letter, both choices</text><text x="460" y="582" font-family="Arial,sans-serif" font-size="14" fill="#1E1412" opacity=".78">status saved in email_sent</text>
+</g>
+<g>
+<rect x="46" y="486" width="290" height="120" rx="14" fill="#1E1412"/>
+<rect x="40" y="480" width="290" height="120" rx="14" fill="#FFF8E7" stroke="#1E1412" stroke-width="2.5"/>
+<text x="60" y="510" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#1E1412" opacity=".7">TISS INBOX</text>
+<text x="60" y="538" font-family="Georgia,serif" font-size="23" fill="#1E1412">Applicant</text><text x="60" y="562" font-family="Arial,sans-serif" font-size="14" fill="#1E1412" opacity=".78">@stud.tiss.ac.in / @tiss.edu</text>
+</g>
+<g>
+<rect x="876" y="486" width="290" height="120" rx="14" fill="#1E1412"/>
+<rect x="870" y="480" width="290" height="120" rx="14" fill="#236942" stroke="#1E1412" stroke-width="2.5"/>
+<text x="890" y="510" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#FFF3D5" opacity=".7">CONVENORS</text>
+<text x="890" y="538" font-family="Georgia,serif" font-size="23" fill="#FFF3D5">Dashboard</text><text x="890" y="562" font-family="Arial,sans-serif" font-size="14" fill="#FFF3D5" opacity=".78">Table Editor · Export CSV</text><text x="890" y="582" font-family="Arial,sans-serif" font-size="14" fill="#FFF3D5" opacity=".78">status: selected / waitlisted</text>
+</g>
+<path id="w1" d="M185 166 V252" fill="none" stroke="#1E1412" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="196" y="214" text-anchor="start" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#1E1412">1 · loads the page</text>
+<g class="token"><circle r="9" fill="#FFD129" stroke="#1E1412" stroke-width="2.5" opacity="0">
+<animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.000;0.111;1"><mpath href="#w1"/></animateMotion>
+<animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.000;0.000;0.111;0.112;1"/>
+</circle></g>
+<path id="w2" d="M336 306 H432" fill="none" stroke="#1E1412" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="384" y="296" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#1E1412">2 · POST</text>
+<g class="token"><circle r="9" fill="#FFD129" stroke="#1E1412" stroke-width="2.5" opacity="0">
+<animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.133;0.244;1"><mpath href="#w2"/></animateMotion>
+<animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.132;0.133;0.244;0.245;1"/>
+</circle></g>
+<path id="w3" d="M766 306 H862" fill="none" stroke="#1E1412" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="814" y="296" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#1E1412">3 · insert</text>
+<g class="token"><circle r="9" fill="#FFD129" stroke="#1E1412" stroke-width="2.5" opacity="0">
+<animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.267;0.378;1"><mpath href="#w3"/></animateMotion>
+<animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.266;0.267;0.378;0.379;1"/>
+</circle></g>
+<path id="w4" d="M432 346 H340" fill="none" stroke="#236942" stroke-width="2.5" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+<text x="386" y="368" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#236942">4 · 201 ✓</text>
+<g class="token"><circle r="9" fill="#FFD129" stroke="#1E1412" stroke-width="2.5" opacity="0">
+<animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.400;0.489;1"><mpath href="#w4"/></animateMotion>
+<animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.399;0.400;0.489;0.490;1"/>
+</circle></g>
+<path id="w5" d="M600 386 V472" fill="none" stroke="#1E1412" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="612" y="434" text-anchor="start" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#1E1412">5 · email (background)</text>
+<g class="token"><circle r="9" fill="#FFD129" stroke="#1E1412" stroke-width="2.5" opacity="0">
+<animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.511;0.622;1"><mpath href="#w5"/></animateMotion>
+<animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.510;0.511;0.622;0.623;1"/>
+</circle></g>
+<path id="w6" d="M432 540 H340" fill="none" stroke="#1E1412" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="386" y="530" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#1E1412">6 · arrives</text>
+<g class="token"><circle r="9" fill="#FFD129" stroke="#1E1412" stroke-width="2.5" opacity="0">
+<animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.644;0.733;1"><mpath href="#w6"/></animateMotion>
+<animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.643;0.644;0.733;0.734;1"/>
+</circle></g>
+<path id="w7" d="M1015 474 V388" fill="none" stroke="#236942" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1027" y="434" text-anchor="start" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#236942">reads · exports</text>
+<g class="token"><circle r="9" fill="#FFD129" stroke="#1E1412" stroke-width="2.5" opacity="0">
+<animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.756;0.844;1"><mpath href="#w7"/></animateMotion>
+<animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.755;0.756;0.844;0.845;1"/>
+</circle></g>
+<path id="w8" d="M600 166 V252" fill="none" stroke="#685047" stroke-width="2.5" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+<text x="612" y="214" text-anchor="start" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#685047">every 3 days</text>
+<g class="token"><circle r="9" fill="#FFD129" stroke="#1E1412" stroke-width="2.5" opacity="0">
+<animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.867;0.978;1"><mpath href="#w8"/></animateMotion>
+<animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.866;0.867;0.978;0.979;1"/>
+</circle></g>
+</svg>
