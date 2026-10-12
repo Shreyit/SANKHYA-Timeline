@@ -27,6 +27,11 @@ export const COMMITTEES = [
     text: 'Marigold torans, rangoli, lights and stage dressing. You turn the campus into a mela.' },
   { id: 'stalls', label: 'Stalls', artifact: 'chai', hindi: 'हाट',
     text: 'Food, craft and game stalls — vendors, layout and the buzz of the mela ground. You run the bazaar.' },
+  { id: 'stage', label: 'Stage & Anchoring', artifact: 'kathakali', hindi: 'रंगमंच',
+    text: 'Performances, rehearsals, the run of show and the anchors who host it all. You keep the stage alive.' },
 ];
+
+// BSASS 2024-28 may pick a second committee; everyone else picks one
+export const maxCommittees = (course, batch) => (course === 'bs-ass' && batch === '2024-28' ? 2 : 1);
 
 export const committeeAllowed = (c, course, batch) => !c.only || (c.only.course === course && c.only.batch === batch);

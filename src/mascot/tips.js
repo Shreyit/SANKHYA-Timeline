@@ -77,7 +77,7 @@ export const SECTIONS = [
   // ── volunteer page ───────────────────────────────────
   {
     key: 'vol-hero', artifact: 'kathakali', selector: '.vol-hero', label: 'Volunteer', mood: 'excited',
-    tips: ['Volunteering is open to BS Analytics & Sustainability Studies and MSc Analytics students.', 'You pick one committee. Choose the one you can give the most time to.'],
+    tips: ['Volunteering is open to BS Analytics & Sustainability Studies and MSc Analytics students.', 'You pick one committee (BSASS 2024-28 can pick two). Choose the one you can give the most time to.'],
     cta: { label: 'Start the form', href: '#apply' },
   },
   {

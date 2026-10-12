@@ -6,7 +6,7 @@ import { gsap } from '../core/gsap.js';
 import { $, $$, reduce, esc } from '../core/env.js';
 import { glyphSvg, artifactSvg, ARTIFACT_NAMES } from '../brand/artifacts.js';
 import { activateSticker } from '../fx/artifacts.js';
-import { COURSES, COMMITTEES, EMAIL_DOMAINS, committeeAllowed } from './volunteer-options.js';
+import { COURSES, COMMITTEES, EMAIL_DOMAINS, committeeAllowed, maxCommittees } from './volunteer-options.js';
 
 // The Supabase Edge Function that stores applications and emails a confirmation
 // (supabase/functions/volunteer). Set VITE_VOLUNTEER_URL in .env.local and on Vercel.
@@ -14,7 +14,8 @@ const ENDPOINT = import.meta.env.VITE_VOLUNTEER_URL || '';
 
 /* ── The form ── */
 function initForm(form) {
-  const state = { course: null, batch: null, committee: null };
+  // committees: picked ids in order (1st choice first); BSASS 2024-28 may pick two
+  const state = { course: null, batch: null, committees: [] };
   const domainSel = $('[data-domains]', form);
   domainSel.innerHTML = EMAIL_DOMAINS.map((d) => `<option value="${d}">@${d}</option>`).join('');
 
@@ -26,7 +27,7 @@ function initForm(form) {
 
   $('[data-vcoms]', form).innerHTML = COMMITTEES.map((c) => `
     <label class="vcom" data-vcom="${c.id}">
-      <input type="radio" name="committee" value="${c.id}" required />
+      <input type="checkbox" name="committee" value="${c.id}" />
       <span class="vcom__art"><span class="sticker" data-sticker="${c.artifact}" data-sticker-host=".vcom" data-no-intro></span></span>
       <span class="vcom__body">
         <span class="vcom__hindi" lang="hi">${c.hindi}</span>
@@ -47,7 +48,28 @@ function initForm(form) {
     if (!reduce) gsap.from($$('.choice--pill', batchStep), { y: 10, opacity: 0, stagger: 0.04, duration: 0.4, ease: 'expo.out' });
   };
 
-  // Finance (and any future restricted committee) only for its course + batch
+  // Tiles act like radio buttons, or allow two picks (numbered 1 and 2) for
+  // BSASS 2024-28. Finance (and any future restricted committee) is only for
+  // its course + batch.
+  const aside = $('[data-com-aside]', form);
+  const pick = (id, on) => {
+    state.committees = state.committees.filter((x) => x !== id);
+    if (on) state.committees.push(id);
+    const max = maxCommittees(state.course, state.batch);
+    while (state.committees.length > max) state.committees.shift();
+    renderPicks();
+  };
+  const renderPicks = () => {
+    const two = maxCommittees(state.course, state.batch) > 1;
+    if (aside) aside.textContent = two ? 'choose one or two' : 'choose one';
+    COMMITTEES.forEach((c) => {
+      const el = $(`[data-vcom="${c.id}"]`, form);
+      const rank = state.committees.indexOf(c.id);
+      $('input', el).checked = rank > -1;
+      const tick = $('.vcom__tick', el);
+      if (two && rank > -1) tick.dataset.rank = rank + 1; else delete tick.dataset.rank;
+    });
+  };
   const syncCommittees = () => {
     COMMITTEES.forEach((c) => {
       const el = $(`[data-vcom="${c.id}"]`, form);
@@ -55,8 +77,13 @@ function initForm(form) {
       const ok = committeeAllowed(c, state.course, state.batch);
       input.disabled = !ok;
       el.classList.toggle('is-locked', !ok);
-      if (!ok && input.checked) { input.checked = false; state.committee = null; preview(null); setErr('committee', `${c.label} is open only to ${c.onlyLabel.replace(' only', '')}. Pick another committee.`); }
+      if (!ok && state.committees.includes(c.id)) {
+        state.committees = state.committees.filter((x) => x !== c.id);
+        preview(state.committees[0] || null);
+        setErr('committee', `${c.label} is open only to ${c.onlyLabel.replace(' only', '')}. Pick another committee.`);
+      }
     });
+    pick(null, false); // trims to one pick if the batch no longer allows two
   };
 
   const box = $('[data-preview]');
@@ -117,7 +144,7 @@ function initForm(form) {
     const t = e.target;
     if (t.name === 'course') { state.course = t.value; state.batch = null; renderBatches(); setErr('course'); }
     if (t.name === 'batch') { state.batch = t.value; setErr('batch'); }
-    if (t.name === 'committee') { state.committee = t.value; preview(t.value); setErr('committee'); }
+    if (t.name === 'committee') { pick(t.value, t.checked); preview(state.committees.at(-1) || null); setErr('committee'); }
     if (t.name === 'course' || t.name === 'batch') syncCommittees();
     if (t.name === 'consent' && t.checked) setErr('consent');
     sync();
@@ -158,7 +185,8 @@ function initForm(form) {
     name: form.elements.name.value.trim().replace(/\s+/g, ' '),
     whatsapp: wa.value.replace(/\D/g, ''),
     email: `${local.value.trim().toLowerCase()}@${domainSel.value}`,
-    course: state.course, batch: state.batch, committee: state.committee,
+    course: state.course, batch: state.batch,
+    committee: state.committees[0] || null, committee_2: state.committees[1] || null,
     consent: form.elements.consent.checked, website: form.elements.website.value,
   });
   const RULES = {
@@ -223,9 +251,10 @@ function initForm(form) {
 
   const done = (v) => {
     const panel = $('[data-done]');
-    const c = COMMITTEES.find((x) => x.id === v.committee);
+    const label = (id) => COMMITTEES.find((x) => x.id === id)?.label;
+    const which = [label(v.committee) || v.committee_label, label(v.committee_2)].filter(Boolean).join(' and ');
     $('[data-done-name]', panel).textContent = v.name.split(' ')[0];
-    $('[data-done-text]', panel).textContent = `Your application for ${c ? c.label + (c.sub ? ` · ${c.sub}` : '') : v.committee_label} is in. A confirmation is on its way to ${v.email}, and the convenors will reach you on WhatsApp.`;
+    $('[data-done-text]', panel).textContent = `Your application for ${which} is in. A confirmation is on its way to ${v.email}, and the convenors will reach you on WhatsApp.`;
     form.hidden = true; panel.hidden = false;
     $('.mala')?.classList.add('is-complete');
     activateSticker($('.vol-done__diya', panel));
@@ -274,7 +303,7 @@ export function initVolunteer() {
   // a committee sticker in the hero pre-selects that committee (if allowed yet)
   $$('[data-pick]').forEach((a) => a.addEventListener('click', () => {
     const input = $(`input[name="committee"][value="${a.dataset.pick}"]`, form);
-    if (input && !input.disabled) { input.checked = true; input.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (input && !input.disabled && !input.checked) { input.checked = true; input.dispatchEvent(new Event('change', { bubbles: true })); }
   }));
   // let the server say whether applications are open
   if (ENDPOINT) fetch(ENDPOINT).then((r) => r.json()).then((o) => {

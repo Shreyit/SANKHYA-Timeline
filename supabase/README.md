@@ -10,7 +10,7 @@ Nothing else runs anywhere. You read applications in the Supabase dashboard.
 ## One-time setup (about 10 minutes, all in the browser)
 
 1. **Create a project** at <https://supabase.com/dashboard>. Pick the free plan and the Mumbai region (`ap-south-1`).
-2. **Create the table.** Open SQL Editor → New query, paste [`migrations/20261012000000_volunteers.sql`](migrations/20261012000000_volunteers.sql) and click Run.
+2. **Create the table.** Open SQL Editor → New query, paste [`migrations/20261012000000_volunteers.sql`](migrations/20261012000000_volunteers.sql) and click Run. Then do the same with [`migrations/20261012020000_stage_and_second_choice.sql`](migrations/20261012020000_stage_and_second_choice.sql).
 3. **Add the secrets.** Go to Edge Functions → Secrets and add:
 
    | Name | Value |
@@ -43,7 +43,7 @@ The rules live in `src/features/volunteer-options.js` (form), `functions/volunte
 
 - The email must end in `@stud.tiss.ac.in` or `@tiss.edu`.
 - BSASS students pick batch 2023-27, 2024-28, 2025-29 or 2026-30. MSc Analytics students pick 2025-27 or 2026-28.
-- Each applicant picks exactly one committee. **Finance is only for BSASS, batch 2024-28.**
+- Each applicant picks one committee; BSASS 2024-28 may add a second choice (`committee_2`). **Finance is only for BSASS, batch 2024-28.**
 - Only one application is allowed per email and per WhatsApp number.
 
 Free-tier note: a project that gets no traffic for 7 days is paused. Open the dashboard and click Restore, or just keep the form live, since submissions count as activity.

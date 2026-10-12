@@ -24,8 +24,11 @@ const COMMITTEES: Record<string, { label: string; hindi: string }> = {
   prakriti: { label: 'Sustainability', hindi: 'प्रकृति' },
   decor: { label: 'Decor', hindi: 'सजावट' },
   stalls: { label: 'Stalls', hindi: 'हाट' },
+  stage: { label: 'Stage & Anchoring', hindi: 'रंगमंच' },
 };
 const financeAllowed = (course: string, batch: string) => course === 'bs-ass' && batch === '2024-28';
+// BSASS 2024-28 may add a second committee
+const secondAllowed = (course: string, batch: string) => course === 'bs-ass' && batch === '2024-28';
 
 const env = (k: string, d = '') => Deno.env.get(k) ?? d;
 const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } });
@@ -43,7 +46,7 @@ function cors(req: Request) {
 const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors(req), 'Content-Type': 'application/json' } });
 
-type Application = { name: string; whatsapp: string; email: string; course: string; batch: string; committee: string };
+type Application = { name: string; whatsapp: string; email: string; course: string; batch: string; committee: string; committee_2: string | null };
 
 // Same checks as the form; returns the cleaned application or an error message.
 function validate(b: Record<string, unknown>): Application | string {
@@ -64,11 +67,17 @@ function validate(b: Record<string, unknown>): Application | string {
   if (!course) return 'Choose your course.';
   if (!course.batches.includes(str('batch'))) return `Choose a valid batch for ${course.label}.`;
   if (!COMMITTEES[str('committee')]) return 'Choose one committee.';
-  if (str('committee') === 'finance' && !financeAllowed(str('course'), str('batch')))
+  const second = str('committee_2') || null;
+  if (second) {
+    if (!secondAllowed(str('course'), str('batch'))) return 'Only BS Analytics & Sustainability Studies, batch 2024-28, can choose a second committee.';
+    if (!COMMITTEES[second]) return 'Choose a valid second committee.';
+    if (second === str('committee')) return 'Choose two different committees.';
+  }
+  if ([str('committee'), second].includes('finance') && !financeAllowed(str('course'), str('batch')))
     return 'Finance is open only to BS Analytics & Sustainability Studies, batch 2024-28.';
   if (b.consent !== true) return 'Please confirm the details and your availability.';
 
-  return { name, whatsapp: '+91' + wa, email, course: str('course'), batch: str('batch'), committee: str('committee') };
+  return { name, whatsapp: '+91' + wa, email, course: str('course'), batch: str('batch'), committee: str('committee'), committee_2: second };
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -82,6 +91,8 @@ const SITE = () => env('SITE_URL', 'https://sankhya-timeline.vercel.app').replac
 function welcomeHtml(v: Application) {
   const site = SITE();
   const c = COMMITTEES[v.committee];
+  const c2 = v.committee_2 ? COMMITTEES[v.committee_2] : null;
+  const both = esc(c.label) + (c2 ? ` and ${esc(c2.label)}` : '');
   const first = esc(v.name.split(' ')[0]);
   const ink = '#1E1412', maroon = '#8B0F14', muted = '#685047', paper = '#FFF8E7';
   const sans = "font-family:Arial,'Helvetica Neue',Helvetica,sans-serif";
@@ -101,7 +112,7 @@ function welcomeHtml(v: Application) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>Sankhya '27 volunteers</title></head>
 <body style="margin:0;padding:0;background:#EFE2BE">
-<div style="display:none;max-height:0;overflow:hidden">Your application for ${esc(c.label)} has been received. The convenors will contact you on WhatsApp.</div>
+<div style="display:none;max-height:0;overflow:hidden">Your application for ${both} has been received. The convenors will contact you on WhatsApp.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EFE2BE"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:${paper};border:2px solid ${ink}">
   <tr><td><a href="${site}/" target="_blank"><img src="${site}/email/header.jpg" width="600" alt="Sankhya '27 · Volunteer crew" style="display:block;width:100%;max-width:600px;height:auto;border:0;background:#E61E25;color:#FFF3D5;${sans};font-size:20px"></a></td></tr>
@@ -109,7 +120,7 @@ function welcomeHtml(v: Application) {
   <tr><td style="padding:30px 32px 6px">
     <p style="margin:0 0 8px;${sans};font-size:11px;letter-spacing:2px;font-weight:bold;color:${maroon}">APPLICATION RECEIVED · <span style="letter-spacing:0;font-size:13px">स्वागत है</span></p>
     <h1 style="margin:0 0 14px;${serif};font-size:28px;line-height:1.2;font-weight:normal;color:${ink}">Thank you for applying, <span style="color:#C91A23">${first}</span>.</h1>
-    <p style="margin:0;${sans};font-size:15px;line-height:1.6;color:${ink}">We have received your application to volunteer with the <b>${esc(c.label)}</b> committee at Sankhya '27, the cultural fest of TISS Mumbai. Here is a copy of what you submitted.</p>
+    <p style="margin:0;${sans};font-size:15px;line-height:1.6;color:${ink}">We have received your application to volunteer with the <b>${esc(c.label)}</b>${c2 ? ` and <b>${esc(c2.label)}</b> committees` : ' committee'} at Sankhya '27, the cultural fest of TISS Mumbai. Here is a copy of what you submitted.</p>
   </td></tr>
 
   <tr><td style="padding:22px 32px 4px">
@@ -118,9 +129,11 @@ function welcomeHtml(v: Application) {
       <tr>
         <td width="120" align="center" style="padding:18px 6px 18px 16px;vertical-align:middle"><img src="${site}/email/c-${v.committee}.png" width="104" height="104" alt="" style="display:block;border:0"></td>
         <td style="padding:18px 18px 18px 8px;vertical-align:middle">
-          <p style="margin:0;${sans};font-size:11px;letter-spacing:2px;font-weight:bold;color:${muted}">YOUR COMMITTEE</p>
+          <p style="margin:0;${sans};font-size:11px;letter-spacing:2px;font-weight:bold;color:${muted}">${c2 ? 'FIRST CHOICE' : 'YOUR COMMITTEE'}</p>
           <p style="margin:4px 0 2px;${serif};font-size:24px;line-height:1.2;color:${maroon}">${esc(c.label)}</p>
-          <p style="margin:0;${sans};font-size:14px;color:${muted}">${c.hindi}</p>
+          <p style="margin:0;${sans};font-size:14px;color:${muted}">${c.hindi}</p>${c2 ? `
+          <p style="margin:12px 0 0;${sans};font-size:11px;letter-spacing:2px;font-weight:bold;color:${muted}">SECOND CHOICE</p>
+          <p style="margin:4px 0 2px;${serif};font-size:19px;line-height:1.2;color:${maroon}">${esc(c2.label)} <span style="${sans};font-size:13px;color:${muted}">${c2.hindi}</span></p>` : ''}
         </td>
       </tr>
       <tr><td colspan="2" style="padding:0 18px 16px">
@@ -162,11 +175,12 @@ function welcomeHtml(v: Application) {
 
 function welcomeText(v: Application) {
   const c = COMMITTEES[v.committee];
+  const c2 = v.committee_2 ? COMMITTEES[v.committee_2] : null;
   return `Hi ${v.name.split(' ')[0]},
 
 Thank you for applying to volunteer at Sankhya '27, the cultural fest of TISS Mumbai. We have received your application.
 
-Committee: ${c.label}
+${c2 ? `First choice: ${c.label}\nSecond choice: ${c2.label}` : `Committee: ${c.label}`}
 Name: ${v.name}
 Course: ${COURSES[v.course].label}
 Batch: ${v.batch}
@@ -197,7 +211,7 @@ async function sendWelcome(id: string, v: Application) {
       from: { name: "Sankhya '27", address: user },
       to: v.email,
       replyTo: env('MAIL_REPLY_TO') || undefined,
-      subject: `Application received: ${COMMITTEES[v.committee].label}, Sankhya '27 volunteers`,
+      subject: `Application received: ${[v.committee, v.committee_2].filter(Boolean).map((k) => COMMITTEES[k as string].label).join(' & ')}, Sankhya '27 volunteers`,
       text: welcomeText(v),
       html: welcomeHtml(v),
     });
@@ -241,5 +255,5 @@ Deno.serve(async (req) => {
   // reply now; the email goes out after the response
   // @ts-ignore EdgeRuntime is a Supabase global
   EdgeRuntime.waitUntil(sendWelcome(data.id, v));
-  return json(req, { name: v.name, email: v.email, committee: v.committee, committee_label: COMMITTEES[v.committee].label }, 201);
+  return json(req, { name: v.name, email: v.email, committee: v.committee, committee_2: v.committee_2, committee_label: COMMITTEES[v.committee].label }, 201);
 });
