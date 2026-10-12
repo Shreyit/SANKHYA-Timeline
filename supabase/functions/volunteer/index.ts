@@ -3,7 +3,8 @@
 //   POST → saves the application, replies at once, then emails a confirmation
 //          over Gmail SMTP (port 465) in the background.
 // Secrets (supabase secrets set …): SMTP_USER, SMTP_PASS, optional
-// VOLUNTEERS_OPEN (default true), ALLOWED_ORIGINS, MAIL_REPLY_TO.
+// VOLUNTEERS_OPEN (default true), ALLOWED_ORIGINS, MAIL_REPLY_TO, SITE_URL
+// (where the email art in public/email/ is served; default the Vercel site).
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided automatically.
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import nodemailer from 'npm:nodemailer@6.9.16';
@@ -13,15 +14,16 @@ const COURSES: Record<string, { label: string; batches: string[] }> = {
   'bs-ass': { label: 'BS Analytics & Sustainability Studies', batches: ['2023-27', '2024-28', '2025-29', '2026-30'] },
   'msc-analytics': { label: 'MSc Analytics', batches: ['2025-27', '2026-28'] },
 };
-const COMMITTEES: Record<string, string> = {
-  logistics: 'Logistics',
-  'pr-sponsorship': 'PR & Sponsorship',
-  finance: 'Finance',
-  design: 'Design',
-  'digital-media': 'Digital Media',
-  prakriti: 'Sustainability',
-  decor: 'Decor',
-  stalls: 'Stalls',
+// label, Devanagari name, and the sticker the email shows (public/email/c-<id>.png)
+const COMMITTEES: Record<string, { label: string; hindi: string }> = {
+  logistics: { label: 'Logistics', hindi: 'व्यवस्था' },
+  'pr-sponsorship': { label: 'PR & Sponsorship', hindi: 'संपर्क' },
+  finance: { label: 'Finance', hindi: 'वित्त' },
+  design: { label: 'Design', hindi: 'रूप' },
+  'digital-media': { label: 'Digital Media', hindi: 'माध्यम' },
+  prakriti: { label: 'Sustainability', hindi: 'प्रकृति' },
+  decor: { label: 'Decor', hindi: 'सजावट' },
+  stalls: { label: 'Stalls', hindi: 'हाट' },
 };
 const financeAllowed = (course: string, batch: string) => course === 'bs-ass' && batch === '2024-28';
 
@@ -71,10 +73,118 @@ function validate(b: Record<string, unknown>): Application | string {
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+// Email art lives on the website (public/email/), since mail apps don't show SVG.
+const SITE = () => env('SITE_URL', 'https://sankhya-timeline.vercel.app').replace(/\/$/, '');
+
+// A table-only layout with inline styles: the one thing every mail app renders.
+// Folk touches (toran header, committee sticker, ribbon trims) frame a plain,
+// professional letter.
+function welcomeHtml(v: Application) {
+  const site = SITE();
+  const c = COMMITTEES[v.committee];
+  const first = esc(v.name.split(' ')[0]);
+  const ink = '#1E1412', maroon = '#8B0F14', muted = '#685047', paper = '#FFF8E7';
+  const sans = "font-family:Arial,'Helvetica Neue',Helvetica,sans-serif";
+  const serif = "font-family:Georgia,'Times New Roman',serif";
+  // a ribbon of folk colours, like a kantha border
+  const ribbon = (h: number) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${
+    ['#E61E25', '#FFD129', '#236942', '#3B1CF4', '#F28C16', '#E61E25', '#FFD129', '#236942', '#3B1CF4', '#F28C16', '#E61E25', '#FFD129']
+      .map((col) => `<td height="${h}" style="height:${h}px;background:${col};font-size:0;line-height:0">&nbsp;</td>`).join('')
+  }</tr></table>`;
+  const row = (k: string, val: string) => `<tr>
+      <td style="${sans};font-size:13px;color:${muted};padding:5px 14px 5px 0;white-space:nowrap;vertical-align:top">${k}</td>
+      <td style="${sans};font-size:14px;color:${ink};padding:5px 0;vertical-align:top">${val}</td></tr>`;
+  const step = (n: string, text: string) => `<tr>
+      <td width="30" style="vertical-align:top;padding:0 0 10px"><div style="width:22px;height:22px;line-height:22px;border-radius:11px;background:#FFD129;border:1.5px solid ${ink};text-align:center;${sans};font-size:12px;font-weight:bold;color:${ink}">${n}</div></td>
+      <td style="${sans};font-size:14px;line-height:1.5;color:${ink};padding:2px 0 10px">${text}</td></tr>`;
+
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>Sankhya '27 volunteers</title></head>
+<body style="margin:0;padding:0;background:#EFE2BE">
+<div style="display:none;max-height:0;overflow:hidden">Your application for ${esc(c.label)} has been received. The convenors will contact you on WhatsApp.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EFE2BE"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:${paper};border:2px solid ${ink}">
+  <tr><td><a href="${site}/" target="_blank"><img src="${site}/email/header.jpg" width="600" alt="Sankhya '27 · Volunteer crew" style="display:block;width:100%;max-width:600px;height:auto;border:0;background:#E61E25;color:#FFF3D5;${sans};font-size:20px"></a></td></tr>
+
+  <tr><td style="padding:30px 32px 6px">
+    <p style="margin:0 0 8px;${sans};font-size:11px;letter-spacing:2px;font-weight:bold;color:${maroon}">APPLICATION RECEIVED · <span style="letter-spacing:0;font-size:13px">स्वागत है</span></p>
+    <h1 style="margin:0 0 14px;${serif};font-size:28px;line-height:1.2;font-weight:normal;color:${ink}">Thank you for applying, <span style="color:#C91A23">${first}</span>.</h1>
+    <p style="margin:0;${sans};font-size:15px;line-height:1.6;color:${ink}">We have received your application to volunteer with the <b>${esc(c.label)}</b> committee at Sankhya '27, the cultural fest of TISS Mumbai. Here is a copy of what you submitted.</p>
+  </td></tr>
+
+  <tr><td style="padding:22px 32px 4px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FBF1D9;border:2px solid ${ink}">
+      <tr><td colspan="2" style="padding:0">${ribbon(6)}</td></tr>
+      <tr>
+        <td width="120" align="center" style="padding:18px 6px 18px 16px;vertical-align:middle"><img src="${site}/email/c-${v.committee}.png" width="104" height="104" alt="" style="display:block;border:0"></td>
+        <td style="padding:18px 18px 18px 8px;vertical-align:middle">
+          <p style="margin:0;${sans};font-size:11px;letter-spacing:2px;font-weight:bold;color:${muted}">YOUR COMMITTEE</p>
+          <p style="margin:4px 0 2px;${serif};font-size:24px;line-height:1.2;color:${maroon}">${esc(c.label)}</p>
+          <p style="margin:0;${sans};font-size:14px;color:${muted}">${c.hindi}</p>
+        </td>
+      </tr>
+      <tr><td colspan="2" style="padding:0 18px 16px">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px dashed #C9AE7E">
+          <tr><td style="padding-top:10px"></td></tr>
+          ${row('Name', esc(v.name))}
+          ${row('Course', esc(COURSES[v.course].label))}
+          ${row('Batch', esc(v.batch))}
+          ${row('TISS email', esc(v.email))}
+          ${row('WhatsApp', esc(v.whatsapp.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2')))}
+        </table>
+      </td></tr>
+    </table>
+  </td></tr>
+
+  <tr><td style="padding:24px 32px 4px">
+    <p style="margin:0 0 12px;${serif};font-size:19px;color:${ink}">What happens next</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+      ${step('1', 'The convenors review every application.')}
+      ${step('2', 'Selected volunteers will be contacted on WhatsApp with the next steps.')}
+      ${step('3', 'If any of the details above are wrong, reply to this email and we will correct them.')}
+    </table>
+  </td></tr>
+
+  <tr><td style="padding:14px 32px 26px">
+    <p style="margin:0;${sans};font-size:15px;line-height:1.6;color:${ink}">Warm regards,<br><b>Team Sankhya '27</b><br><span style="color:${muted};font-size:13px">Labour Market Research Facility (LMRF), TISS Mumbai</span></p>
+  </td></tr>
+
+  <tr><td style="padding:0 0 4px"><img src="${site}/email/footer.png" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>
+  <tr><td style="padding:0">${ribbon(8)}</td></tr>
+  <tr><td align="center" style="padding:14px 24px 18px;background:${ink}">
+    <p style="margin:0;${sans};font-size:12px;line-height:1.6;color:#C7B69C">You are receiving this because you applied to volunteer at Sankhya '27.<br>
+    <a href="${site}/" target="_blank" style="color:#FFD129;text-decoration:none">sankhya-timeline.vercel.app</a></p>
+  </td></tr>
+</table>
+</td></tr></table>
+</body></html>`;
+}
+
+function welcomeText(v: Application) {
+  const c = COMMITTEES[v.committee];
+  return `Hi ${v.name.split(' ')[0]},
+
+Thank you for applying to volunteer at Sankhya '27, the cultural fest of TISS Mumbai. We have received your application.
+
+Committee: ${c.label}
+Name: ${v.name}
+Course: ${COURSES[v.course].label}
+Batch: ${v.batch}
+TISS email: ${v.email}
+WhatsApp: ${v.whatsapp}
+
+What happens next
+1. The convenors review every application.
+2. Selected volunteers will be contacted on WhatsApp with the next steps.
+3. If any of the details above are wrong, reply to this email and we will correct them.
+
+Warm regards,
+Team Sankhya '27
+Labour Market Research Facility (LMRF), TISS Mumbai
+${SITE()}/`;
+}
+
 async function sendWelcome(id: string, v: Application) {
-  const committee = COMMITTEES[v.committee];
-  const course = COURSES[v.course].label;
-  const first = v.name.split(' ')[0];
   let error = '';
   try {
     const user = env('SMTP_USER');
@@ -87,18 +197,9 @@ async function sendWelcome(id: string, v: Application) {
       from: { name: "Sankhya '27", address: user },
       to: v.email,
       replyTo: env('MAIL_REPLY_TO') || undefined,
-      subject: `Sankhya '27 volunteers — we got your application (${committee})`,
-      text: `Hi ${first},\n\nThanks for applying to volunteer at Sankhya '27.\n\nCommittee: ${committee}\nCourse: ${course} (${v.batch})\nWhatsApp: ${v.whatsapp}\n\nThe convenors will reach out on WhatsApp with next steps.\n\n— Team Sankhya, LMRF, TISS Mumbai`,
-      html: `<div style="font-family:Georgia,serif;max-width:520px;margin:auto;background:#F4E7C3;color:#34221F;padding:28px;border-top:6px solid #E61E25">
-  <p style="font-family:system-ui,sans-serif;letter-spacing:.12em;font-size:11px;color:#8B0F14;margin:0">SANKHYA '27 · VOLUNTEERS</p>
-  <h2 style="margin:10px 0 6px;color:#8B0F14">Swagat hai, ${esc(first)}.</h2>
-  <p style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.55">Thanks for applying to volunteer with <b>${esc(committee)}</b>. The convenors will reach out on WhatsApp with next steps.</p>
-  <table style="font-family:system-ui,sans-serif;font-size:14px;margin-top:12px">
-    <tr><td style="color:#685047;padding-right:14px">Course</td><td>${esc(course)} · ${esc(v.batch)}</td></tr>
-    <tr><td style="color:#685047;padding-right:14px">WhatsApp</td><td>${esc(v.whatsapp)}</td></tr>
-  </table>
-  <p style="font-family:system-ui,sans-serif;font-size:13px;color:#685047;margin-top:20px">Wrong details? Just reply to this email.</p>
-</div>`,
+      subject: `Application received: ${COMMITTEES[v.committee].label}, Sankhya '27 volunteers`,
+      text: welcomeText(v),
+      html: welcomeHtml(v),
     });
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
@@ -140,5 +241,5 @@ Deno.serve(async (req) => {
   // reply now; the email goes out after the response
   // @ts-ignore EdgeRuntime is a Supabase global
   EdgeRuntime.waitUntil(sendWelcome(data.id, v));
-  return json(req, { name: v.name, email: v.email, committee: v.committee, committee_label: COMMITTEES[v.committee] }, 201);
+  return json(req, { name: v.name, email: v.email, committee: v.committee, committee_label: COMMITTEES[v.committee].label }, 201);
 });
