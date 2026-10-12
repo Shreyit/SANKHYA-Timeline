@@ -1,3 +1,18 @@
 node_modules
 dist
 .venv-logo
+
+# secrets & local state — never commit
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.dist-orphans/
+
+# supabase cli local state
+supabase/.temp/
+supabase/.branches/
+
+# reference art (other artists) — local only, never published
+design-kit/cultural/

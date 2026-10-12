@@ -101,7 +101,7 @@ export function initPillNav() {
     l.addEventListener('blur', rest);
   });
   // scroll-spy: the most specific section spanning the viewport middle wins
-  // (#sponsors sits inside #lineup, so check from the last link backwards).
+  // (when sections nest, check from the last link backwards).
   // Links to other pages (recap.html) get no spy — index stays null.
   let spies = [];
   spies = links.map((l) => {

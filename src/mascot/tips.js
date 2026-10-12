@@ -1,88 +1,92 @@
 // What Sanku says, per part of the page. Edit freely — order = page order.
 //   selector  element that marks the part (first match on the page is used)
 //   label     small kicker above the tip
-//   mood      'happy' | 'curious' | 'excited' | 'proud'  (drives the 3D reaction)
+//   artifact  which folk character Sanku becomes here — animals and people only
+//             (src/brand/artifacts.js)
+//   mood      'happy' | 'curious' | 'excited' | 'proud'  (how Sanku reacts on arrival)
 //   tips      cycled with "Next tip" / tapping Sanku
 //   cta       optional action shown under the tip { label, href }
 export const SECTIONS = [
   // ── home ─────────────────────────────────────────────
   {
-    key: 'hero', selector: '.hero', label: 'Welcome', mood: 'happy',
+    key: 'hero', artifact: 'owl', selector: '.hero', label: 'Welcome', mood: 'happy',
     tips: [
-      "Hi, I'm Sanku — Sankhya's sprout. Sankhya means number in Sanskrit.",
-      'Move across the hero to reveal Indian folk-inspired motifs. Hover Sankhya to see its flowers and ornaments come alive.',
+      "Hi, I'm Sanku. I turn into a different folk animal or character in every part of the site. Drag me around if you like.",
+      'Hover the stickers on the poster — the chai steams, the sun turns and the auto drives off as you scroll.',
       "Sankhya '27 is still loading. Dates, lineup and registrations drop soon.",
     ],
     cta: { label: 'See recap', href: 'recap.html' },
   },
   {
-    key: 'about', selector: '#about', label: 'About', mood: 'curious',
+    key: 'about', artifact: 'kalighat', selector: '#about', label: 'About', mood: 'curious',
     tips: [
-      'Sankhya is run by the School of Analytics, TISS Mumbai — culture, measured.',
-      'One academic day, then two days of culturals. Bring a friend (or a whole crew).',
+      'Sankhya is run by LMRF, the Labour Market Research Facility at TISS Mumbai — culture, measured.',
+      'Two days of culturals. Bring a friend (or a whole crew).',
     ],
   },
   {
-    key: 'culture', selector: '#culture', label: 'Many roots', mood: 'excited',
+    key: 'culture', artifact: 'peacock', selector: '#culture', label: 'Many roots', mood: 'excited',
     tips: [
       'Different rhythms, traditions and ways of seeing. There is room for your expression at Sankhya.',
-      'The lotus, paisley and rangoli-inspired details are part of our new visual identity.',
+      'Kathakali, mudras, jhumkas, nimbu-mirchi — every sticker here is drawn after art from across India.',
     ],
   },
   {
-    key: 'lineup', selector: '#lineup', label: "'27 lineup", mood: 'curious',
+    key: 'lineup', artifact: 'horse', selector: '#lineup', label: 'Events', mood: 'excited',
     tips: [
-      'Schedule, events and competitions unlock here as each one is locked in.',
-      'Follow @tiss.sankhya — new modules drop there first.',
+      'Day 1 has the flash mob, rangoli, a movie screening and the treasure hunt. Day 2 is the big stage — theatre, music, dance and the sustainable fashion show.',
+      'The line-up is tentative. Follow @tiss.sankhya — changes land there first.',
     ],
     cta: { label: 'Follow on Instagram', href: 'https://www.instagram.com/tiss.sankhya' },
   },
   {
-    key: 'sponsors', selector: '#sponsors', label: 'Sponsors', mood: 'excited',
-    tips: [
-      'Want your brand in front of a few thousand students? Sponsor slots are open.',
-      'The sponsorship team replies fastest to a short email with what you have in mind.',
-    ],
-    cta: { label: 'Partner with us', href: "mailto:sankhya@tiss.ac.in?subject=Sponsoring%20Sankhya%20'27" },
-  },
-  {
-    key: 'register', selector: '#register', label: 'Registrations', mood: 'excited',
+    key: 'register', artifact: 'tiger', selector: '#register', label: 'Registrations', mood: 'excited',
     tips: [
       'Registrations open soon — participants, delegates and audience passes in one place.',
       "Tip: competitions fill up fast. Decide your events early so you're ready on day one.",
     ],
   },
   {
-    key: 'contact', selector: '#contact', label: 'Contact', mood: 'happy',
+    key: 'contact', artifact: 'parrot', selector: '#contact', label: 'Contact', mood: 'happy',
     tips: [
-      "Pick the row that matches your question — it goes straight to that team's head.",
+      "Find the team that matches your question and reach its heads directly — the convenors are at the top.",
       'General questions? sankhya@tiss.ac.in reaches the whole core team.',
     ],
     cta: { label: 'Email the team', href: 'mailto:sankhya@tiss.ac.in' },
   },
   // ── recap page ───────────────────────────────────────
   {
-    key: 'recap', selector: '#recap', label: 'Sankhya recap', mood: 'proud',
+    key: 'recap', artifact: 'camel', selector: '#recap', label: 'Sankhya recap', mood: 'proud',
     tips: [
       'Welcome to the Sankhya recap — the stages, stories and moments of Circle of Life.',
       'Every event from last year lives here. Photos are being added.',
     ],
   },
   {
-    key: 'stats', selector: '[data-stats]', label: 'By the numbers', mood: 'proud',
+    key: 'stats', artifact: 'cat', selector: '[data-stats]', label: 'By the numbers', mood: 'proud',
     tips: ['Hover a number — the counters roll again.', '16 sessions in three days. We counted. (Obviously.)'],
   },
   {
-    key: 'events', selector: '[data-film-gallery]', label: 'Event snippets', mood: 'happy',
+    key: 'events', artifact: 'fish', selector: '[data-film-gallery]', label: 'Event snippets', mood: 'happy',
     tips: ['Scroll through the film on desktop, or swipe on your phone.', 'Event names and stories follow the photographs below the film.'],
   },
   {
-    key: 'achievements', selector: '.achievements', label: 'Achievements', mood: 'proud',
+    key: 'achievements', artifact: 'cow', selector: '.achievements', label: 'Achievements', mood: 'proud',
     tips: ['Our 2026 greenhouse gas inventory was independently verified with limited assurance under ISO 14064-3:2019.', 'The document covers open the verification PDF, GHG inventory PDF and full sustainability report on LinkedIn.'],
+  },
+  // ── volunteer page ───────────────────────────────────
+  {
+    key: 'vol-hero', artifact: 'kathakali', selector: '.vol-hero', label: 'Volunteer', mood: 'excited',
+    tips: ['Volunteering is open to BS Analytics & Sustainability Studies and MSc Analytics students.', 'You pick one committee. Choose the one you can give the most time to.'],
+    cta: { label: 'Start the form', href: '#apply' },
+  },
+  {
+    key: 'vol-apply', artifact: 'warli', selector: '.vol-apply', label: 'Application', mood: 'curious',
+    tips: ['Use your TISS email, @stud.tiss.ac.in or @tiss.edu. Pick the ending from the menu.', 'Finance is open to BSASS students of the 2024–28 batch only.', 'The Sustainability committee tracks our emissions and writes the GHG and sustainability reports.'],
   },
   // ── both ─────────────────────────────────────────────
   {
-    key: 'footer', selector: 'footer.footer', label: 'Bye for now', mood: 'happy',
+    key: 'footer', artifact: 'elephant', selector: 'footer.footer', label: 'Bye for now', mood: 'happy',
     tips: ['Thanks for scrolling all the way. See you at Sankhya \'27!'],
     cta: { label: 'Back to top', href: '#top' },
   },

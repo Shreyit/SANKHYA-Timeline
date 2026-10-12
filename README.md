@@ -1,11 +1,11 @@
 <p align="center">
-  <img src=".github/readme/hero.svg" width="1200" alt="Sankhya 2027 — Cultural diversity. School of Analytics, TISS Mumbai." />
+  <img src=".github/readme/hero.svg" width="1200" alt="Sankhya 2027 — Cultural diversity. LMRF, TISS Mumbai." />
 </p>
 
 <h1 align="center">Many roots. One Sankhya.</h1>
 
 <p align="center">
-  The annual cultural fest of the School of Analytics,<br />
+  The annual cultural fest of the <a href="https://tiss.ac.in/view/11/projects/all-projects/labour-market-research-facility/">Labour Market Research Facility (LMRF)</a>,<br />
   Tata Institute of Social Sciences, Mumbai.
 </p>
 
@@ -201,5 +201,5 @@ Check layouts at **320, 375, 768, 1024, 1440 and 1920px**, alongside keyboard
 navigation, reduced motion and the no-JavaScript document links.
 
 <p align="center">
-  <sub>School of Analytics · Tata Institute of Social Sciences, Mumbai</sub>
+  <sub>LMRF · Tata Institute of Social Sciences, Mumbai</sub>
 </p>

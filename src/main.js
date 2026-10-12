@@ -2,8 +2,9 @@
 //   core/      env helpers · GSAP registration · Lenis smooth scroll · section tracker
 //   motion/    scroll choreography (GSAP + ScrollTrigger + SplitText)
 //   features/  data rendering · nav · pointer layer (cursor, spotlight, magnetic) · recap
-//   brand/     shared folk-inspired motifs
-//   fx/        pointer-revealed motif fields and hover helpers
+//   brand/     folk artifact stickers + ornament glyphs (drawn after design-kit/cultural/)
+//   fx/        GSAP life for the stickers (slap-on, parallax, hover moments, swing),
+//              the pointer-revealed artifact fields, hover helpers
 //   rive/      Rive vector animations (loaded only if a page has [data-rive])
 //   mascot/    Sanku, the floating three.js guide (loaded when the browser is idle)
 import './style.css';
@@ -16,7 +17,9 @@ import { initNav, initPillNav, initAnchors, initNavState } from './features/nav.
 import { initSurfaces, initCursor, initMagnetic } from './features/pointer.js';
 import { initOdometers } from './features/recap.js';
 import { initFilmGallery } from './features/film-gallery.js';
-import { initMotifFields } from './fx/motif-fields.js';
+import { initVolunteer } from './features/volunteer.js';
+import { initArtifacts } from './fx/artifacts.js';
+import { initArtifactFields } from './fx/artifactField.js';
 import { initRive } from './rive/rive.js';
 import { initMascot } from './mascot/index.js';
 
@@ -33,8 +36,9 @@ initPillNav();
 initSurfaces();
 initCursor();
 initMagnetic();
+initVolunteer();
 initOdometers();
-initMotifFields();
+initArtifactFields();
 initRive();
 // A slow font request must not hold the page behind a loading curtain.
 Promise.race([
@@ -43,6 +47,7 @@ Promise.race([
 ]).then(() => {
   initFilmGallery();
   initMotion();
+  initArtifacts();
   // The gallery pin is measured before reveals below it.
   ScrollTrigger.refresh();
   pageTransition.reveal().then(() => initMascot());

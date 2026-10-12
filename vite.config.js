@@ -35,6 +35,7 @@ export default defineConfig({
       input: {
         main: 'index.html',
         recap: 'recap.html',
+        volunteer: 'volunteer.html',
       },
     },
   },

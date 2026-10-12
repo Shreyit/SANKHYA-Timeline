@@ -1,0 +1,17 @@
+# Supabase pauses a free project after 7 days without activity, and a paused
+# project can't take volunteer applications. This pings the volunteer function
+# every 3 days with a read-only call that also touches the database (nothing
+# is saved).
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: '17 3 */3 * *'   # 03:17 UTC every 3rd day
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the volunteer function
+        run: curl --fail --silent --show-error --max-time 30 https://inqlfjubzrkjtlkovvtv.supabase.co/functions/v1/quick-function?ping=1

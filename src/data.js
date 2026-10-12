@@ -7,14 +7,14 @@ export const fest = {
   theme: 'Cultural diversity',
   short: "'27",
   host: 'Tata Institute of Social Sciences, Mumbai',
-  dept: 'School of Analytics',
+  dept: 'Labour Market Research Facility (LMRF)',
   tagline: 'Where culture meets the data.',
   dates: 'March 2027 · dates to be announced',
   email: 'sankhya@tiss.ac.in',
   instagram: 'https://www.instagram.com/tiss.sankhya',
   instagramHandle: '@tiss.sankhya',
-  registrationOpen: false, // flip to true + set registerUrl once the backend is live
-  registerUrl: '#',
+  registrationOpen: true, // Register buttons open the volunteer drive (public registration comes later)
+  registerUrl: 'volunteer.html',
 };
 
 export const marquee = [
@@ -23,12 +23,22 @@ export const marquee = [
 ];
 
 // A cultural invitation, rather than an announced programme or lineup.
+// Sankhya '27 events and competitions — tentative, will change.
+// "A or B" items are shown as two options.
+export const lineup = {
+  note: 'Tentative — the line-up may change.',
+  days: [
+    { label: 'Day 1', items: ['Flash Mob', 'Reel Making or Trivia', 'Face Painting or Mehendi Competition', 'Rangoli Competition', 'Movie Screening', 'Treasure Hunt'] },
+    { label: 'Day 2', items: ['Theatre', 'Solo Singing', 'Group Singing', 'Solo Dance', 'Group Dance', 'Standup Comedy Show', 'Sustainable Fashion Show', 'Musical Night'] },
+  ],
+};
+
 export const culture = [
-  { label: 'Dance & rhythm', title: 'Many roots.\nNew rhythms.', motif: 3,
+  { label: 'Dance & rhythm', title: 'Many roots.\nNew rhythms.', artifact: 'mudra',
     text: 'Classical grace, folk energy and a beat that belongs to you. Bring your own way of moving.' },
-  { label: 'Art & expression', title: 'Old traditions.\nFresh imagination.', motif: 2,
+  { label: 'Art & expression', title: 'Old traditions.\nFresh imagination.', artifact: 'kathakali',
     text: 'From handmade details to bold new frames. Make, perform and reimagine what culture can look like.' },
-  { label: 'Voices & ideas', title: 'Every voice.\nA place here.', motif: 5,
+  { label: 'Voices & ideas', title: 'Every voice.\nA place here.', artifact: 'gramophone',
     text: 'Different languages, lived experiences and ways of seeing. One campus, open to all of them.' },
 ];
 
@@ -116,13 +126,19 @@ export const recap = {
 
 // ── Core committee ──────────────────────────────────────────────────────
 // Fill in names / phones / emails. Empty strings render as "To be announced".
+// Core committee, one block per team (2–4 heads each).
+// people: { name, role, email, phone ('+91…'), photo ('/img/team/<file>.jpg', or '' for initials) }
+// A team with no people yet shows a "to be announced" card.
 export const committee = [
-  { field: 'General & Overall', role: 'Convenor', name: '', email: 'sankhya@tiss.ac.in', phone: '' },
-  { field: 'Events & Competitions', role: 'Events Head', name: '', email: '', phone: '' },
-  { field: 'Sponsorship & Partnerships', role: 'Sponsorship Head', name: '', email: '', phone: '' },
-  { field: 'Marketing & PR', role: 'PR Head', name: '', email: '', phone: '' },
-  { field: 'Academic & Conference', role: 'Academic Lead', name: '', email: '', phone: '' },
-  { field: 'Design & Media', role: 'Design Lead', name: '', email: '', phone: '' },
-  { field: 'Hospitality & Logistics', role: 'Operations Head', name: '', email: '', phone: '' },
-  { field: 'Tech & Registrations', role: 'Tech Lead', name: '', email: '', phone: '' },
+  { team: 'Convenors', area: 'Overall heads', people: [
+    { name: 'Shreyit Sinha', role: 'Convenor', email: 'm2024bsass027@stud.tiss.ac.in', phone: '+917759811300', photo: '' },
+    { name: 'Ravi Pratap Singh', role: 'Convenor', email: 'm2024bsass022@stud.tiss.ac.in', phone: '+916392637140', photo: '' },
+  ] },
+  { team: 'Events & Competitions', area: 'Events heads', people: [] },
+  { team: 'Sponsorship & Partnerships', area: 'Sponsorship heads', people: [] },
+  { team: 'Marketing & PR', area: 'PR heads', people: [] },
+  { team: 'Academic & Conference', area: 'Academic leads', people: [] },
+  { team: 'Design & Media', area: 'Design leads', people: [] },
+  { team: 'Hospitality & Logistics', area: 'Operations heads', people: [] },
+  { team: 'Tech & Registrations', area: 'Tech leads', people: [] },
 ];

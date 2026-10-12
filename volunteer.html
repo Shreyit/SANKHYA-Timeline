@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer — Sankhya '27</title>
+  <meta name="description" content="Volunteer for Sankhya '27 — open to BS Analytics &amp; Sustainability Studies and MSc Analytics students at TISS Mumbai." />
+  <meta name="theme-color" content="#E61E25" />
+  <meta property="og:title" content="Sankhya '27 — TISS Mumbai" />
+  <meta property="og:description" content="Cultural diversity. Many roots, one Sankhya. The 2027 edition is coming together." />
+  <link rel="icon" href="/logo/sankhya-popart-mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="/logo/SANKHYA%20Graffiti%20Comic%20Logo.png" as="image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet" />
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) document.documentElement.classList.add('motion-off');
+      const historyRestore = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+      let entering = location.pathname.endsWith('/recap.html') && !historyRestore;
+      try {
+        const handoff = JSON.parse(sessionStorage.getItem('sankhya-page-transition') || 'null');
+        sessionStorage.removeItem('sankhya-page-transition');
+        sessionStorage.removeItem('sankhya-page-smoke');
+        if (handoff?.to === location.pathname && Date.now() - handoff.at < 6000) entering = true;
+      } catch { /* the recap entrance also works without browser storage */ }
+      if (!reduced && entering) {
+        document.documentElement.classList.add('page-entering', location.pathname.endsWith('/recap.html') ? 'pt-recap' : 'pt-mela');
+        setTimeout(() => document.documentElement.classList.remove('page-entering'), 1400);
+      }
+    } catch { /* native page loading */ }
+  </script>
+  <style>
+    .page-transition{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:#1B4D32;color:#F4E7C3;visibility:hidden;transform:translate3d(0,100%,0)}
+    .page-entering .page-transition{visibility:visible;transform:translate3d(0,0,0)}
+    .page-transition__content{width:min(76vw,760px);text-align:center}
+    .page-transition__wordmark{display:block;width:100%;aspect-ratio:602/242;background:currentColor;-webkit-mask:url('/logo/sankhya-recap.svg?v=4') center/contain no-repeat;mask:url('/logo/sankhya-recap.svg?v=4') center/contain no-repeat}
+    .page-transition__caption{font:400 clamp(30px,5vw,64px)/1 Georgia,serif}
+    .transition-motif-band{height:36px;margin-top:24px}
+    .page-transition{font-family:Geist,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+    .page-transition__content{position:relative;z-index:1;padding:32px 0}
+    .page-transition__kicker,.page-transition__note{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:0}
+    .page-transition__kicker{margin-bottom:48px}
+    .page-transition__caption{margin:12px 0 0}
+    .transition-motif-band{display:flex;align-items:center;justify-content:center;gap:24px;color:#FFD129}
+    .transition-motif{width:28px;height:28px;flex:none}
+    .transition-motif:nth-child(3){width:36px;height:36px}
+    .page-transition__progress{width:min(220px,50vw);height:2px;margin:48px auto 24px;background:rgba(244,231,195,.18);overflow:hidden}
+    .page-transition__progress span{display:block;width:100%;height:100%;background:#F4E7C3;transform:scaleX(.64);transform-origin:left}
+    /* the mela panel (home and volunteer): poster red, the graffiti logo, folk stickers around it */
+    .pt-mela .page-transition{background:#E61E25}
+    .pt-mela .page-transition__wordmark{-webkit-mask:none;mask:none;background:url('/logo/SANKHYA%20Graffiti%20Comic%20Logo.png') center/contain no-repeat;aspect-ratio:1774/887;width:min(100%,600px);margin:0 auto}
+    .pt-mela .transition-motif-band,.pt-mela .page-transition__note{display:none}
+    .pt-mela .page-transition__caption{color:#FFD129}
+    .page-transition__art{position:absolute;inset:0;z-index:0;pointer-events:none}
+    .page-transition__art span{position:absolute;width:clamp(78px,11vw,150px);line-height:0}
+    .page-transition__art svg{width:100%;height:auto}
+    @media(prefers-reduced-motion:reduce){.page-transition{display:none}}
+  </style>
+</head>
+<body data-page="volunteer">
+  <div class="page-transition" aria-hidden="true">
+    <div class="page-transition__art"></div>
+    <div class="page-transition__content">
+      <p class="page-transition__kicker">TISS Mumbai · LMRF</p>
+      <span class="page-transition__wordmark"></span>
+      <p class="page-transition__caption" data-transition-caption>volunteer</p>
+      <div class="transition-motif-band" aria-hidden="true"><svg class="transition-motif" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2 C16 8 18 11 18 14 A6 6 0 0 1 6 14 C6 11 8 8 12 2 Z"/><circle cx="12" cy="22.5" r="1.6"/></svg><svg class="transition-motif" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="2.6"/><circle cx="16.9" cy="7.1" r="2.6"/><circle cx="19" cy="12" r="2.6"/><circle cx="16.9" cy="16.9" r="2.6"/><circle cx="12" cy="19" r="2.6"/><circle cx="7.1" cy="16.9" r="2.6"/><circle cx="5" cy="12" r="2.6"/><circle cx="7.1" cy="7.1" r="2.6"/><circle cx="12" cy="12" r="3.4"/></svg><svg class="transition-motif" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1 L23 12 L12 23 L1 12 Z M12 6 L18 12 L12 18 L6 12 Z" fill-rule="evenodd"/><circle cx="12" cy="12" r="1.8"/></svg><svg class="transition-motif" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="2.6"/><circle cx="16.9" cy="7.1" r="2.6"/><circle cx="19" cy="12" r="2.6"/><circle cx="16.9" cy="16.9" r="2.6"/><circle cx="12" cy="19" r="2.6"/><circle cx="7.1" cy="16.9" r="2.6"/><circle cx="5" cy="12" r="2.6"/><circle cx="7.1" cy="7.1" r="2.6"/><circle cx="12" cy="12" r="3.4"/></svg><svg class="transition-motif" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2 C16 8 18 11 18 14 A6 6 0 0 1 6 14 C6 11 8 8 12 2 Z"/><circle cx="12" cy="22.5" r="1.6"/></svg></div>
+      <div class="page-transition__progress"><span></span></div>
+      <p class="page-transition__note">The moments stay with us.</p>
+    </div>
+  </div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Target-lock cursor (design-kit/CURSOR.md) -->
+  <div class="cursor-box" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-label" aria-hidden="true"></div>
+
+  <header class="nav" data-nav>
+    <div class="nav__inner">
+      <div class="nav__pill nav__pill--brand glass">
+        <a class="nav__brand logo-trigger" href="index.html" data-cursor="Back home" aria-label="Sankhya '27 — home">
+          <img src="/img/tiss-logo.png" alt="TISS" width="36" height="40" />
+          <span class="nav__sep" aria-hidden="true"></span>
+          <span class="nav__mark logo-wrap"><img class="logo logo--graffiti" data-logo="graffiti" src="/logo/SANKHYA%20Graffiti%20Comic%20Logo.png" alt="Sankhya" draggable="false" /></span>
+        </a>
+      </div>
+      <nav class="nav__links nav__pill pill-nav glass" aria-label="Primary" data-pill-nav>
+        <span class="pill-nav__ind" aria-hidden="true"></span>
+        <a class="pill-nav__link" href="index.html#lineup" data-cursor="Jump to events">Events</a>
+        <a class="pill-nav__link" href="recap.html" data-cursor="View recap">Recap</a>
+        <a class="pill-nav__link" href="index.html#contact" data-cursor="Reach the team">Contact</a>
+      </nav>
+      <div class="nav__pill nav__pill--cta glass">
+        <a class="btn btn--primary btn--sm" href="#apply" data-cursor="Apply now">
+          <span>Apply</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" /></svg>
+        </a>
+        <button class="nav__toggle" data-cursor="Menu" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="index.html#lineup">Events</a>
+      <a href="recap.html">Recap</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="#apply">Apply</a>
+    </nav>
+  </div>
+
+  <main id="main" class="vol">
+    <!-- ── HERO: hanging ornaments, committee stickers, invitation ── -->
+    <section class="vol-hero" id="top" aria-label="Volunteer" data-sticker-stage>
+      <div class="vol-hang" aria-hidden="true">
+        <span class="hang" style="--x:4%;--len:96px"><span class="sticker" data-sticker="bell" data-hang data-delay="0.00"></span></span>
+        <span class="hang" style="--x:12%;--len:130px"><span class="sticker" data-sticker="nimbu" data-hang data-delay="0.08"></span></span>
+        <span class="hang" style="--x:20%;--len:104px"><span class="sticker" data-sticker="jhumka" data-hang data-delay="0.16"></span></span>
+        <span class="hang" style="--x:28%;--len:148px"><span class="sticker" data-sticker="bell" data-hang data-delay="0.24"></span></span>
+        <span class="hang" style="--x:36%;--len:112px"><span class="sticker" data-sticker="nimbu" data-hang data-delay="0.32"></span></span>
+        <span class="hang" style="--x:44%;--len:138px"><span class="sticker" data-sticker="jhumka" data-hang data-delay="0.40"></span></span>
+      </div>
+      <nav class="vol-collage" aria-label="Committees">
+        <a class="sticker vol-collage__item vol-collage__item--1" href="#apply" data-sticker="auto" data-pick="logistics" data-depth="0.5" data-delay="0.3" data-cursor="Logistics" aria-label="Apply for Logistics"></a>
+        <a class="sticker vol-collage__item vol-collage__item--2" href="#apply" data-sticker="gramophone" data-pick="pr-sponsorship" data-depth="0.3" data-delay="0.4" data-cursor="PR &amp; Sponsorship" aria-label="Apply for PR &amp; Sponsorship"></a>
+        <a class="sticker vol-collage__item vol-collage__item--3" href="#apply" data-sticker="ledger" data-pick="finance" data-depth="0.6" data-delay="0.5" data-cursor="Finance" aria-label="Apply for Finance"></a>
+        <a class="sticker vol-collage__item vol-collage__item--4" href="#apply" data-sticker="quill" data-pick="design" data-depth="0.4" data-delay="0.6" data-cursor="Design" aria-label="Apply for Design"></a>
+        <a class="sticker vol-collage__item vol-collage__item--5" href="#apply" data-sticker="camera" data-pick="digital-media" data-depth="0.7" data-delay="0.7" data-cursor="Digital Media" aria-label="Apply for Digital Media"></a>
+        <a class="sticker vol-collage__item vol-collage__item--6" href="#apply" data-sticker="lotus" data-pick="prakriti" data-depth="0.35" data-delay="0.8" data-cursor="Sustainability" aria-label="Apply for Sustainability"></a>
+        <a class="sticker vol-collage__item vol-collage__item--7" href="#apply" data-sticker="genda" data-pick="decor" data-depth="0.45" data-delay="0.9" data-cursor="Decor" aria-label="Apply for Decor"></a>
+        <a class="sticker vol-collage__item vol-collage__item--8" href="#apply" data-sticker="chai" data-pick="stalls" data-depth="0.55" data-delay="1.0" data-cursor="Stalls" aria-label="Apply for Stalls"></a>
+      </nav>
+      <div class="container vol-hero__inner">
+        <p class="label vol-hero__kicker" data-fade>Sankhya '27 · Volunteer drive</p>
+        <h1 class="vol-hero__who" data-fade><span class="vol-hero__open">Open to</span> <b>BSASS</b> <i>&amp;</i> <b>MSc&nbsp;Analytics</b></h1>
+        <p class="vol-hero__sub" data-fade>Only for students of BS Analytics &amp; Sustainability Studies and MSc Analytics, TISS Mumbai.</p>
+        <a class="vol-hero__scroll" href="#apply" data-cursor="Start" data-fade><span>Apply below</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" /></svg></a>
+      </div>
+    </section>
+
+    <!-- ── APPLY: a night-mela section. Three pop-art cards on the left,
+         a live application card on a lanyard on the right. ───────────── -->
+    <section class="vol-apply" id="apply" aria-labelledby="apply-title" data-field="dark">
+      <div class="field-layer" aria-hidden="true"><canvas class="field-canvas" data-field-canvas></canvas></div>
+      <div class="container">
+        <header class="apply-head" data-field-quiet>
+          <p class="label apply-head__kicker">आवेदन · Application</p>
+          <h2 id="apply-title" class="apply-head__title">Join the <em class="em">crew.</em></h2>
+          <p class="apply-head__note">Six quick steps, about a minute. One application per student, one committee each.</p>
+          <ol class="mala" data-mala aria-label="Progress">
+            <li>Name</li><li>WhatsApp</li><li>Email</li><li>Course</li><li>Batch</li><li>Committee</li>
+          </ol>
+        </header>
+
+        <div class="apply-grid">
+          <form class="apply-form" data-volunteer-form novalidate aria-labelledby="apply-title">
+            <div class="form-error" role="alert" data-form-error hidden></div>
+
+            <section class="qcard qcard--you" data-field-quiet aria-label="About you">
+              <header class="qcard__head"><span class="qcard__no" aria-hidden="true">क</span><h3>About you</h3></header>
+              <fieldset class="step">
+                <legend class="step__label"><span class="step__no" aria-hidden="true">१</span>Your name</legend>
+                <label class="sr-only" for="v-name">Full name</label>
+                <input class="input" id="v-name" name="name" autocomplete="name" placeholder="First and last name" required maxlength="120" />
+                <p class="field__err" data-err="name"></p>
+              </fieldset>
+              <fieldset class="step">
+                <legend class="step__label"><span class="step__no" aria-hidden="true">२</span>WhatsApp number</legend>
+                <label class="sr-only" for="v-whatsapp">WhatsApp number</label>
+                <div class="input-group">
+                  <span class="input-group__prefix" aria-hidden="true">+91</span>
+                  <input class="input" id="v-whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" required maxlength="14" aria-describedby="v-whatsapp-hint" />
+                </div>
+                <p class="field__hint" id="v-whatsapp-hint">The convenors will reach you here.</p>
+                <p class="field__err" data-err="whatsapp"></p>
+              </fieldset>
+              <fieldset class="step">
+                <legend class="step__label"><span class="step__no" aria-hidden="true">३</span>TISS email</legend>
+                <div class="input-group input-group--email">
+                  <label class="sr-only" for="v-email">Email username</label>
+                  <input class="input" id="v-email" name="email_local" autocomplete="username" placeholder="firstname.lastname" required maxlength="64" spellcheck="false" autocapitalize="off" />
+                  <label class="sr-only" for="v-domain">Email domain</label>
+                  <select class="input input-group__select" id="v-domain" name="email_domain" data-domains></select>
+                </div>
+                <p class="field__err" data-err="email"></p>
+              </fieldset>
+            </section>
+
+            <section class="qcard qcard--study" data-field-quiet aria-label="Your studies">
+              <header class="qcard__head"><span class="qcard__no" aria-hidden="true">ख</span><h3>Your studies</h3></header>
+              <fieldset class="step">
+                <legend class="step__label"><span class="step__no" aria-hidden="true">४</span>Course</legend>
+                <div class="choices choices--course" data-courses></div>
+                <p class="field__err" data-err="course"></p>
+              </fieldset>
+              <fieldset class="step step--batch" data-batch-step hidden>
+                <legend class="step__label"><span class="step__no" aria-hidden="true">५</span>Batch</legend>
+                <div class="choices choices--batch" data-batches></div>
+                <p class="field__err" data-err="batch"></p>
+              </fieldset>
+            </section>
+
+            <section class="qcard qcard--committee" data-field-quiet aria-label="Committee">
+              <header class="qcard__head"><span class="qcard__no" aria-hidden="true">ग</span><h3>Pick your committee <span class="qcard__aside">choose one</span></h3></header>
+              <fieldset class="step">
+                <legend class="sr-only">Committee</legend>
+                <div class="vcoms" data-vcoms></div>
+                <p class="field__err" data-err="committee"></p>
+              </fieldset>
+            </section>
+
+            <div class="apply-foot" data-field-quiet>
+              <label class="consent">
+                <input type="checkbox" name="consent" required />
+                <span>My details are correct, and I'll be available during Sankhya '27 and its build-up.</span>
+              </label>
+              <p class="field__err" data-err="consent"></p>
+              <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+              <button class="btn btn--primary btn--lg apply-submit" type="submit" data-cursor="Send">
+                <span data-submit-label>Send application</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" /></svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- success replaces the form; the card stays and gets stamped -->
+          <div class="vol-done" data-done hidden tabindex="-1" aria-live="polite" data-field-quiet>
+            <span class="sticker vol-done__diya" data-sticker="diya" data-no-intro aria-hidden="true"></span>
+            <p class="label">Application received</p>
+            <h2 class="vol-done__title">Swagat hai, <em class="em" data-done-name>friend</em>.</h2>
+            <p class="vol-done__text" data-done-text></p>
+            <a class="btn btn--ghost" href="index.html"><span>Back to Sankhya '27</span></a>
+          </div>
+
+          <!-- live application card on a lanyard -->
+          <aside class="vcard-wrap" aria-label="Your application, as you fill it" data-preview data-field-quiet>
+            <div class="lanyard" aria-hidden="true"><span></span></div>
+            <div class="vcard" data-vcard>
+              <span class="vcard__hole" aria-hidden="true"></span>
+              <div class="vcard__band"><span>Sankhya '27</span><span>Volunteer</span></div>
+              <div class="vcard__art" data-preview-motif aria-hidden="true"></div>
+              <p class="vcard__kicker" data-preview-kicker>Choose a committee</p>
+              <h3 class="vcard__title" data-preview-title>Where will you fit?</h3>
+              <p class="vcard__text" data-preview-text>Every committee keeps a part of Sankhya alive. Pick one to see what it does.</p>
+              <dl class="vcard__rows">
+                <div><dt>Name</dt><dd data-card="name">Your name</dd></div>
+                <div><dt>Course</dt><dd data-card="course">—</dd></div>
+                <div><dt>Email</dt><dd data-card="email">—</dd></div>
+              </dl>
+              <div class="vcard__stamp" data-stamp hidden aria-hidden="true"><span lang="hi">स्वागत</span><b>Applied</b></div>
+            </div>
+            <ol class="steps-next">
+              <li><span class="sticker" data-sticker="quill" data-paper="false" data-no-intro></span><p><b>Apply here</b>One minute, one committee.</p></li>
+              <li><span class="sticker" data-sticker="chai" data-paper="false" data-no-intro></span><p><b>A WhatsApp from us</b>The convenors reach out.</p></li>
+              <li><span class="sticker" data-sticker="genda" data-paper="false" data-no-intro></span><p><b>Onboarding</b>Meet your committee.</p></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-sticker-stage data-field="dark">
+    <div class="footer__field" aria-hidden="true"><canvas class="footer__canvas" data-field-canvas></canvas></div>
+    <div class="container">
+      <div class="footer__top" data-field-quiet>
+        <div class="footer__brand">
+          <img src="/img/tiss-logo.png" alt="Tata Institute of Social Sciences" width="40" height="44" />
+          <p class="muted">Sankhya — the annual cultural fest of <a class="link" href="https://tiss.ac.in/view/11/projects/all-projects/labour-market-research-facility/" target="_blank" rel="noopener" data-cursor="Open LMRF" title="Labour Market Research Facility">LMRF (Labour Market Research Facility)</a>, Tata Institute of Social Sciences, Mumbai.</p>
+        </div>
+        <nav class="footer__links" aria-label="Footer">
+          <a class="link" href="#lineup" data-cursor="Jump to events">Events</a>
+          <a class="link" href="recap.html" data-cursor="View recap">Recap</a>
+          <a class="link" href="#register" data-cursor="Opens soon">Register</a>
+          <a class="link" href="#contact" data-cursor="Reach the team">Contact</a>
+          <a class="link" href="https://www.instagram.com/tiss.sankhya" target="_blank" rel="noopener" data-cursor="Open Instagram">Instagram</a>
+        </nav>
+        <a class="btn btn--ghost btn--sm" href="#top" data-top data-cursor="Back to top"><span>Back to top</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" /></svg></a>
+      </div>
+      <a class="footer__mark logo-trigger" href="#top" data-cursor="Back to top" aria-label="Sankhya '27 — back to top"><span class="logo-wrap"><img class="logo logo--graffiti" data-logo="graffiti" src="/logo/SANKHYA%20Graffiti%20Comic%20Logo.png" alt="Sankhya" draggable="false" /></span></a>
+      <div class="footer__bottom mono muted" data-field-quiet>
+        <span>© <span data-year></span> Sankhya, TISS Mumbai</span>
+        <span>Many roots. One Sankhya.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
