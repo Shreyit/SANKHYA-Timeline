@@ -80,7 +80,7 @@ export function initFilmGallery() {
     const left = Math.max(0, centers[index] - viewport.clientWidth / 2);
     if (tween?.scrollTrigger && distance > 0) {
       const trigger = tween.scrollTrigger;
-      scrollToTarget(trigger.start + Math.min(1, left / distance) * (trigger.end - trigger.start), { offset: 0, duration: .55 });
+      scrollToTarget(trigger.start + (index / Math.max(1, frames.length - 1)) * (trigger.end - trigger.start), { offset: 0, duration: .8 });
     } else {
       viewport.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
@@ -107,6 +107,14 @@ export function initFilmGallery() {
     img.addEventListener('error', failed);
     if (img.complete && !img.naturalWidth) failed();
   });
+  // Fetch and decode every frame up front, so none pops in mid-roll.
+  const warm = () => frames.forEach((frame) => {
+    const img = $('img', frame);
+    img.loading = 'eager';
+    img.decode?.().catch(() => {});
+  });
+  if (document.readyState === 'complete') warm();
+  else addEventListener('load', warm, { once: true });
   select(0);
 
   const media = gsap.matchMedia();
@@ -125,19 +133,23 @@ export function initFilmGallery() {
         // the responsive container instead, before ScrollTrigger reverts it.
         const style = getComputedStyle(container);
         const width = container.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-        section.style.setProperty('--film-leader', `${Math.round(width * .34)}px`);
+        // No empty leader: the reel opens on the first photo and ends on the last.
+        section.style.removeProperty('--film-leader');
         measure(width);
       };
       layout();
-      // Pin the panel, move only its child. A short, bounded scroll distance
-      // keeps future photo collections from turning into a long vertical page.
+      // Pin the panel, move only its child. Each frame gets a steady share of
+      // vertical scroll, the scrub eases the strip behind the wheel, and the
+      // reel settles on a whole frame when scrolling stops.
+      const steps = Math.max(1, frames.length - 1);
       tween = gsap.fromTo(track, { x: 0 }, {
         x: () => -distance, ease: 'none',
-        onUpdate() { nearest(distance * this.progress()); },
+        onUpdate() { select(Math.round(this.progress() * steps)); },
         scrollTrigger: {
           id: 'recap-filmstrip', trigger: section, start: 'top 96px',
-          end: () => `+=${Math.min(Math.max(420, distance * .7), innerHeight * 1.6)}`,
-          pin: true, scrub: .45, anticipatePin: 1,
+          end: () => `+=${Math.max(420, steps * Math.min(innerHeight * .5, 420))}`,
+          pin: true, scrub: 1.1, anticipatePin: 1,
+          snap: { snapTo: 1 / steps, inertia: false, duration: { min: .25, max: .7 }, delay: .12, ease: 'power2.inOut' },
           invalidateOnRefresh: true, refreshPriority: 1,
           onRefreshInit: layout,
         },

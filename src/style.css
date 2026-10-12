@@ -421,7 +421,7 @@ body.in-recap { --cursor-accent: var(--p-green); --cursor-ink: var(--p-sand); }
 .film-gallery__viewport { position: relative; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--c-accent) transparent; padding-block: var(--space-2); }
 .film-gallery.is-reeling .film-gallery__viewport { overflow: hidden; scroll-snap-type: none; }
 .filmstrip { position: relative; display: flex; width: max-content; min-width: 100%; justify-content: center; align-items: start; gap: var(--space-5); padding: var(--film-rail) var(--film-leader); background: url('/elements/film/film-simple.svg?v=2') left center / 720px 100% repeat-x; }
-.film-gallery.is-reeling .filmstrip { justify-content: flex-start; }
+.film-gallery.is-reeling .filmstrip { justify-content: flex-start; will-change: transform; }
 .filmstrip__frame { flex: none; width: var(--film-frame-width); scroll-snap-align: center; }
 .filmstrip__frame figure { margin: 0; }
 .filmstrip__photo { --film-canvas-height: calc(var(--film-frame-width) * .5625 + var(--film-rail) + var(--film-rail)); --film-photo-inset: calc(var(--film-canvas-height) * .04); position: relative; aspect-ratio: 16 / 9; }
