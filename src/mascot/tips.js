@@ -49,7 +49,7 @@ export const SECTIONS = [
   {
     key: 'contact', artifact: 'parrot', selector: '#contact', label: 'Contact', mood: 'happy',
     tips: [
-      "Find the team that matches your question and reach its heads directly — the convenors are at the top.",
+      "Not sure who to ask? Start with the convenors — committee heads appear here once they are elected.",
       'General questions? sankhya@tiss.ac.in reaches the whole core team.',
     ],
     cta: { label: 'Email the team', href: 'mailto:sankhya@tiss.ac.in' },

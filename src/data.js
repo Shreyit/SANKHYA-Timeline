@@ -50,8 +50,165 @@ export const recap = {
   year: '2026',
   quote: 'Come and watch, as the magical circle of ideas, action, and celebration comes alive.',
   dates: 'March 14 – 16, 2026',
-  // Real archive photos only. Add frames here; the filmstrip grows sideways.
+  // Real archive photos only, in schedule order. Frames are built from the camera
+  // originals by scripts/build_recap_photos.py; the filmstrip grows sideways.
   photos: [
+    {
+      id: 'conference-01', eventId: 'conference',
+      src: '/img/recap/events/conference/conference-01-1600.webp',
+      srcset: '/img/recap/events/conference/conference-01-960.webp 960w, /img/recap/events/conference/conference-01-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'Speakers at the podium and a memento handed over in front of the Sankhya academic event slide.',
+    },
+    {
+      id: 'conference-02', eventId: 'conference',
+      src: '/img/recap/events/conference/conference-02-1600.webp',
+      srcset: '/img/recap/events/conference/conference-02-960.webp 960w, /img/recap/events/conference/conference-02-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'Guests receiving mementos while delegates follow the conference from the lecture hall.',
+    },
+    {
+      id: 'conference-03', eventId: 'conference',
+      src: '/img/recap/events/conference/conference-03-1600.webp',
+      srcset: '/img/recap/events/conference/conference-03-960.webp 960w, /img/recap/events/conference/conference-03-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'Delegates listening from the curved benches of the conference hall.',
+    },
+    {
+      id: 'surreal-01', eventId: 'surreal',
+      src: '/img/recap/events/surreal/surreal-01-1600.webp',
+      srcset: '/img/recap/events/surreal/surreal-01-960.webp 960w, /img/recap/events/surreal/surreal-01-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'A solo singer on the green Sankhya stage, seen from the back of the hall.',
+    },
+    {
+      id: 'surreal-02', eventId: 'surreal',
+      src: '/img/recap/events/surreal/surreal-02-1600.webp',
+      srcset: '/img/recap/events/surreal/surreal-02-960.webp 960w, /img/recap/events/surreal/surreal-02-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'A guitarist and a singer performing, and a prize handed over on the blue-lit Sankhya stage.',
+    },
+    {
+      id: 'stalls-01', eventId: 'stalls',
+      src: '/img/recap/events/stalls/stalls-01-1600.webp',
+      srcset: '/img/recap/events/stalls/stalls-01-960.webp 960w, /img/recap/events/stalls/stalls-01-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'Students browsing a stall of football jerseys, stationery and trinkets.',
+      title: 'Stalls', caption: 'Food, craft and flower stalls',
+      description: 'The mela ground between events: burgers, jerseys, thrift, trinkets and fresh flowers.',
+    },
+    {
+      id: 'stalls-02', eventId: 'stalls',
+      src: '/img/recap/events/stalls/stalls-02-1600.webp',
+      srcset: '/img/recap/events/stalls/stalls-02-960.webp 960w, /img/recap/events/stalls/stalls-02-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'Two stall-keepers holding up stickers at a table of handmade badges and prints.',
+      title: 'Stalls', caption: 'Food, craft and flower stalls',
+      description: 'The mela ground between events: burgers, jerseys, thrift, trinkets and fresh flowers.',
+    },
+    {
+      id: 'stalls-03', eventId: 'stalls',
+      src: '/img/recap/events/stalls/stalls-03-1600.webp',
+      srcset: '/img/recap/events/stalls/stalls-03-960.webp 960w, /img/recap/events/stalls/stalls-03-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'Sliders on a tray beside the M’s Burgers stand.',
+      title: 'Stalls', caption: 'Food, craft and flower stalls',
+      description: 'The mela ground between events: burgers, jerseys, thrift, trinkets and fresh flowers.',
+    },
+    {
+      id: 'stalls-04', eventId: 'stalls',
+      src: '/img/recap/events/stalls/stalls-04-1600.webp',
+      srcset: '/img/recap/events/stalls/stalls-04-960.webp 960w, /img/recap/events/stalls/stalls-04-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'A thrift clothes stall, a fresh bouquet held up, and the flower stall with jars of blooms.',
+      title: 'Stalls', caption: 'Food, craft and flower stalls',
+      description: 'The mela ground between events: burgers, jerseys, thrift, trinkets and fresh flowers.',
+    },
+    {
+      id: 'stalls-05', eventId: 'stalls',
+      src: '/img/recap/events/stalls/stalls-05-1600.webp',
+      srcset: '/img/recap/events/stalls/stalls-05-960.webp 960w, /img/recap/events/stalls/stalls-05-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'Visitors at a stall of rackets, toys and games under the yellow canopy.',
+      title: 'Stalls', caption: 'Food, craft and flower stalls',
+      description: 'The mela ground between events: burgers, jerseys, thrift, trinkets and fresh flowers.',
+    },
+    {
+      id: 'stalls-06', eventId: 'stalls',
+      src: '/img/recap/events/stalls/stalls-06-1600.webp',
+      srcset: '/img/recap/events/stalls/stalls-06-960.webp 960w, /img/recap/events/stalls/stalls-06-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'A bouquet of gypsophila and wild flowers handed across the flower stall.',
+      title: 'Stalls', caption: 'Food, craft and flower stalls',
+      description: 'The mela ground between events: burgers, jerseys, thrift, trinkets and fresh flowers.',
+    },
+    {
+      id: 'stalls-07', eventId: 'stalls',
+      src: '/img/recap/events/stalls/stalls-07-1600.webp',
+      srcset: '/img/recap/events/stalls/stalls-07-960.webp 960w, /img/recap/events/stalls/stalls-07-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'Friends catching up between the stalls, and a Sankhya \'26 crew tee on the mela ground.',
+      title: 'Stalls', caption: 'Food, craft and flower stalls',
+      description: 'The mela ground between events: burgers, jerseys, thrift, trinkets and fresh flowers.',
+    },
+    {
+      id: 'stalls-08', eventId: 'stalls',
+      src: '/img/recap/events/stalls/stalls-08-1600.webp',
+      srcset: '/img/recap/events/stalls/stalls-08-960.webp 960w, /img/recap/events/stalls/stalls-08-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'A crowd gathered around the stall tables on the mela ground.',
+      title: 'Stalls', caption: 'Food, craft and flower stalls',
+      description: 'The mela ground between events: burgers, jerseys, thrift, trinkets and fresh flowers.',
+    },
+    {
+      id: 'waste-renaissance-01', eventId: 'waste-renaissance',
+      src: '/img/recap/events/waste-renaissance/waste-renaissance-01-1600.webp',
+      srcset: '/img/recap/events/waste-renaissance/waste-renaissance-01-960.webp 960w, /img/recap/events/waste-renaissance/waste-renaissance-01-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'A “There is no planet B” installation built from chicken wire and discarded packaging.',
+    },
+    {
+      id: 'waste-renaissance-02', eventId: 'waste-renaissance',
+      src: '/img/recap/events/waste-renaissance/waste-renaissance-02-1600.webp',
+      srcset: '/img/recap/events/waste-renaissance/waste-renaissance-02-960.webp 960w, /img/recap/events/waste-renaissance/waste-renaissance-02-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'A painted portrait standee and the “There is no planet B” installation at night.',
+    },
+    {
+      id: 'pulse-01', eventId: 'pulse',
+      src: '/img/recap/events/pulse/pulse-01-1600.webp',
+      srcset: '/img/recap/events/pulse/pulse-01-960.webp 960w, /img/recap/events/pulse/pulse-01-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'A solo dancer in a lilac saree beneath the Sankhya letters.',
+    },
+    {
+      id: 'pulse-02', eventId: 'pulse',
+      src: '/img/recap/events/pulse/pulse-02-1600.webp',
+      srcset: '/img/recap/events/pulse/pulse-02-960.webp 960w, /img/recap/events/pulse/pulse-02-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'A solo dancer mid-pose on the star-studded Sankhya stage.',
+    },
+    {
+      id: 'crew-sync-01', eventId: 'crew-sync',
+      src: '/img/recap/events/crew-sync/crew-sync-01-1600.webp',
+      srcset: '/img/recap/events/crew-sync/crew-sync-01-960.webp 960w, /img/recap/events/crew-sync/crew-sync-01-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'A dance crew in matching outfits performing on the green Sankhya stage.',
+    },
+    {
+      id: 'the-carbon-inheritance-01', eventId: 'the-carbon-inheritance',
+      src: '/img/recap/events/the-carbon-inheritance/the-carbon-inheritance-01-1600.webp',
+      srcset: '/img/recap/events/the-carbon-inheritance/the-carbon-inheritance-01-960.webp 960w, /img/recap/events/the-carbon-inheritance/the-carbon-inheritance-01-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'An actor delivering a monologue at the microphone.',
+    },
+    {
+      id: 'the-carbon-inheritance-02', eventId: 'the-carbon-inheritance',
+      src: '/img/recap/events/the-carbon-inheritance/the-carbon-inheritance-02-1600.webp',
+      srcset: '/img/recap/events/the-carbon-inheritance/the-carbon-inheritance-02-960.webp 960w, /img/recap/events/the-carbon-inheritance/the-carbon-inheritance-02-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'Three actors on stage during The Carbon Inheritance.',
+    },
     {
       id: 'fashion-01',
       eventId: 're-vogue',
@@ -60,6 +217,90 @@ export const recap = {
       width: 1600, height: 900,
       alt: 'Participants on the Re: Vogue runway in front of the Sankhya stage backdrop.',
       title: 'Re: Vogue', caption: 'Sustainable Fashion Show', day: 'Day 03',
+    },
+    {
+      id: 're-vogue-02', eventId: 're-vogue',
+      src: '/img/recap/events/re-vogue/re-vogue-02-1600.webp',
+      srcset: '/img/recap/events/re-vogue/re-vogue-02-960.webp 960w, /img/recap/events/re-vogue/re-vogue-02-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'A model in denim and sunglasses on the blue-lit runway.',
+    },
+    {
+      id: 're-vogue-03', eventId: 're-vogue',
+      src: '/img/recap/events/re-vogue/re-vogue-03-1600.webp',
+      srcset: '/img/recap/events/re-vogue/re-vogue-03-960.webp 960w, /img/recap/events/re-vogue/re-vogue-03-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'A model in a patchwork shirt walking beneath the Sankhya letters.',
+    },
+    {
+      id: 're-vogue-04', eventId: 're-vogue',
+      src: '/img/recap/events/re-vogue/re-vogue-04-1600.webp',
+      srcset: '/img/recap/events/re-vogue/re-vogue-04-960.webp 960w, /img/recap/events/re-vogue/re-vogue-04-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'Three models in hand-painted tees on the Re: Vogue runway.',
+    },
+    {
+      id: 're-vogue-05', eventId: 're-vogue',
+      src: '/img/recap/events/re-vogue/re-vogue-05-1600.webp',
+      srcset: '/img/recap/events/re-vogue/re-vogue-05-960.webp 960w, /img/recap/events/re-vogue/re-vogue-05-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'A model in a patchwork striped shirt posing on the ramp.',
+    },
+    {
+      id: 're-vogue-06', eventId: 're-vogue',
+      src: '/img/recap/events/re-vogue/re-vogue-06-1600.webp',
+      srcset: '/img/recap/events/re-vogue/re-vogue-06-960.webp 960w, /img/recap/events/re-vogue/re-vogue-06-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'Two models posing together in reworked outfits under coloured lights.',
+    },
+    {
+      id: 're-vogue-07', eventId: 're-vogue',
+      src: '/img/recap/events/re-vogue/re-vogue-07-1600.webp',
+      srcset: '/img/recap/events/re-vogue/re-vogue-07-960.webp 960w, /img/recap/events/re-vogue/re-vogue-07-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'Three models in upcycled outfits lined up on the blue stage.',
+    },
+    {
+      id: 're-vogue-08', eventId: 're-vogue',
+      src: '/img/recap/events/re-vogue/re-vogue-08-1600.webp',
+      srcset: '/img/recap/events/re-vogue/re-vogue-08-960.webp 960w, /img/recap/events/re-vogue/re-vogue-08-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'Models in reworked sarees and corsets walking in line.',
+    },
+    {
+      id: 're-vogue-09', eventId: 're-vogue',
+      src: '/img/recap/events/re-vogue/re-vogue-09-1600.webp',
+      srcset: '/img/recap/events/re-vogue/re-vogue-09-960.webp 960w, /img/recap/events/re-vogue/re-vogue-09-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'Models in pink, white and denim looks holding a final pose.',
+    },
+    {
+      id: 're-vogue-10', eventId: 're-vogue',
+      src: '/img/recap/events/re-vogue/re-vogue-10-1600.webp',
+      srcset: '/img/recap/events/re-vogue/re-vogue-10-960.webp 960w, /img/recap/events/re-vogue/re-vogue-10-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'A model in a draped saree look on stage, and a model walking through the audience.',
+    },
+    {
+      id: 're-vogue-11', eventId: 're-vogue',
+      src: '/img/recap/events/re-vogue/re-vogue-11-1600.webp',
+      srcset: '/img/recap/events/re-vogue/re-vogue-11-960.webp 960w, /img/recap/events/re-vogue/re-vogue-11-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'The menswear line walking out under red light.',
+    },
+    {
+      id: 're-vogue-12', eventId: 're-vogue',
+      src: '/img/recap/events/re-vogue/re-vogue-12-1600.webp',
+      srcset: '/img/recap/events/re-vogue/re-vogue-12-960.webp 960w, /img/recap/events/re-vogue/re-vogue-12-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'The full Re: Vogue cast on the smoky stage for the finale.',
+    },
+    {
+      id: 're-vogue-13', eventId: 're-vogue',
+      src: '/img/recap/events/re-vogue/re-vogue-13-1600.webp',
+      srcset: '/img/recap/events/re-vogue/re-vogue-13-960.webp 960w, /img/recap/events/re-vogue/re-vogue-13-1600.webp 1600w',
+      width: 1600, height: 900,
+      alt: 'The Re: Vogue cast together after the show.',
     },
   ],
   // Counted from the published 2026 schedule — edit freely (footfall, colleges…).
@@ -125,20 +366,20 @@ export const recap = {
 };
 
 // ── Core committee ──────────────────────────────────────────────────────
-// Fill in names / phones / emails. Empty strings render as "To be announced".
-// Core committee, one block per team (2–4 heads each).
-// people: { name, role, email, phone ('+91…'), photo ('/img/team/<file>.jpg', or '' for initials) }
-// A team with no people yet shows a "to be announced" card.
-export const committee = [
-  { team: 'Convenors', area: 'Overall heads', people: [
+// The Contact section: convenors, then one card per volunteer committee
+// (labels and stickers come from features/volunteer-options.js), then the
+// website maintainer.
+// person: { name, role, email, phone ('+91…'), photo ('/img/team/<file>.jpg', or '' for initials) }
+export const core = {
+  convenors: [
     { name: 'Shreyit Sinha', role: 'Convenor', email: 'm2024bsass027@stud.tiss.ac.in', phone: '+917759811300', photo: '' },
     { name: 'Ravi Pratap Singh', role: 'Convenor', email: 'm2024bsass022@stud.tiss.ac.in', phone: '+916392637140', photo: '' },
-  ] },
-  { team: 'Events & Competitions', area: 'Events heads', people: [] },
-  { team: 'Sponsorship & Partnerships', area: 'Sponsorship heads', people: [] },
-  { team: 'Marketing & PR', area: 'PR heads', people: [] },
-  { team: 'Academic & Conference', area: 'Academic leads', people: [] },
-  { team: 'Design & Media', area: 'Design leads', people: [] },
-  { team: 'Hospitality & Logistics', area: 'Operations heads', people: [] },
-  { team: 'Tech & Registrations', area: 'Tech leads', people: [] },
-];
+  ],
+  // committee heads, keyed by committee id (2–4 each once elected).
+  // A committee with no heads yet reads "Heads to be announced".
+  heads: {
+    logistics: [], 'pr-sponsorship': [], finance: [], design: [], 'digital-media': [],
+    prakriti: [], decor: [], stalls: [], stage: [],
+  },
+  website: { name: 'Shreyit Sinha', role: 'Website maintainer', email: 'm2024bsass027@stud.tiss.ac.in', phone: '' },
+};

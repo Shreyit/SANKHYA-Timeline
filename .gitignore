@@ -17,3 +17,10 @@ supabase/.branches/
 
 # reference art (other artists) — local only, never published
 design-kit/cultural/
+
+# recap camera originals (~10 MB each) stay local; the site serves the WebP
+# frames made by scripts/build_recap_photos.py
+public/img/recap/events/**/*.JPG
+public/img/recap/events/**/*.jpg
+public/img/recap/events/**/*.HEIC
+public/img/recap/events/**/*.heic

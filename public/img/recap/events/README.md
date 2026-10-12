@@ -1,6 +1,6 @@
 # Sankhya event photo library
 
-Each scheduled event has a folder. The existing fashion photograph and its responsive copies are in re-vogue/. Keep originals alongside browser-sized WebP copies.
+Each scheduled event has a folder. Drop camera originals (JPG or HEIC) into it: they stay local and git-ignored. Add them to FRAMES in scripts/build_recap_photos.py (portrait shots go two or three to a frame) and run `python3 scripts/build_recap_photos.py` to write the 960 and 1600 px WebP frames.
 
 Register chosen photographs in recap.photos in src/data.js using eventId, src, srcset, width, height and alt. Event names, days, categories and descriptions come from recap.events; they appear below the film, never over the photos.
 
@@ -24,3 +24,4 @@ Only registered, real photographs appear. Empty event folders do not generate pl
 | Voices Behind the Data | voices-behind-the-data/ | Day 01 |
 | Loop Lapeta | loop-lapeta/ | Day 02 |
 | Aftermovie Screening | aftermovie-screening/ | Day 02 |
+| Stalls (mela ground, no event entry) | stalls/ | — |

@@ -1,7 +1,8 @@
-// Renders data-driven blocks (stats, event photographs, committee…) from data.js.
+// Renders data-driven blocks (stats, event photographs, core team…) from data.js.
 import { gsap, ScrollTrigger, SplitText } from '../core/gsap.js';
 import { $, $$, reduce, finePointer, esc, pad2 } from '../core/env.js';
-import { fest, marquee, recap, committee, culture, lineup } from '../data.js';
+import { fest, marquee, recap, core, culture, lineup } from '../data.js';
+import { COMMITTEES } from './volunteer-options.js';
 import { glyphSvg } from '../brand/artifacts.js';
 
 /* ── Render content from data.js ───────────────────────
@@ -72,30 +73,57 @@ export function render() {
   }
 
   const committeeEl = $('[data-committee]');
-
   const mail = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg>';
   const phone = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5h-2a1 1 0 0 0-1 1C2.5 9 7 13.5 12.5 13.5a1 1 0 0 0 1-1v-2l-2.5-1-1.2 1.2A7 7 0 0 1 5.3 6.2L6.5 5z"/></svg>';
+  const code = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>';
   const initials = (name) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
-  const person = (m) => `
-    <li class="person">
-      <span class="person__photo">${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy" />` : `<span aria-hidden="true">${esc(initials(m.name))}</span>`}</span>
-      <span class="person__who"><b>${esc(m.name)}</b><span>${esc(m.role)}</span></span>
-      <span class="person__reach">
-        ${m.email ? `<a class="icon-btn" href="mailto:${esc(m.email)}" data-cursor="${esc(m.email)}" aria-label="Email ${esc(m.name)}">${mail}</a>` : ''}
-        ${m.phone ? `<a class="icon-btn" href="tel:${esc(m.phone)}" data-cursor="Call ${esc(m.phone)}" aria-label="Call ${esc(m.name)}">${phone}</a>` : ''}
+  const showPhone = (p) => p.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2');
+  const face = (m) => `<span class="lead__photo">${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy" />` : `<span aria-hidden="true">${esc(initials(m.name))}</span>`}</span>`;
+  const reach = (m) => `
+    ${m.email ? `<a class="reach" href="mailto:${esc(m.email)}" data-cursor="Email ${esc(m.name.split(' ')[0])}">${mail}<span>${esc(m.email)}</span></a>` : ''}
+    ${m.phone ? `<a class="reach" href="tel:${esc(m.phone)}" data-cursor="Call ${esc(m.name.split(' ')[0])}">${phone}<span>${esc(showPhone(m.phone))}</span></a>` : ''}`;
+  const lead = (m) => `
+    <li class="lead">
+      ${face(m)}
+      <span class="lead__who"><b>${esc(m.name)}</b><span>${esc(m.role)}</span></span>
+      <span class="lead__reach">${reach(m)}</span>
+    </li>`;
+  const head = (m) => `
+    <li class="chead">
+      <b>${esc(m.name)}</b>
+      ${m.email ? `<a href="mailto:${esc(m.email)}" aria-label="Email ${esc(m.name)}" data-cursor="Email">${mail}</a>` : ''}
+      ${m.phone ? `<a href="tel:${esc(m.phone)}" aria-label="Call ${esc(m.name)}" data-cursor="Call">${phone}</a>` : ''}
+    </li>`;
+  const com = (c) => {
+    const heads = core.heads[c.id] || [];
+    return `
+    <li class="ccom">
+      <span class="ccom__art"><span class="sticker" data-sticker="${esc(c.artifact)}" data-sticker-host=".ccom" data-no-intro></span></span>
+      <span class="ccom__body">
+        <span class="ccom__hindi" lang="hi">${esc(c.hindi)}</span>
+        <b class="ccom__name">${esc(c.label)}</b>
+        ${heads.length
+          ? `<ul class="ccom__heads">${heads.map(head).join('')}</ul>`
+          : '<span class="ccom__tba">Heads to be announced</span>'}
       </span>
     </li>`;
-  if (committeeEl) committeeEl.innerHTML = committee.map((t, i) => `
-    <section class="team" aria-labelledby="team-${i + 1}">
-      <header class="team__head">
-        <span class="team__no">${pad2(i + 1)}</span>
-        <h3 id="team-${i + 1}" class="team__name">${esc(t.team)}</h3>
-        <span class="team__area">${esc(t.area)}</span>
-      </header>
-      <ul class="people">
-        ${t.people.length ? t.people.map(person).join('') : '<li class="person person--tba"><span class="person__photo"><span aria-hidden="true">?</span></span><span class="person__who"><b>To be announced</b><span>Heads are being chosen</span></span></li>'}
-      </ul>
-    </section>`).join('');
+  };
+  const w = core.website;
+  if (committeeEl) committeeEl.innerHTML = `
+    <section class="core__block" aria-labelledby="core-convenors">
+      <header class="core__head"><h3 id="core-convenors">Convenors</h3><span>Overall heads · start here</span></header>
+      <ul class="leads">${core.convenors.map(lead).join('')}</ul>
+    </section>
+    <section class="core__block" aria-labelledby="core-committees">
+      <header class="core__head"><h3 id="core-committees">Committees</h3><span>${COMMITTEES.length} teams · heads added once elected</span></header>
+      <ul class="ccoms">${COMMITTEES.map(com).join('')}</ul>
+    </section>
+    <aside class="maint" aria-label="Website maintainer">
+      <span class="maint__icon">${code}</span>
+      <span class="maint__who"><span>${esc(w.role)}</span><b>${esc(w.name)}</b></span>
+      <span class="maint__note">Something broken on the site?</span>
+      ${w.email ? `<a class="reach reach--solid" href="mailto:${esc(w.email)}?subject=${encodeURIComponent("Sankhya '27 website")}" data-cursor="Report an issue">${mail}<span>Write to ${esc(w.name.split(' ')[0])}</span></a>` : ''}
+    </aside>`;
 
   // Registration: the buttons link to the volunteer drive in the HTML itself, so
   // they work before (or without) this script. With registration closed they
