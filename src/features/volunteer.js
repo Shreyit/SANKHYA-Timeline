@@ -49,8 +49,8 @@ function initForm(form) {
   };
 
   // Tiles act like radio buttons, or allow two picks (numbered 1 and 2) for
-  // BSASS 2024-28. Finance (and any future restricted committee) is only for
-  // its course + batch.
+  // BSASS 2024-28. A restricted committee (via `only` in volunteer-options.js)
+  // is only pickable for its course + batch.
   const aside = $('[data-com-aside]', form);
   const pick = (id, on) => {
     state.committees = state.committees.filter((x) => x !== id);

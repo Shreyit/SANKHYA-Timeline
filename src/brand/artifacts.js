@@ -600,6 +600,20 @@ const ARTIFACTS = {
     <g class="a-eyes"><circle cx="56" cy="32" r="2.2" fill="${K}"/></g>`,
   },
 
+  /* naag — a coiled folk cobra, hood raised, tongue flicks on hover */
+  snake: {
+    label: 'Naag',
+    body: `<g ${ink()}>
+      <path d="M60 46 Q38 46 36 30 Q34 14 60 10 Q86 14 84 30 Q82 46 60 46 Z" fill="${T}"/>
+      <path d="M60 46 Q28 50 26 74 Q24 96 52 100 Q82 104 94 82 Q104 64 88 54 Q74 46 66 56 Q60 63 66 68" fill="none" stroke="${T}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M60 46 Q28 50 26 74 Q24 96 52 100 Q82 104 94 82 Q104 64 88 54 Q74 46 66 56 Q60 63 66 68" fill="none" stroke="${Y}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/>
+      <circle cx="60" cy="28" r="15" fill="${T}"/>
+      <path d="M46 24 Q60 16 74 24" fill="none" stroke-width="2.4"/>
+    </g>
+    <g class="a-eyes"><circle cx="52" cy="26" r="2.4" fill="${K}"/><circle cx="68" cy="26" r="2.4" fill="${K}"/></g>`,
+    fx: `<g class="a-tongue" opacity="0"><path d="M60 40 L60 52 M60 52 L55 59 M60 52 L65 59" fill="none" stroke="${R}" stroke-width="2.2" stroke-linecap="round"/></g>`,
+  },
+
   /* Kalighat face — big eyes, sindoor, bindi and jhumkas */
   kalighat: {
     label: 'Kalighat',

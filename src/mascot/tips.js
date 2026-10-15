@@ -1,7 +1,7 @@
 // What Sanku says, per part of the page. Edit freely — order = page order.
 //   selector  element that marks the part (first match on the page is used)
 //   label     small kicker above the tip
-//   artifact  which folk character Sanku becomes here — animals and people only
+//   artifact  which folk animal Sanku becomes here — animals only
 //             (src/brand/artifacts.js)
 //   mood      'happy' | 'curious' | 'excited' | 'proud'  (how Sanku reacts on arrival)
 //   tips      cycled with "Next tip" / tapping Sanku
@@ -18,7 +18,7 @@ export const SECTIONS = [
     cta: { label: 'See recap', href: 'recap.html' },
   },
   {
-    key: 'about', artifact: 'kalighat', selector: '#about', label: 'About', mood: 'curious',
+    key: 'about', artifact: 'snake', selector: '#about', label: 'About', mood: 'curious',
     tips: [
       'Sankhya is run by LMRF, the Labour Market Research Facility at TISS Mumbai — culture, measured.',
       'Two days of culturals. Bring a friend (or a whole crew).',
@@ -76,13 +76,13 @@ export const SECTIONS = [
   },
   // ── volunteer page ───────────────────────────────────
   {
-    key: 'vol-hero', artifact: 'kathakali', selector: '.vol-hero', label: 'Volunteer', mood: 'excited',
+    key: 'vol-hero', artifact: 'cow', selector: '.vol-hero', label: 'Volunteer', mood: 'excited',
     tips: ['Volunteering is open to BS Analytics & Sustainability Studies and MSc Analytics students.', 'You pick one committee (BSASS 2024-28 can pick two). Choose the one you can give the most time to.'],
     cta: { label: 'Start the form', href: '#apply' },
   },
   {
-    key: 'vol-apply', artifact: 'warli', selector: '.vol-apply', label: 'Application', mood: 'curious',
-    tips: ['Use your TISS email, @stud.tiss.ac.in or @tiss.edu. Pick the ending from the menu.', 'Finance is open to BSASS students of the 2024–28 batch only.', 'The Sustainability committee tracks our emissions and writes the GHG and sustainability reports.'],
+    key: 'vol-apply', artifact: 'fish', selector: '.vol-apply', label: 'Application', mood: 'curious',
+    tips: ['Use your TISS email, @stud.tiss.ac.in or @tiss.edu. Pick the ending from the menu.', 'Fashion designs and makes every outfit for the fashion show.', 'The Sustainability committee tracks our emissions and writes the GHG and sustainability reports.'],
   },
   // ── both ─────────────────────────────────────────────
   {

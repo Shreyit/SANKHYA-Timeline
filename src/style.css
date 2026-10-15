@@ -727,7 +727,6 @@ body.in-recap { --cursor-accent: var(--p-green); --cursor-ink: var(--p-sand); }
 .vol-collage__item--6 { right: 2%; top: 38%; rotate: 4deg; }
 .vol-collage__item--7 { left: 4%; top: 72%; rotate: -5deg; width: 19%; }
 .vol-collage__item--8 { left: 38%; top: 68%; rotate: 7deg; width: 22%; }
-.vol-collage__item--9 { right: 3%; top: 70%; rotate: -6deg; width: 23%; }
 @media (max-width: 900px) {
   .vol-hero { min-height: 0; padding-top: 118px; padding-bottom: 60px; }
   .vol-hero__inner > * { max-width: 100%; }

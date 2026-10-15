@@ -60,7 +60,7 @@ The Register buttons open the volunteer drive (`fest.registerUrl` in
 | Page | What it contains |
 | :--- | :--- |
 | [Landing](index.html) | The 2027 cultural invitation, the two-day events list (tentative), and the convenors' contacts |
-| [Volunteer](volunteer.html) | The volunteer drive for BSASS and MSc Analytics: a six-step form, nine committee tiles and a live application card |
+| [Volunteer](volunteer.html) | The volunteer drive for BSASS and MSc Analytics: a six-step form, eight committee tiles and a live application card |
 | [Recap](recap.html) | The Circle of Life archive, event filmstrip, festival statistics and sustainability reports |
 
 **Event snippets.** A gently waving, perforated filmstrip advances with desktop
@@ -156,8 +156,7 @@ stops the free project from pausing after seven quiet days.
 | Who can apply | BS Analytics & Sustainability Studies (BSASS) and MSc Analytics only |
 | Email | `@stud.tiss.ac.in` or `@tiss.edu`, picked from a menu |
 | Batches | BSASS: 2023-27, 2024-28, 2025-29, 2026-30 · MSc: 2025-27, 2026-28 |
-| Committees | Logistics, PR & Sponsorship, Finance, Design, Digital Media, Sustainability, Decor, Stalls, Stage & Anchoring |
-| Finance | BSASS 2024-28 only |
+| Committees | Logistics, Fashion, Design, Digital Media, Decor, Stage & Anchoring, PR & Sponsorship, Sustainability |
 | Second committee | BSASS 2024-28 may pick one or two (`committee`, `committee_2`); everyone else picks one |
 | Duplicates | One application per email and per WhatsApp number |
 

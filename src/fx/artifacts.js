@@ -97,6 +97,9 @@ const MOMENTS = {
     .to(svg.querySelector('.a-tail'), { rotation: 10, duration: .22, ease: 'sine.inOut' }, 0),
   kalighat: (svg) => gsap.timeline({ paused: true })
     .to(svg.querySelectorAll('.a-ear'), { rotation: 18, duration: .25, yoyo: true, repeat: 5, ease: 'sine.inOut' }),
+  snake: (svg) => gsap.timeline({ paused: true, repeat: 1 })
+    .fromTo(svg.querySelector('.a-tongue'), { opacity: 0, scaleY: .4, transformOrigin: '60px 40px' }, { opacity: 1, scaleY: 1, duration: .12, ease: 'power2.out' })
+    .to(svg.querySelector('.a-tongue'), { opacity: 0, duration: .15 }, '+=.12'),
   ledger: (svg) => gsap.timeline({ paused: true })
     .to(svg, { rotation: -6, y: -4, duration: .3, ease: 'back.out(3)' }),
 };

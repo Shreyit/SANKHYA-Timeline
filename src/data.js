@@ -378,8 +378,8 @@ export const core = {
   // committee heads, keyed by committee id (2–4 each once elected).
   // A committee with no heads yet reads "Heads to be announced".
   heads: {
-    logistics: [], 'pr-sponsorship': [], finance: [], design: [], 'digital-media': [],
-    prakriti: [], decor: [], stalls: [], stage: [],
+    logistics: [], fashion: [], design: [], 'digital-media': [],
+    decor: [], stage: [], 'pr-sponsorship': [], prakriti: [],
   },
   website: { name: 'Shreyit Sinha', role: 'Website maintainer', email: 'm2024bsass027@stud.tiss.ac.in', phone: '' },
 };

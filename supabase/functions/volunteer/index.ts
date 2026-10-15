@@ -18,15 +18,13 @@ const COURSES: Record<string, { label: string; batches: string[] }> = {
 const COMMITTEES: Record<string, { label: string; hindi: string }> = {
   logistics: { label: 'Logistics', hindi: 'व्यवस्था' },
   'pr-sponsorship': { label: 'PR & Sponsorship', hindi: 'संपर्क' },
-  finance: { label: 'Finance', hindi: 'वित्त' },
+  fashion: { label: 'Fashion', hindi: 'फैशन' },
   design: { label: 'Design', hindi: 'रूप' },
   'digital-media': { label: 'Digital Media', hindi: 'माध्यम' },
   prakriti: { label: 'Sustainability', hindi: 'प्रकृति' },
   decor: { label: 'Decor', hindi: 'सजावट' },
-  stalls: { label: 'Stalls', hindi: 'हाट' },
   stage: { label: 'Stage & Anchoring', hindi: 'रंगमंच' },
 };
-const financeAllowed = (course: string, batch: string) => course === 'bs-ass' && batch === '2024-28';
 // BSASS 2024-28 may add a second committee
 const secondAllowed = (course: string, batch: string) => course === 'bs-ass' && batch === '2024-28';
 
@@ -73,8 +71,6 @@ function validate(b: Record<string, unknown>): Application | string {
     if (!COMMITTEES[second]) return 'Choose a valid second committee.';
     if (second === str('committee')) return 'Choose two different committees.';
   }
-  if ([str('committee'), second].includes('finance') && !financeAllowed(str('course'), str('batch')))
-    return 'Finance is open only to BS Analytics & Sustainability Studies, batch 2024-28.';
   if (b.consent !== true) return 'Please confirm the details and your availability.';
 
   return { name, whatsapp: '+91' + wa, email, course: str('course'), batch: str('batch'), committee: str('committee'), committee_2: second };

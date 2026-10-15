@@ -66,14 +66,14 @@ export function initMascot() {
     moment = reduce ? null : momentFor(name, svg);
     eyes = [...svg.querySelectorAll('.a-eyes, .a-blink')];
   };
-  // a clean card flip: turn to the edge, change, turn back
+  // a soft dissolve: settle down and fade, change, drift back up and in
   const become = (name) => {
     if (!name || name === current) return;
     if (reduce || !current) { dress(name); return; }
     gsap.timeline({ overwrite: 'auto' })
-      .to(art, { rotationY: 90, duration: .2, ease: 'power2.in' })
+      .to(art, { scale: .88, opacity: 0, y: 5, duration: .32, ease: 'power1.inOut' })
       .add(() => dress(name))
-      .fromTo(art, { rotationY: -90 }, { rotationY: 0, duration: .3, ease: 'power2.out' });
+      .fromTo(art, { scale: .94, opacity: 0, y: -4 }, { scale: 1, opacity: 1, y: 0, duration: .5, ease: 'power2.out' });
   };
   const hop = () => {
     if (reduce) return;
