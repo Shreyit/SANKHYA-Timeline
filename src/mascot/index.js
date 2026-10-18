@@ -8,7 +8,8 @@
 //   and blink, hover plays the artifact's own moment, the sticker leans with
 //   the scroll, and it can be dragged around and springs back home.
 // - Tips are open by default and follow you from section to section. "Hide
-//   tips" turns them off (remembered); tapping Sanku always shows / cycles tips.
+//   tips" closes them and stops them popping up again (remembered); tapping
+//   Sanku always shows / cycles tips.
 import { gsap } from '../core/gsap.js';
 import { $, reduce, finePointer } from '../core/env.js';
 import { watchSections } from '../core/sections.js';
@@ -99,7 +100,6 @@ export function initMascot() {
       ui.cta.rel = external ? 'noopener' : '';
     } else ui.cta.hidden = true;
     $('[data-next]', dock).hidden = section.tips.length < 2;
-    $('[data-quiet]', dock).textContent = quiet ? 'Auto-tips off' : 'Hide tips';
 
     const opening = bubble.hidden;
     bubble.hidden = false;
@@ -123,7 +123,9 @@ export function initMascot() {
     // tips stay open and follow along, unless they were hidden — and never
     // cover the application form on a phone
     if (next.key === 'vol-apply' && window.innerWidth < 640) hide();
-    else if (!quiet) show();
+    // hidden tips don't pop up on their own, but a bubble that's already open
+    // (tapped open) always switches to the new section's tip
+    else if (!quiet || !bubble.hidden) show();
   });
 
   /* ── controls: click, hover, drag ───────────────────── */
@@ -136,9 +138,9 @@ export function initMascot() {
   });
   $('[data-next]', dock).addEventListener('click', () => { tipIndex++; show(); hop(); });
   $('[data-quiet]', dock).addEventListener('click', () => {
-    quiet = !quiet;
-    store.set(QUIET_KEY, quiet ? '1' : '0');
-    if (quiet) hide(); else show();
+    quiet = true;
+    store.set(QUIET_KEY, '1');
+    hide();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
 

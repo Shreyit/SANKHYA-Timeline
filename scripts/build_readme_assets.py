@@ -1,43 +1,82 @@
 """Build self-contained, animated SVG artwork for the repository README.
 
-Run: python3 scripts/build_readme_assets.py
-No external images, scripts, font requests or runtime dependencies.
+Run: python3 scripts/build_readme_assets.py   (needs Pillow for the hero)
+No external images, scripts or font requests; the hero logo is embedded.
 """
 from pathlib import Path
-from xml.etree import ElementTree as E
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / '.github/readme'
 DEST.mkdir(parents=True, exist_ok=True)
-mark = E.parse(ROOT / 'public/logo/sankhya-recap.svg').getroot()
-paths = ''.join(f'<path d="{path.attrib["d"]}" fill-rule="evenodd"/>'
-                for path in mark.findall('{http://www.w3.org/2000/svg}path'))
+# The hero uses the site's hero logo exactly as exported by
+# brand-assets/hero-logo (wordmark + mehendi inlay + gold bali), cropped to
+# its bounds and embedded as a WebP so the SVG stays self-contained.
+import base64, io, math
+from PIL import Image
+logo = Image.open(ROOT / 'brand-assets/hero-logo/sankhya-hero-logo-2160.png').convert('RGBA')
+logo = logo.crop(logo.getbbox())
+k = min(820 / logo.width, 255 / logo.height)          # fit the band between the label and the rule
+logo = logo.resize((round(logo.width * k), round(logo.height * k)), Image.LANCZOS)
+buf = io.BytesIO(); logo.save(buf, 'WEBP', quality=86, method=6)
+LOGO = base64.b64encode(buf.getvalue()).decode()
+LW, LH = logo.size
+LX, LY = (1200 - LW) / 2, 86 + (255 - LH) / 2
 
-hero = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+def star(cx, cy, r, cls, delay):
+    """four-point sparkle; twinkles (scale + fade) and turns a little"""
+    k = r * .22
+    d = (f'M{cx:.1f} {cy - r:.1f} Q{cx + k:.1f} {cy - k:.1f} {cx + r:.1f} {cy:.1f} Q{cx + k:.1f} {cy + k:.1f} {cx:.1f} {cy + r:.1f} '
+         f'Q{cx - k:.1f} {cy + k:.1f} {cx - r:.1f} {cy:.1f} Q{cx - k:.1f} {cy - k:.1f} {cx:.1f} {cy - r:.1f}Z')
+    return f'<path class="{cls}" style="animation-delay:{delay}s" d="{d}" fill="#FFE27A"/>'
+
+def petals(cx, cy, r, n=16):
+    out = []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+        out.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{r * .32:.1f}" ry="{r * .12:.1f}" transform="rotate({math.degrees(a):.1f} {x:.1f} {y:.1f})"/>')
+    return ''.join(out)
+
+stars = ''.join([
+    star(LX + 40, LY + 18, 26, 'tw', 0), star(LX + LW - 30, LY + 30, 20, 'tw', 1.1),
+    star(LX + LW * .52, LY - 6, 14, 'tw', 2.2), star(LX + LW * .9, LY + LH - 8, 16, 'tw', .6),
+    star(140, 120, 9, 'tw sm', 1.7), star(1080, 330, 10, 'tw sm', .3), star(1110, 96, 7, 'tw sm', 2.6), star(96, 318, 8, 'tw sm', 1.4),
+])
+
+hero = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
 <title id="title">Sankhya 2027 — Cultural diversity</title>
-<desc id="desc">The Sankhya wordmark in marigold on crimson, with a slowly rotating print accent. LMRF, TISS Mumbai.</desc>
+<desc id="desc">The Sankhya hero wordmark — marigold and blue graffiti letters with a gold bali through the S — on deep sindoor red, with twinkling stars and a slowly turning mandala. LMRF, TISS Mumbai.</desc>
 <style>
-  .orbit {{ transform-box:fill-box;transform-origin:center;animation:turn 24s linear infinite; }}
+  .orbit {{ transform-box:fill-box;transform-origin:center;animation:turn 60s linear infinite; }}
   .rule {{ stroke-dasharray:80 300;animation:travel 12s linear infinite; }}
+  .tw {{ transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite;opacity:0; }}
+  .tw.sm {{ animation-duration:2.6s; }}
+  .logo {{ animation:float 6s ease-in-out infinite; }}
   @keyframes turn {{ to {{ transform:rotate(360deg); }} }}
   @keyframes travel {{ to {{ stroke-dashoffset:-380; }} }}
-  @media(prefers-reduced-motion:reduce) {{ .orbit,.rule {{ animation:none; }} }}
+  @keyframes twinkle {{ 0%,100% {{ opacity:0;transform:scale(.2) rotate(0deg); }} 45% {{ opacity:1;transform:scale(1) rotate(45deg); }} 70% {{ opacity:.7;transform:scale(.8) rotate(60deg); }} }}
+  @keyframes float {{ 50% {{ transform:translateY(-5px); }} }}
+  @media(prefers-reduced-motion:reduce) {{ .orbit,.rule,.logo {{ animation:none; }} .tw {{ animation:none;opacity:.85; }} }}
 </style>
-<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#8B0F14" opacity=".25"/></pattern></defs>
-<rect width="1200" height="440" rx="8" fill="#C91A23"/>
-<rect width="1200" height="440" rx="8" fill="url(#dots)"/>
-<rect x="20" y="20" width="1160" height="400" rx="3" fill="none" stroke="#F4E7C3" stroke-opacity=".25"/>
-<text x="68" y="46" font-family="Arial,sans-serif" font-size="13" letter-spacing="2" fill="#F4E7C3">LMRF / TISS MUMBAI</text>
-<g transform="translate(70 2) scale(1.72)" fill="#FFD129">{paths}</g>
-<line x1="68" y1="361" x2="1132" y2="361" stroke="#F4E7C3" stroke-opacity=".3"/>
-<line class="rule" x1="68" y1="361" x2="1132" y2="361" stroke="#FFD129" stroke-width="2"/>
-<text x="68" y="398" font-family="Arial,sans-serif" font-size="19" letter-spacing="3" fill="#F4E7C3">CULTURAL DIVERSITY</text>
-<text x="958" y="398" font-family="Georgia,serif" font-size="31" fill="#FFD129">2027</text>
-<g class="orbit" fill="none" stroke="#FFD129" stroke-width="1.5">
-  <circle cx="1100" cy="112" r="27" stroke-opacity=".55"/>
-  <path d="M1100 91L1105 107L1121 112L1105 117L1100 133L1095 117L1079 112L1095 107Z"/>
+<defs>
+  <radialGradient id="glow" cx=".5" cy=".46" r=".6"><stop offset="0" stop-color="#B8322A"/><stop offset=".55" stop-color="#8A1116"/><stop offset="1" stop-color="#4E070B"/></radialGradient>
+  <pattern id="band" width="24" height="14" patternUnits="userSpaceOnUse"><path d="M0 12 L6 3 L12 12 L18 3 L24 12" fill="none" stroke="#E9B95A" stroke-width="1.2" opacity=".55"/><circle cx="12" cy="4" r="1.2" fill="#E9B95A" opacity=".55"/></pattern>
+</defs>
+<rect width="1200" height="440" rx="8" fill="url(#glow)"/>
+<g class="orbit" fill="none" stroke="#5C080C" stroke-width="2" opacity=".75">
+  <circle cx="600" cy="208" r="200"/><circle cx="600" cy="208" r="186" stroke-dasharray="2 10"/>{petals(600, 208, 150)}<circle cx="600" cy="208" r="96"/>
 </g>
+<rect x="20" y="20" width="1160" height="400" rx="3" fill="none" stroke="#E9B95A" stroke-opacity=".4"/>
+<rect x="28" y="28" width="1144" height="14" fill="url(#band)"/>
+<text x="68" y="64" font-family="Arial,sans-serif" font-size="13" letter-spacing="2" fill="#F4E7C3">LMRF / TISS MUMBAI</text>
+<image class="logo" x="{LX:.1f}" y="{LY:.1f}" width="{LW}" height="{LH}" href="data:image/webp;base64,{LOGO}" xlink:href="data:image/webp;base64,{LOGO}"/>
+{stars}
+<line x1="68" y1="361" x2="1132" y2="361" stroke="#F4E7C3" stroke-opacity=".3"/>
+<line class="rule" x1="68" y1="361" x2="1132" y2="361" stroke="#E9B95A" stroke-width="2"/>
+<text x="68" y="398" font-family="Arial,sans-serif" font-size="19" letter-spacing="3" fill="#F4E7C3">CULTURAL DIVERSITY</text>
+<text x="1132" y="398" text-anchor="end" font-family="Georgia,serif" font-size="31" fill="#E9B95A">2027</text>
 </svg>'''
+
 (DEST / 'hero.svg').write_text(hero)
 
 badges = [('Vite', '8', 160), ('JavaScript', 'Vanilla', 250), ('GSAP', 'Motion', 220),

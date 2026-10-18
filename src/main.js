@@ -20,6 +20,8 @@ import { initFilmGallery } from './features/film-gallery.js';
 import { initVolunteer } from './features/volunteer.js';
 import { initArtifacts } from './fx/artifacts.js';
 import { initArtifactFields } from './fx/artifactField.js';
+import { initOffscreenPause } from './fx/offscreen.js';
+import { initLogoJhumka } from './brand/logo-jhumka.js';
 import { initRive } from './rive/rive.js';
 import { initMascot } from './mascot/index.js';
 
@@ -37,6 +39,8 @@ initSurfaces();
 initCursor();
 initMagnetic();
 initVolunteer();
+initOffscreenPause();
+initLogoJhumka();
 initOdometers();
 initArtifactFields();
 initRive();

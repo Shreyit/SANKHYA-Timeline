@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sankhya 2027 Brochure</title>
+<style>
+@font-face { font-family: Geist; font-weight: 400; src: url(fonts/Geist-Regular.otf); }
+@font-face { font-family: Geist; font-weight: 500; src: url(fonts/Geist-Medium.otf); }
+@font-face { font-family: Geist; font-weight: 600; src: url(fonts/Geist-SemiBold.otf); }
+
+@page { size: 420mm 297mm; margin: 0; }
+
+:root {
+  --cream: #F5EFE3;
+  --paper: #FBF8F1;
+  --rule: #CFC3AC;
+  --hair: #E2D8C5;
+  --ink: #26211D;
+  --muted: #6B6158;
+  --accent: #7A3B2E;   /* oxblood, used sparingly */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-family: Georgia, 'Times New Roman', serif; color: var(--ink); font-size: 10.2pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: var(--cream); }
+a { color: var(--accent); text-decoration: none; }
+.sans { font-family: Geist, sans-serif; }
+
+.page { width: 420mm; height: 297mm; position: relative; overflow: hidden; background: var(--cream); padding: 15mm 20mm 0; break-after: page; }
+.page:last-child { break-after: auto; }
+
+/* letterhead */
+.head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 4mm; border-bottom: 1.4pt solid var(--ink); }
+.head__inst { display: flex; align-items: center; gap: 4mm; }
+.head__inst img { height: 14mm; }
+.head__inst p { font-size: 10pt; line-height: 1.3; }
+.head__inst p b { font-weight: 400; font-size: 12pt; letter-spacing: .01em; }
+.head__inst p span { color: var(--muted); }
+.head__mark { height: 12mm; }
+.subhead { display: flex; justify-content: space-between; font-family: Geist, sans-serif; font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 1.8mm 0; border-bottom: .5pt solid var(--rule); }
+
+/* title block */
+.title { display: grid; grid-template-columns: 1fr 120mm; column-gap: 14mm; align-items: end; padding: 8mm 0 6mm; border-bottom: .5pt solid var(--rule); }
+.title h1 { font-weight: 400; font-size: 40pt; line-height: 1; letter-spacing: .04em; }
+.title h1 small { font-size: 40pt; color: var(--accent); }
+.title .sub { font-size: 14pt; font-style: italic; color: var(--muted); margin-top: 2.5mm; }
+.title .by { font-size: 10pt; line-height: 1.45; border-left: 1.4pt solid var(--accent); padding-left: 4mm; }
+.title .by b { font-weight: 400; font-style: italic; }
+
+/* columns */
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 11mm; padding-top: 6mm; }
+.cols > div + div { border-left: .5pt solid var(--hair); padding-left: 11mm; }
+h2 { font-family: Geist, sans-serif; font-weight: 600; font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 2.5mm; }
+h2 .no { color: var(--muted); font-weight: 500; margin-right: 2mm; }
+section + section { margin-top: 6mm; }
+p + p { margin-top: 2.2mm; }
+.lede { font-size: 11.5pt; line-height: 1.5; }
+ol.obj { padding-left: 5mm; }
+ol.obj li { padding-left: 1.5mm; margin-bottom: 1.6mm; }
+ol.obj li::marker { font-family: Geist, sans-serif; font-size: 8pt; color: var(--accent); }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; font-size: 9.6pt; }
+th, td { text-align: left; vertical-align: top; padding: 1.6mm 2mm 1.6mm 0; border-bottom: .4pt solid var(--hair); }
+thead th { font-family: Geist, sans-serif; font-weight: 500; font-size: 7.4pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border-bottom: .8pt solid var(--ink); }
+tbody th { font-weight: 400; color: var(--muted); width: 32mm; }
+table.top { border-top: .8pt solid var(--ink); }
+tr.group td { font-family: Geist, sans-serif; font-weight: 600; font-size: 7.6pt; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); padding-top: 3mm; border-bottom: .4pt solid var(--rule); }
+td.cat { font-family: Geist, sans-serif; font-size: 7.8pt; color: var(--muted); white-space: nowrap; text-align: right; padding-right: 0; }
+.or { font-style: italic; color: var(--muted); }
+.note { font-size: 8.4pt; color: var(--muted); font-style: italic; margin-top: 2mm; }
+
+/* figures */
+figure img { width: 100%; display: block; object-fit: cover; filter: saturate(.75) sepia(.08); }
+figcaption { font-size: 8pt; color: var(--muted); margin-top: 1.4mm; line-height: 1.35; }
+figcaption b { font-family: Geist, sans-serif; font-weight: 600; font-size: 7.4pt; letter-spacing: .06em; color: var(--ink); }
+.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+
+.callout { background: var(--paper); border: .5pt solid var(--rule); padding: 4mm 4.5mm; }
+.callout .big { font-size: 24pt; line-height: 1; color: var(--accent); }
+.callout .big small { font-size: 11pt; color: var(--ink); }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: .8pt solid var(--ink); border-bottom: .4pt solid var(--hair); margin-top: 3mm; }
+.facts div { padding: 2.2mm 0 2.2mm 3mm; border-left: .4pt solid var(--hair); }
+.facts div:first-child { border-left: 0; padding-left: 0; }
+.facts b { display: block; font-weight: 400; font-size: 18pt; line-height: 1.1; color: var(--accent); }
+.facts span { font-family: Geist, sans-serif; font-size: 7.4pt; color: var(--muted); }
+
+.report { display: grid; grid-template-columns: 26mm 1fr; gap: 4mm; align-items: start; margin-top: 3.5mm; }
+.report img { width: 26mm; border: .5pt solid var(--rule); display: block; }
+
+.qrs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; margin-top: 1mm; }
+.qr { display: block; color: var(--ink); }
+.qr img { width: 100%; display: block; background: var(--paper); padding: 2mm; border: .5pt solid var(--rule); }
+.qr b { display: block; font-family: Geist, sans-serif; font-weight: 600; font-size: 7.6pt; margin-top: 1.4mm; }
+.qr span { display: block; font-size: 7.2pt; color: var(--muted); line-height: 1.25; word-break: break-all; }
+.urls td { font-size: 8.8pt; }
+.urls td:last-child { word-break: break-all; }
+
+.foot { position: absolute; left: 20mm; right: 20mm; bottom: 9mm; display: flex; justify-content: space-between; font-family: Geist, sans-serif; font-size: 7.2pt; letter-spacing: .06em; color: var(--muted); border-top: .5pt solid var(--rule); padding-top: 2mm; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ PAGE 1 ═══════════════════════ -->
+<div class="page">
+  <header class="head">
+    <div class="head__inst">
+      <img src="../public/img/tiss-logo.png" alt="TISS">
+      <p><b>Tata Institute of Social Sciences, Mumbai</b><br><span>Labour Market Research Facility (LMRF)</span></p>
+    </div>
+    <img class="head__mark" src="../public/logo/SANKHYA%20Graffiti%20Comic%20Logo.png" alt="Sankhya">
+  </header>
+  <div class="subhead"><span>Event Brochure · Edition 2027</span><span>Annual Cultural Festival</span></div>
+
+  <div class="title">
+    <div>
+      <h1>SANKHYA <small>2027</small></h1>
+      <p class="sub">The Annual Cultural Festival of LMRF, TISS Mumbai · Theme: Cultural Diversity</p>
+    </div>
+    <p class="by">Organised by the students of the <b>BS in Analytics &amp; Sustainability Studies</b> and the <b>MA / MSc in Analytics</b>, Labour Market Research Facility (LMRF), Tata Institute of Social Sciences, Mumbai.</p>
+  </div>
+
+  <div class="cols">
+    <!-- column 1 -->
+    <div>
+      <section>
+        <h2><span class="no">01</span>About Sankhya</h2>
+        <p class="lede">Sankhya is the annual cultural festival of the Labour Market Research Facility (LMRF) at the Tata Institute of Social Sciences, Mumbai.</p>
+        <p>The festival brings India's many forms of expression together — music, movement, theatre, art and ideas — on a single campus stage. Planned, managed and documented by students of the LMRF's analytics programmes, Sankhya pairs cultural celebration with the same commitment to evidence, measurement and accountability that defines the department's academic work.</p>
+      </section>
+      <section>
+        <h2><span class="no">02</span>Theme for 2027: Cultural Diversity</h2>
+        <p>The 2027 edition is organised around <i>cultural diversity</i>: the different rhythms, languages, traditions and ways of seeing that students bring to TISS. Every event is designed to give room to a range of regional and contemporary forms, from rangoli and mehendi to theatre, music and a sustainable fashion show.</p>
+      </section>
+      <section>
+        <h2><span class="no">03</span>Objectives</h2>
+        <ol class="obj">
+          <li>To provide an inclusive platform for students to perform, create and compete across cultural forms.</li>
+          <li>To celebrate and document the cultural diversity of the TISS community.</li>
+          <li>To build event-management, teamwork and leadership capability among students of the organising programmes.</li>
+          <li>To run the festival sustainably, measuring and publicly reporting its environmental footprint.</li>
+          <li>To strengthen engagement between the LMRF, the wider Institute and the student community.</li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- column 2 -->
+    <div>
+      <section>
+        <h2><span class="no">04</span>Organising Department &amp; Programmes</h2>
+        <table class="top">
+          <tbody>
+            <tr><th>Institute</th><td>Tata Institute of Social Sciences (TISS), Mumbai</td></tr>
+            <tr><th>Department</th><td>Labour Market Research Facility (LMRF)</td></tr>
+            <tr><th>Programmes</th><td>BS in Analytics &amp; Sustainability Studies<br>MA / MSc in Analytics</td></tr>
+            <tr><th>Organised by</th><td>Students of the above programmes, through a convening team and student committees</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2><span class="no">05</span>The Event at a Glance</h2>
+        <table class="top">
+          <tbody>
+            <tr><th>Edition</th><td>Sankhya 2027</td></tr>
+            <tr><th>Theme</th><td>Cultural Diversity</td></tr>
+            <tr><th>Dates</th><td>March 2027 <span class="or">(dates to be announced)</span></td></tr>
+            <tr><th>Duration</th><td>Two days</td></tr>
+            <tr><th>Venue</th><td>TISS Mumbai campus</td></tr>
+            <tr><th>Format</th><td>Competitions, performances, screenings and stalls</td></tr>
+            <tr><th>Previous edition</th><td>Sankhya 2026, <i>Circle of Life</i> — 14–16 March 2026</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <figure>
+          <img src="assets/re-vogue-12.jpg" alt="" style="height:42mm">
+          <figcaption><b>FIG. 1</b> Finale of <i>Re: Vogue</i>, the sustainable fashion show, Sankhya 2026.</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <!-- column 3 -->
+    <div>
+      <section>
+        <h2><span class="no">06</span>Proposed Programme, 2027</h2>
+        <table>
+          <thead><tr><th style="width:8mm">No.</th><th>Event</th><th style="text-align:right">Category</th></tr></thead>
+          <tbody>
+            <tr class="group"><td colspan="3">Day 1</td></tr>
+            <tr><td>1.1</td><td>Flash Mob</td><td class="cat">Performance</td></tr>
+            <tr><td>1.2</td><td>Reel Making <span class="or">or</span> Trivia</td><td class="cat">Media / Quiz</td></tr>
+            <tr><td>1.3</td><td>Face Painting <span class="or">or</span> Mehendi Competition</td><td class="cat">Art</td></tr>
+            <tr><td>1.4</td><td>Rangoli Competition</td><td class="cat">Art</td></tr>
+            <tr><td>1.5</td><td>Movie Screening</td><td class="cat">Film</td></tr>
+            <tr><td>1.6</td><td>Treasure Hunt</td><td class="cat">Games</td></tr>
+            <tr class="group"><td colspan="3">Day 2</td></tr>
+            <tr><td>2.1</td><td>Theatre</td><td class="cat">Stage</td></tr>
+            <tr><td>2.2</td><td>Solo Singing</td><td class="cat">Music</td></tr>
+            <tr><td>2.3</td><td>Group Singing</td><td class="cat">Music</td></tr>
+            <tr><td>2.4</td><td>Solo Dance</td><td class="cat">Dance</td></tr>
+            <tr><td>2.5</td><td>Group Dance</td><td class="cat">Dance</td></tr>
+            <tr><td>2.6</td><td>Stand-up Comedy Show</td><td class="cat">Stage</td></tr>
+            <tr><td>2.7</td><td>Sustainable Fashion Show</td><td class="cat">Fashion</td></tr>
+            <tr><td>2.8</td><td>Musical Night</td><td class="cat">Music</td></tr>
+          </tbody>
+        </table>
+        <p class="note">The programme is tentative and subject to change. Updates are published at sankhya-timeline.vercel.app and @tiss.sankhya.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot"><span>Sankhya 2027 · Labour Market Research Facility (LMRF), Tata Institute of Social Sciences, Mumbai</span><span>1 / 2</span></footer>
+</div>
+
+<!-- ═══════════════════════ PAGE 2 ═══════════════════════ -->
+<div class="page">
+  <header class="head">
+    <div class="head__inst">
+      <img src="../public/img/tiss-logo.png" alt="TISS">
+      <p><b>Tata Institute of Social Sciences, Mumbai</b><br><span>Labour Market Research Facility (LMRF)</span></p>
+    </div>
+    <img class="head__mark" src="../public/logo/SANKHYA%20Graffiti%20Comic%20Logo.png" alt="Sankhya">
+  </header>
+  <div class="subhead"><span>Event Brochure · Edition 2027</span><span>Record &amp; Contact</span></div>
+
+  <div class="cols" style="padding-top:8mm">
+    <!-- column 1: previous edition -->
+    <div>
+      <section>
+        <h2><span class="no">07</span>Previous Edition: Sankhya 2026, <i style="text-transform:none; letter-spacing:0; font-family:Georgia,serif; font-weight:400; font-size:10pt">Circle of Life</i></h2>
+        <p>Held on 14–16 March 2026, the previous edition combined a full-day academic track with two days of competitions and cultural performances.</p>
+        <div class="facts">
+          <div><b>3</b><span>Days</span></div>
+          <div><b>16</b><span>Scheduled sessions</span></div>
+          <div><b>9</b><span>Competitions</span></div>
+          <div><b>1</b><span>Academic conference</span></div>
+        </div>
+      </section>
+      <section>
+        <table>
+          <thead><tr><th style="width:24mm">Day</th><th>Sessions</th></tr></thead>
+          <tbody>
+            <tr><td><b style="font-weight:400">Day 1</b><br><span class="or">Academic</span></td><td>Academic Conference (full-day track); <i>Visualising the Field</i> — dashboard presentation of Kochi fieldwork on health, education and migration; <i>Voices Behind the Data</i> — expert panel discussion</td></tr>
+            <tr><td><b style="font-weight:400">Day 2</b><br><span class="or">Competitions</span></td><td><i>There's No Planet B</i> — policy hackathon; treasure hunt; solo and group singing; open mic; <i>GreenScreen</i> short-film competition; aftermovie screening</td></tr>
+            <tr><td><b style="font-weight:400">Day 3</b><br><span class="or">Culturals</span></td><td><i>Waste Renaissance</i> — best out of waste; solo and group dance; <i>The Carbon Inheritance</i> — theatrical play; <i>Re: Vogue</i> — sustainable fashion show; musical night</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <div class="figs">
+          <figure><img src="assets/conference-03.jpg" alt="" style="height:50mm"><figcaption><b>FIG. 2</b> Delegates at the academic conference.</figcaption></figure>
+          <figure><img src="assets/the-carbon-inheritance-02.jpg" alt="" style="height:50mm"><figcaption><b>FIG. 3</b> <i>The Carbon Inheritance</i>, theatrical play.</figcaption></figure>
+        </div>
+      </section>
+    </div>
+
+    <!-- column 2: sustainability -->
+    <div>
+      <section>
+        <h2><span class="no">08</span>Sustainability &amp; Accountability</h2>
+        <p>Sankhya measures its own environmental footprint. For the 2026 edition, the festival's greenhouse gas (GHG) inventory was prepared and submitted for independent verification.</p>
+        <div class="callout" style="margin-top:3.5mm">
+          <p class="big">1.46 <small>tCO<sub>2</sub>e</small></p>
+          <p style="margin-top:2mm">Reported GHG inventory for 1–25 March 2026, <b style="font-weight:400; font-style:italic">independently verified with limited assurance</b> by Adyra ESG Technologies LLP in accordance with <a href="https://www.iso.org/standard/66455.html">ISO 14064-3:2019</a>. Approved 5 May 2026.</p>
+          <p class="note" style="margin-top:1.6mm">Scope excludes attendee and participant travel. Assurance applies to the GHG inventory only. Technical guidance: Switch Climate Tech.</p>
+        </div>
+        <div class="report">
+          <a href="https://sankhya-timeline.vercel.app/reports/sankhya-2026/ghg-verification-report.pdf"><img src="assets/ghg-verification-report-cover.jpg" alt="GHG verification report, page 1"></a>
+          <div>
+            <p style="font-size:9.4pt"><b style="font-weight:400; font-style:italic">Published documents</b></p>
+            <p style="font-size:9pt; margin-top:1mm">• <a href="https://sankhya-timeline.vercel.app/reports/sankhya-2026/ghg-verification-report.pdf">GHG Verification Statement</a> (PDF, 4 pp.)<br>
+              • <a href="https://sankhya-timeline.vercel.app/reports/sankhya-2026/ghg-inventory-report.pdf">GHG Inventory Report</a> (PDF, 39 pp.)<br>
+              • <a href="https://lnkd.in/p/duPw553P">Circle of Life Sustainability Report</a> (Aug. 2026)</p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2><span class="no">09</span>Sustainability in the Programme</h2>
+        <p>Sustainability is also built into the events themselves: a sustainable fashion show of reworked and upcycled outfits, a best-out-of-waste competition, a policy hackathon on climate, and a play on what one generation leaves the next. The 2027 edition continues this approach.</p>
+      </section>
+      <section>
+        <figure><img src="assets/waste-renaissance-01.jpg" alt="" style="height:54mm"><figcaption><b>FIG. 4</b> “There is no planet B” installation built from discarded material, <i>Waste Renaissance</i>, 2026.</figcaption></figure>
+      </section>
+    </div>
+
+    <!-- column 3: contact -->
+    <div>
+      <section>
+        <h2><span class="no">10</span>Contact</h2>
+        <table class="top">
+          <tbody>
+            <tr><th>General</th><td><a href="mailto:sankhya@tiss.ac.in">sankhya@tiss.ac.in</a></td></tr>
+            <tr><th>Convenor</th><td>Shreyit Sinha<br><a href="mailto:m2024bsass027@stud.tiss.ac.in">m2024bsass027@stud.tiss.ac.in</a></td></tr>
+            <tr><th>Convenor</th><td>Ravi Pratap Singh<br><a href="mailto:m2024bsass022@stud.tiss.ac.in">m2024bsass022@stud.tiss.ac.in</a></td></tr>
+            <tr><th>Department</th><td><a href="https://tiss.ac.in/view/11/projects/all-projects/labour-market-research-facility/">Labour Market Research Facility, TISS</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2><span class="no">11</span>Online Resources</h2>
+        <div class="qrs">
+          <a class="qr" href="https://sankhya-timeline.vercel.app"><img src="assets/qr-site.svg" alt=""><b>Website</b><span>Festival information</span></a>
+          <a class="qr" href="https://sankhya-timeline.vercel.app/recap.html"><img src="assets/qr-recap.svg" alt=""><b>2026 Record</b><span>Recap &amp; reports</span></a>
+          <a class="qr" href="https://sankhya-timeline.vercel.app/reports/sankhya-2026/ghg-verification-report.pdf"><img src="assets/qr-ghg.svg" alt=""><b>GHG Verification</b><span>ISO 14064-3 statement</span></a>
+          <a class="qr" href="https://www.instagram.com/tiss.sankhya"><img src="assets/qr-instagram.svg" alt=""><b>Instagram</b><span>@tiss.sankhya</span></a>
+          <a class="qr" href="https://www.linkedin.com/company/sankhyatissmumbai/"><img src="assets/qr-linkedin.svg" alt=""><b>LinkedIn</b><span>Sankhya TISS Mumbai</span></a>
+        </div>
+        <table class="urls" style="margin-top:4mm">
+          <tbody>
+            <tr><th>Website</th><td><a href="https://sankhya-timeline.vercel.app">sankhya-timeline.vercel.app</a></td></tr>
+            <tr><th>Instagram</th><td><a href="https://www.instagram.com/tiss.sankhya">instagram.com/tiss.sankhya</a></td></tr>
+            <tr><th>LinkedIn</th><td><a href="https://www.linkedin.com/company/sankhyatissmumbai/">linkedin.com/company/sankhyatissmumbai</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot"><span>Sankhya 2027 · Organised by students of the BS in Analytics &amp; Sustainability Studies and the MA / MSc in Analytics, LMRF, TISS Mumbai</span><span>2 / 2</span></footer>
+</div>
+
+</body>
+</html>

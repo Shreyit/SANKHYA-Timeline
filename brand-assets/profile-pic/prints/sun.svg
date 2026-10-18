@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" stroke="#000"  viewBox="-8 -8 136 136" aria-hidden="true" focusable="false" data-artifact="sun">
+    
+    <g ><g  data-o="60 60" stroke="#000" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M55.2 30.4 Q69.6 17.1 60 6 Q58 20 64.8 30.4 Z" fill="none"/><path d="M66.9 30.8 Q85.3 24 80.7 10.1 Q73.4 22.3 75.7 34.5 Z" fill="none"/><path d="M77.6 35.7 Q97.2 36.4 98.2 21.8 Q86.8 30.3 84.3 42.4 Z" fill="none"/><path d="M85.5 44.3 Q103.3 52.4 109.9 39.3 Q96.1 42.9 89.2 53.1 Z" fill="none"/><path d="M89.6 55.2 Q102.9 69.6 114 60 Q100 58 89.6 64.8 Z" fill="none"/><path d="M89.2 66.9 Q96 85.3 109.9 80.7 Q97.7 73.4 85.5 75.7 Z" fill="none"/><path d="M84.3 77.6 Q83.6 97.2 98.2 98.2 Q89.7 86.8 77.6 84.3 Z" fill="none"/><path d="M75.7 85.5 Q67.6 103.3 80.7 109.9 Q77.1 96.1 66.9 89.2 Z" fill="none"/><path d="M64.8 89.6 Q50.4 102.9 60 114 Q62 100 55.2 89.6 Z" fill="none"/><path d="M53.1 89.2 Q34.7 96 39.3 109.9 Q46.6 97.7 44.3 85.5 Z" fill="none"/><path d="M42.4 84.3 Q22.8 83.6 21.8 98.2 Q33.2 89.7 35.7 77.6 Z" fill="none"/><path d="M34.5 75.7 Q16.7 67.6 10.1 80.7 Q23.9 77.1 30.8 66.9 Z" fill="none"/><path d="M30.4 64.8 Q17.1 50.4 6 60 Q20 62 30.4 55.2 Z" fill="none"/><path d="M30.8 53.1 Q24 34.7 10.1 39.3 Q22.3 46.6 34.5 44.3 Z" fill="none"/><path d="M35.7 42.4 Q36.4 22.8 21.8 21.8 Q30.3 33.2 42.4 35.7 Z" fill="none"/><path d="M44.3 34.5 Q52.4 16.7 39.3 10.1 Q42.9 23.9 53.1 30.8 Z" fill="none"/>
+    </g>
+    <g stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="60" cy="60" r="31" fill="#000"/>
+      <circle cx="60" cy="60" r="24" fill="#000" stroke-width="1.6"/>
+      <path d="M46 56 Q51 51 56 56 Q51 59 46 56 Z M64 56 Q69 51 74 56 Q69 59 64 56 Z" fill="none" stroke-width="1.6"/>
+      <path d="M44 51 Q50 46 56 50 M64 50 Q70 46 76 51" fill="none" stroke-width="2.2"/>
+      <path d="M58 40 L60 50 L62 40 Z" fill="none" stroke-width="1.4"/>
+      <path d="M50 70 Q55 66 60 69 Q65 66 70 70 Q65 68 60 72 Q55 68 50 70 Z" fill="none" stroke-width="1"/>
+      <path d="M53 75 Q60 79 67 75" fill="none" stroke="#000" stroke-width="2.6"/>
+    </g>
+    <g ><circle cx="51" cy="55.6" r="1.8" fill="#000"/><circle cx="69" cy="55.6" r="1.8" fill="#000"/></g></g>
+    
+  </svg>

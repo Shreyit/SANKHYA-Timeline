@@ -17,10 +17,7 @@ export const fest = {
   registerUrl: 'volunteer.html',
 };
 
-export const marquee = [
-  'Dance', 'Music', 'Film', 'Fashion', 'Open Mic', 'Theatre',
-  'Policy Hackathon', 'Treasure Hunt', 'Data Conference', 'Musical Night',
-];
+// The marquee under the hero reads straight from the tentative line-up below.
 
 // A cultural invitation, rather than an announced programme or lineup.
 // Sankhya '27 events and competitions — tentative, will change.

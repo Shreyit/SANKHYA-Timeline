@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" stroke="#000"  viewBox="-8 -8 136 136" aria-hidden="true" focusable="false" data-artifact="diya">
+    
+    <g ><g stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="58" cy="100" rx="22" ry="5" fill="#000"/>
+      <path d="M90 70 Q104 62 110 64 Q106 72 96 76 Z" fill="none"/>
+      <path d="M16 70 L98 70 Q94 92 57 97 Q20 92 16 70 Z" fill="none"/>
+      <ellipse cx="57" cy="70" rx="41" ry="7" fill="#000"/>
+      <ellipse cx="57" cy="70" rx="31" ry="4" fill="#000" stroke-width="1.4"/>
+      <path d="M24 80 L28 85 L34 80 L40 85 L46 80 L52 85 L58 80 L64 85 L70 80 L76 85 L82 80 L88 85" fill="none" stroke="#000" stroke-width="2"/>
+      <path d="M104 64 L101 58" stroke-width="2.2"/>
+    </g>
+    <circle cx="32" cy="90" r="1.6" fill="#000"/><circle cx="42" cy="90" r="1.6" fill="#000"/><circle cx="52" cy="90" r="1.6" fill="#000"/><circle cx="62" cy="90" r="1.6" fill="#000"/><circle cx="72" cy="90" r="1.6" fill="#000"/><circle cx="82" cy="90" r="1.6" fill="#000"/></g>
+    <g ><g  data-o="101 60">
+      <path d="M101 26 Q114 44 101 60 Q88 44 101 26 Z" fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M101 38 Q107 48 101 57 Q95 48 101 38 Z" fill="none"/>
+    </g></g>
+  </svg>

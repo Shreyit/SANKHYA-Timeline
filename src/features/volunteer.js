@@ -79,18 +79,21 @@ function initForm(form) {
       el.classList.toggle('is-locked', !ok);
       if (!ok && state.committees.includes(c.id)) {
         state.committees = state.committees.filter((x) => x !== c.id);
-        preview(state.committees[0] || null);
+        showPicks();
         setErr('committee', `${c.label} is open only to ${c.onlyLabel.replace(' only', '')}. Pick another committee.`);
       }
     });
     pick(null, false); // trims to one pick if the batch no longer allows two
+    showPicks();
   };
 
   const box = $('[data-preview]');
   const card = $('[data-vcard]');
+  let shown; // the committee the card's big sticker currently shows
   const preview = (id) => {
     const c = COMMITTEES.find((x) => x.id === id);
     if (!box) return;
+    shown = id;
     const art = $('[data-preview-motif]', box);
     art.innerHTML = `<span class="sticker" data-sticker="${c ? c.artifact : 'sun'}"></span>`;
     activateSticker(art.firstElementChild);
@@ -100,6 +103,27 @@ function initForm(form) {
     if (!reduce && id) {
       gsap.fromTo(['[data-preview-kicker]', '[data-preview-title]', '[data-preview-text]'].map((q) => $(q, box)), { y: 10, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.05, duration: 0.45, ease: 'expo.out' });
       nudge(7);
+    }
+  };
+  // the card always leads with the 1st choice; a 2nd choice sits below it, smaller
+  const showPicks = () => {
+    if (!box) return;
+    const [first = null, second = null] = state.committees;
+    if (first !== shown) preview(first);
+    const c1 = COMMITTEES.find((x) => x.id === first);
+    const c2 = COMMITTEES.find((x) => x.id === second);
+    if (c1) $('[data-preview-kicker]', box).textContent = c2 ? `1st choice · ${c1.hindi}` : c1.hindi;
+    const row = $('[data-preview-second]', box);
+    const wasHidden = row.hidden;
+    row.hidden = !c2;
+    if (!c2) return;
+    const art = $('[data-preview-second-art]', box);
+    if (art.dataset.id !== second) {
+      art.dataset.id = second;
+      art.innerHTML = `<span class="sticker" data-sticker="${c2.artifact}" data-no-intro></span>`;
+      activateSticker(art.firstElementChild);
+      $('[data-preview-second-label]', box).textContent = c2.label;
+      if (!reduce) { gsap.fromTo(row, { y: wasHidden ? 8 : 0, opacity: 0 }, { y: 0, opacity: 1, duration: .4, ease: 'expo.out' }); nudge(4); }
     }
   };
 
@@ -144,7 +168,7 @@ function initForm(form) {
     const t = e.target;
     if (t.name === 'course') { state.course = t.value; state.batch = null; renderBatches(); setErr('course'); }
     if (t.name === 'batch') { state.batch = t.value; setErr('batch'); }
-    if (t.name === 'committee') { pick(t.value, t.checked); preview(state.committees.at(-1) || null); setErr('committee'); }
+    if (t.name === 'committee') { pick(t.value, t.checked); showPicks(); setErr('committee'); }
     if (t.name === 'course' || t.name === 'batch') syncCommittees();
     if (t.name === 'consent' && t.checked) setErr('consent');
     sync();

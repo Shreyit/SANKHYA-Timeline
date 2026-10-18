@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" stroke="#000"  viewBox="-8 -8 136 136" aria-hidden="true" focusable="false" data-artifact="elephant">
+    
+    <g ><g stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M96 52 Q104 58 102 70" fill="none" stroke-width="2.4"/>
+      <path d="M36 42 Q50 28 74 30 Q98 32 99 56 Q100 68 94 74 L93 96 L82 96 L80 78 L56 78 L55 96 L44 96 L42 74 Z" fill="none"/>
+      <path d="M54 33 Q76 27 94 38 L92 68 Q74 76 56 69 Z" fill="none"/>
+      <path d="M58 64 Q74 71 90 64" fill="none" stroke="#000" stroke-width="3"/>
+      <circle cx="74" cy="45.7" r="3.4" fill="#000"/><circle cx="78.1" cy="48.7" r="3.4" fill="#000"/><circle cx="76.6" cy="53.5" r="3.4" fill="#000"/><circle cx="71.4" cy="53.5" r="3.4" fill="#000"/><circle cx="69.9" cy="48.7" r="3.4" fill="#000"/><circle cx="74" cy="50" r="2.7" fill="#000"/>
+    </g>
+    <path d="M58 68 l-1.6 6 l3.2 0 Z" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M63.2 69.7 l-1.6 6 l3.2 0 Z" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M68.4 70.9 l-1.6 6 l3.2 0 Z" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M73.6 71.4 l-1.6 6 l3.2 0 Z" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M78.8 70.9 l-1.6 6 l3.2 0 Z" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M84 69.7 l-1.6 6 l3.2 0 Z" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M89.2 68 l-1.6 6 l3.2 0 Z" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <g  data-o="30 58"><path d="M26 54 Q12 70 15 88 Q17 97 25 95 Q30 93 28 88 Q22 85 24 74 Q26 64 36 60 Z" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <g stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="34" cy="50" r="16" fill="#000"/>
+      <path d="M22 46 Q22 36 34 34 Q44 36 46 44 Z" fill="none" stroke-width="1.8"/>
+      <path d="M38 40 Q56 36 57 54 Q57 70 42 70 Q36 60 38 40 Z" fill="none"/>
+      <path d="M44 48 Q50 46 51 54 Q50 62 44 62" fill="none" stroke-width="1.4"/>
+      <path d="M22 62 Q18 68 12 66" fill="none" stroke="#000" stroke-width="3.4"/>
+    </g>
+    <g ><circle cx="27" cy="48" r="2" fill="#000"/></g></g>
+    
+  </svg>

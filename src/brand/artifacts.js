@@ -26,6 +26,10 @@ const flower = (cx, cy, r, fill = R, heart = Y) =>
   ring(5, (a) => { const [x, y] = polar(cx, cy, r * 0.62, a); return `<circle cx="${x}" cy="${y}" r="${f(r * 0.48)}" fill="${fill}"/>`; })
   + `<circle cx="${cx}" cy="${cy}" r="${f(r * 0.38)}" fill="${heart}"/>`;
 
+// the snake's body (neck → loop → tail) and its thin tail, shared by its layers
+const SNAKE = 'M61 34 C 58 48, 26 40, 24 60 C 22 80, 52 84, 70 70 C 86 58, 104 62, 100 80 C 96 96, 74 100, 60 96';
+const SNAKE_TAIL = 'M60 96 Q48 92 41 102';
+
 const ARTIFACTS = {
   /* cutting chai — glass with ridges, steam rises on hover */
   chai: {
@@ -600,18 +604,27 @@ const ARTIFACTS = {
     <g class="a-eyes"><circle cx="56" cy="32" r="2.2" fill="${K}"/></g>`,
   },
 
-  /* naag — a coiled folk cobra, hood raised, tongue flicks on hover */
+  /* naag — a slender folk snake looping on itself: banded red body, one big
+     watchful eye, painted crown marks on the head; tongue flicks on hover */
   snake: {
     label: 'Naag',
-    body: `<g ${ink()}>
-      <path d="M60 46 Q38 46 36 30 Q34 14 60 10 Q86 14 84 30 Q82 46 60 46 Z" fill="${T}"/>
-      <path d="M60 46 Q28 50 26 74 Q24 96 52 100 Q82 104 94 82 Q104 64 88 54 Q74 46 66 56 Q60 63 66 68" fill="none" stroke="${T}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M60 46 Q28 50 26 74 Q24 96 52 100 Q82 104 94 82 Q104 64 88 54 Q74 46 66 56 Q60 63 66 68" fill="none" stroke="${Y}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/>
-      <circle cx="60" cy="28" r="15" fill="${T}"/>
-      <path d="M46 24 Q60 16 74 24" fill="none" stroke-width="2.4"/>
+    body: `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="${SNAKE_TAIL}" stroke="${K}" stroke-width="8.4"/>
+      <path d="${SNAKE}" stroke="${K}" stroke-width="13.6"/>
+      <path d="${SNAKE_TAIL}" stroke="${R}" stroke-width="4.4"/>
+      <path d="${SNAKE}" stroke="${R}" stroke-width="9.4"/>
+      <path d="${SNAKE}" stroke="${O}" stroke-width="9.4" stroke-linecap="butt" stroke-dasharray="2 3.8"/>
+      <path d="${SNAKE}" stroke="${M}" stroke-width="1.2" opacity=".7"/>
     </g>
-    <g class="a-eyes"><circle cx="52" cy="26" r="2.4" fill="${K}"/><circle cx="68" cy="26" r="2.4" fill="${K}"/></g>`,
-    fx: `<g class="a-tongue" opacity="0"><path d="M60 40 L60 52 M60 52 L55 59 M60 52 L65 59" fill="none" stroke="${R}" stroke-width="2.2" stroke-linecap="round"/></g>`,
+    <ellipse cx="38" cy="106" rx="4.6" ry="3" transform="rotate(-50 38 106)" fill="${O}" ${ink(1.8)}/>
+    <g ${ink()}>
+      <path d="M61 5 Q73 11 72 25 Q70 37 61 38 Q52 37 50 25 Q49 11 61 5 Z" fill="${R}"/>
+      <path d="M56 12 L58.5 16.5 M61 9.5 L61 15.5 M66 12 L63.5 16.5" stroke="${O}" stroke-width="2"/>
+      <path d="M54 31 Q61 35 68 31" fill="none" stroke="${O}" stroke-width="1.8"/>
+      <ellipse cx="61" cy="23.5" rx="6" ry="6.4" fill="${Y}" stroke-width="2"/>
+    </g>
+    <g class="a-eyes"><ellipse cx="61" cy="23.5" rx="1.7" ry="4" fill="${K}"/></g>`,
+    fx: `<g class="a-tongue" opacity="0"><path d="M61 5 L61 -1 M61 -1 L58 -5 M61 -1 L64 -5" fill="none" stroke="${R}" stroke-width="2" stroke-linecap="round"/></g>`,
   },
 
   /* Kalighat face — big eyes, sindoor, bindi and jhumkas */

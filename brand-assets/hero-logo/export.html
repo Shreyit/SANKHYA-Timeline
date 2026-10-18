@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- The hero wordmark exactly as the site shows it — graffiti logo, mehendi
+     inlay and the pierced gold bali — centred on a 1:1 canvas: transparent,
+     or with ?bg=1 on the site's red with folk prints (as the profile picture).
+     Served by Vite (it imports from /src); rendered by render.mjs. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sankhya hero logo export</title>
+<link rel="stylesheet" href="/src/style.css">
+<style>
+  html, body { margin: 0; position: relative; width: 1080px; height: 1080px; overflow: hidden; background: transparent !important; }
+  body::after { display: none !important; }            /* no page grain */
+  .stage { width: 1080px; height: 1080px; display: grid; place-items: center; }
+  .hero__logo { width: 1000px; }
+  .logo-jhumka { animation: none !important; }           /* hang straight */
+
+  /* ?bg=1 — deep sindoor red, paper grain, mandala, woven bands, folk prints */
+  .bg { position: fixed; inset: 0; display: none; overflow: hidden; --print: #5C080C;
+    background:
+      radial-gradient(70% 45% at 50% 50%, rgba(255,140,90,.18), transparent 70%),
+      radial-gradient(circle at 50% 50%, transparent 55%, rgba(30,2,4,.55) 100%),
+      url('/patterns/paper-dusk.webp') 0 0 / 512px 512px, #8A1116; }
+  html.has-bg .bg { display: block; }
+  html.has-bg .hero__logo { width: 900px; filter: drop-shadow(0 18px 24px rgba(25,2,4,.5)); }
+  .bg .p { position: absolute; background: var(--print); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; opacity: .9; }
+  .bg .mandala { --src: url('/ornaments/mandala.svg'); width: 980px; height: 980px; left: 50px; top: 50px; opacity: .5; }
+  .bg .mandala--sm { width: 280px; height: 280px; opacity: .8; }
+  .bg .band { position: absolute; left: 0; right: 0; height: 58px; background: var(--print); opacity: .85;
+    -webkit-mask: url('/ornaments/band.svg') 0 0 / 48px 58px repeat-x; mask: url('/ornaments/band.svg') 0 0 / 48px 58px repeat-x; }
+  .bg .gold { position: absolute; left: 36px; right: 36px; height: 3px; background: #E9B95A; opacity: .55; }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <span class="p mandala"></span>
+  <span class="band" style="top: 22px"></span>
+  <span class="band" style="bottom: 22px"></span>
+  <span class="gold" style="top: 96px"></span>
+  <span class="gold" style="bottom: 96px"></span>
+  <span class="p mandala mandala--sm" style="left:-80px; top:-80px"></span>
+  <span class="p mandala mandala--sm" style="left:auto; right:-80px; top:-80px"></span>
+  <span class="p mandala mandala--sm" style="top:auto; left:-80px; bottom:-80px"></span>
+  <span class="p mandala mandala--sm" style="left:auto; top:auto; right:-80px; bottom:-80px"></span>
+  <span class="p" style="--src:url('/brand-assets/profile-pic/prints/elephant.svg'); width:150px; height:150px; left:190px; top:170px; rotate:-8deg"></span>
+  <span class="p" style="--src:url('/brand-assets/profile-pic/prints/lotus.svg'); width:130px; height:130px; left:475px; top:130px"></span>
+  <span class="p" style="--src:url('/brand-assets/profile-pic/prints/peacock.svg'); width:160px; height:160px; right:180px; top:160px; rotate:7deg"></span>
+  <span class="p" style="--src:url('/brand-assets/profile-pic/prints/kite.svg'); width:96px; height:96px; left:330px; top:190px; rotate:-14deg"></span>
+  <span class="p" style="--src:url('/brand-assets/profile-pic/prints/sun.svg'); width:104px; height:104px; right:330px; top:190px; rotate:10deg"></span>
+  <span class="p" style="--src:url('/brand-assets/profile-pic/prints/diya.svg'); width:120px; height:120px; left:190px; bottom:180px; rotate:6deg"></span>
+  <span class="p" style="--src:url('/brand-assets/profile-pic/prints/chai.svg'); width:96px; height:96px; left:335px; bottom:190px; rotate:-8deg"></span>
+  <span class="p" style="--src:url('/brand-assets/profile-pic/prints/mudra.svg'); width:110px; height:110px; left:485px; bottom:140px"></span>
+  <span class="p" style="--src:url('/brand-assets/profile-pic/prints/genda.svg'); width:96px; height:96px; right:335px; bottom:190px; rotate:12deg"></span>
+  <span class="p" style="--src:url('/brand-assets/profile-pic/prints/tabla.svg'); width:140px; height:140px; right:180px; bottom:170px; rotate:-6deg"></span>
+</div>
+<div class="stage">
+  <span class="hero__logo logo-wrap"><img class="logo logo--graffiti" src="/logo/SANKHYA%20Graffiti%20Comic%20Logo.png" alt="Sankhya"></span>
+</div>
+<script type="module">
+  import { initLogoJhumka } from '/src/brand/logo-jhumka.js';
+  if (new URLSearchParams(location.search).has('bg')) document.documentElement.classList.add('has-bg');
+  initLogoJhumka();
+  await Promise.all([...document.images].map((i) => i.decode()));
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

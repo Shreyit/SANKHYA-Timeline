@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/readme/hero.svg" width="1200" alt="Sankhya 2027 — Cultural diversity. LMRF, TISS Mumbai." />
+  <img src=".github/readme/hero.svg" width="1200" alt="The Sankhya 2027 wordmark with a gold bali through the S, on sindoor red with twinkling stars. Cultural diversity — LMRF, TISS Mumbai." />
 </p>
 
 <h1 align="center">Many roots. One Sankhya.</h1>
@@ -22,9 +22,9 @@
 </p>
 
 A **2027 landing page** themed Cultural diversity, a **volunteer drive** and a
-**2026 recap archive**. Indian folk pop-art stickers, a scroll-driven filmstrip,
-a document library and Sanku, the floating festival guide, share a small,
-modular JavaScript application. Volunteer applications are stored in
+**2026 recap archive**. Indian folk pop-art stickers, mehendi ornaments on
+aged paper, a scroll-driven filmstrip, a document library and Sanku, the
+floating festival guide, share a small, modular JavaScript application. Volunteer applications are stored in
 **Supabase** and confirmed by email; the site itself is static and hosted on
 **Vercel**.
 
@@ -60,7 +60,7 @@ The Register buttons open the volunteer drive (`fest.registerUrl` in
 | Page | What it contains |
 | :--- | :--- |
 | [Landing](index.html) | The 2027 cultural invitation, the two-day events list (tentative), and the convenors' contacts |
-| [Volunteer](volunteer.html) | The volunteer drive for BSASS and MSc Analytics: a six-step form, eight committee tiles and a live application card |
+| [Volunteer](volunteer.html) | The volunteer drive for BSASS and MSc Analytics: a six-step form, eight committee tiles and a live ID card that shows the 1st choice large and the 2nd beneath it |
 | [Recap](recap.html) | The Circle of Life archive, event filmstrip, festival statistics and sustainability reports |
 
 **Event snippets.** A gently waving, perforated filmstrip advances with desktop
@@ -75,10 +75,18 @@ LinkedIn. The two PDFs also have download links. A slim ISO 14064-3:2019 pill
 opens the official standard page.
 
 **Navigation and motion.** Paper-sticker navigation pills, quiet text reveals
-and two page curtains (a red mela panel with folk stickers, and the recap's
-forest green) run on the shared GSAP and Lenis clock. Sanku is a folk-art
-sticker that becomes a different animal or character in each section, with
-tips that follow you. Rive loads only on pages that request it.
+and two page curtains (a sindoor-red mela panel with folk stickers, and the
+recap's oxblood) run on the shared GSAP and Lenis clock. Sanku is a folk-art
+sticker that becomes a different animal in each section — owl, naag, peacock,
+horse, tiger, parrot and more — with tips that follow you ("Hide tips" stops
+them popping up; tapping Sanku always brings them back). Rive loads only on
+pages that request it.
+
+**Cultural layer.** The hero wordmark carries a mehendi pattern printed inside
+its letters and a twisted-gold bali pierced through the S. Swaying jhumkas,
+woven pattern bands and a mandala-stitched convenor card sit on paper-grain
+backgrounds; the marquee under the hero reads straight from the tentative
+line-up.
 
 ## Edit the content
 
@@ -205,11 +213,16 @@ src/style.css              Palette, layout, typography and responsive rules
 src/core/                  Environment, GSAP, Lenis and section tracking
 src/features/              Rendering, navigation, filmstrip and the volunteer form
 src/motion/                Scroll choreography and page transitions
-src/brand/                 Folk artifact stickers (SVG) and ornament glyphs
-src/fx/                    Sticker animations and the pointer-revealed artifact field
+src/brand/                 Folk artifact stickers (SVG), ornament glyphs and the hero logo's bali + inlay
+src/fx/                    Sticker animations, the pointer-revealed artifact field, off-screen pausing
 src/mascot/                Sanku, the sticker guide, and its section tips
 supabase/                  Edge Function, SQL migrations and set-up guide
 public/email/              Confirmation email artwork (PNG/JPG)
+public/ornaments/          Mehendi line ornaments (jhumkas, mandala, bands), used as CSS masks
+public/patterns/           Baked paper-grain tiles (paper-dusk, paper-soft)
+brand-assets/              Profile picture, committee icons and hero-logo exports (+ their renderers)
+brochure/                  The A3 event brochure (HTML source + PDF)
+scripts/                   Ornament, paper-texture, logo-inlay and README builders
 public/img/recap/events/   Event photographs and responsive copies
 public/reports/            Report PDFs and first-page previews
 design-kit/                Brand direction and component notes
@@ -223,9 +236,27 @@ small modules rather than separate applications.
 
 ## Brand and artwork
 
-**Crimson. Marigold. Indigo. Warm paper.** The landing page uses the supplied
-graffiti wordmark; the archive uses forest green and the owner's outlined
-recap reference, including its larger S and exact letter placement.
+**Sindoor red. Marigold. Indigo. Aged paper.** One deep red, `#8A1116`, runs
+the whole site (no bright poster red). The landing page uses the supplied
+graffiti wordmark with its mehendi inlay and bali; the archive sits on dusky
+parchment in oxblood and antique gold around the owner's outlined recap
+reference, including its larger S and exact letter placement.
+
+**Type.** Yeseva One for headings with Yatra One (Latin drawn with a
+Devanagari brush) for their accent words, Rozha One for the poster
+shout-outs, Fraunces for long statements, Tiro Devanagari Hindi for every
+Hindi word, and Geist for body and UI — all from Google Fonts.
+
+| Brand asset | Where |
+| :--- | :--- |
+| Profile picture (the S with a pierced jhumka) | [`brand-assets/profile-pic/`](brand-assets/profile-pic/) |
+| Committee icons for WhatsApp groups (1:1) | [`brand-assets/committee-icons/`](brand-assets/committee-icons/) |
+| Hero logo, transparent and on red (1:1) | [`brand-assets/hero-logo/`](brand-assets/hero-logo/) |
+| A3 event brochure | [`brochure/Sankhya-2027-Brochure-A3.pdf`](brochure/Sankhya-2027-Brochure-A3.pdf) |
+
+Each folder has the HTML source and a `render.mjs`
+(`npx -y -p playwright node <folder>/render.mjs`; the hero-logo one needs
+`npm run dev` running).
 
 | Guide | Purpose |
 | :--- | :--- |
@@ -243,7 +274,11 @@ do not claim a specific regional provenance.
 
 The landing hero, navbar and footer use the supplied
 `public/logo/SANKHYA Graffiti Comic Logo.png` with its native transparency.
-Only transparent canvas margins are cropped.
+Only transparent canvas margins are cropped. On the hero and footer,
+[`src/brand/logo-jhumka.js`](src/brand/logo-jhumka.js) adds the bali and the
+mehendi inlay (`public/logo/sankhya-inlay.webp`, recoloured per pixel in OKLab
+from the logo beneath it by `scripts/build-logo-inlay.py`). The artwork file
+itself is never changed.
 
 The recap SVG is derived from
 `scripts/logo/references/recap-wordmark-reference.png`.
@@ -256,7 +291,8 @@ No display font or raster wordmark is requested by the recap page.
 python3 -m pip install Pillow
 python3 scripts/logo/build_recap.py
 
-# Refresh the README artwork after changing the wordmark.
+# Refresh the README artwork after changing the wordmark
+# (re-export brand-assets/hero-logo first; needs Pillow).
 python3 scripts/build_readme_assets.py
 ```
 
@@ -277,10 +313,12 @@ the macOS system font directory by default.
   native behaviour.
 - The mascot starts after the transition clears. A 350ms font-ready fallback
   prevents the loading curtain from waiting indefinitely.
-- Large moving background ornaments and smoke filters are removed.
-  Small motif fields pause when settled, hidden or outside the viewport.
-- The README's SVG animations honour reduced motion and contain no scripts,
-  external fonts or embedded bitmaps.
+- Large moving background ornaments, blend modes and live SVG noise filters
+  are removed; paper grain is a baked image tile. Swaying jhumkas and small
+  motif fields pause when settled, hidden or outside the viewport.
+- The README's SVG animations (twinkling stars, a turning mandala, the
+  travelling rule) honour reduced motion and contain no scripts or external
+  fonts; the hero embeds the logo as a WebP.
 
 Check layouts at **320, 375, 768, 1024, 1440 and 1920px**, alongside keyboard
 navigation, reduced motion and the no-JavaScript document links.

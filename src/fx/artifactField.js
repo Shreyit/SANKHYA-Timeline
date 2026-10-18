@@ -51,7 +51,7 @@ export function mountArtifactField(root, canvas, { footer = false } = {}) {
   if (!ctx || !root) return { destroy() {} };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
-  const restInk = footer ? '#F4E7C3' : '#8B0F14';
+  const restInk = footer ? '#F4E7C3' : '#4E070B';
   let colour = [], mono = [], quiet = [];
   // text boxes in canvas coordinates
   const measureQuiet = () => {

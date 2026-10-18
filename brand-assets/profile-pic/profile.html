@@ -1,0 +1,121 @@
+<!doctype html>
+<!-- Sankhya profile picture (1:1) — the S from the wordmark with a gold jhumka
+     pierced through its lower-left tip, on the site's deep sindoor red with
+     single-colour folk prints. Rendered to PNG by render.mjs; open this file
+     in a browser to preview. Everything stays inside the central circle that
+     Instagram / LinkedIn / Gmail crop to. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sankhya profile picture</title>
+<style>
+  :root { --red: #8A1116; --print: #5C080C; --gold: #E9B95A; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; background: var(--red); }
+  .canvas { position: relative; width: 1080px; height: 1080px; overflow: hidden; isolation: isolate;
+    background:
+      radial-gradient(circle at 50% 46%, rgba(255,120,80,.16), transparent 46%),
+      radial-gradient(circle at 50% 50%, transparent 52%, rgba(30,2,4,.55) 100%),
+      url('../../public/patterns/paper-dusk.webp') 0 0 / 512px 512px,
+      var(--red); }
+
+  /* single-colour prints, like a block-printed cloth */
+  .p { position: absolute; background: var(--print); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+  .mandala { --src: url('../../public/ornaments/mandala.svg'); width: 900px; height: 900px; left: 90px; top: 90px; opacity: .55; }
+  .mandala--sm { width: 260px; height: 260px; opacity: .8; }
+  .band { position: absolute; left: 0; right: 0; height: 58px; background: var(--print); opacity: .85;
+    -webkit-mask: url('../../public/ornaments/band.svg') 0 0 / 48px 58px repeat-x; mask: url('../../public/ornaments/band.svg') 0 0 / 48px 58px repeat-x; }
+  .art { opacity: .9; }
+
+  /* a thin gold frame that sits just inside the circular crop */
+  .ring { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; pointer-events: none; }
+  .ring--1 { width: 1000px; height: 1000px; border: 3px solid var(--gold); opacity: .55; }
+  .ring--2 { width: 976px; height: 976px; border: 3px dotted var(--gold); opacity: .45; }
+
+  /* the S and its jhumka */
+  .mark { position: absolute; left: 50%; top: 50%; width: 520px; translate: -50% -52%; isolation: isolate; }
+  .mark img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 26px rgba(25,2,4,.55)) drop-shadow(0 4px 6px rgba(25,2,4,.4)); }
+  /* pierce point in s-mark.png px (577 × 711): 111, 644 — inside the lower-left tip */
+  .jh { position: absolute; left: calc(111 / 577 * 100%); top: calc(644 / 711 * 100%); width: 112px; translate: -50% -5.7%; transform-origin: 50% 5.7%; rotate: 4deg; }
+  .jh svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .jh--back { z-index: -1; }
+  .jh--front { filter: drop-shadow(2px 6px 5px rgba(25,2,4,.5)); }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <span class="p mandala"></span>
+
+  <!-- woven bands top and bottom (outside the circle's widest part) -->
+  <span class="band" style="top: 18px"></span>
+  <span class="band" style="bottom: 18px"></span>
+
+  <!-- folk prints scattered round the S -->
+  <span class="p art" style="--src:url('prints/elephant.svg'); width:150px; height:150px; left:118px; top:250px; rotate:-8deg"></span>
+  <span class="p art" style="--src:url('prints/peacock.svg'); width:160px; height:160px; right:110px; top:236px; rotate:7deg"></span>
+  <span class="p art" style="--src:url('prints/lotus.svg'); width:120px; height:120px; left:460px; top:96px"></span>
+  <span class="p art" style="--src:url('prints/diya.svg'); width:116px; height:116px; left:150px; bottom:262px; rotate:6deg"></span>
+  <span class="p art" style="--src:url('prints/tabla.svg'); width:130px; height:130px; right:136px; bottom:250px; rotate:-6deg"></span>
+  <span class="p art" style="--src:url('prints/kite.svg'); width:96px; height:96px; left:278px; top:132px; rotate:-14deg"></span>
+  <span class="p art" style="--src:url('prints/sun.svg'); width:104px; height:104px; right:262px; top:120px; rotate:10deg"></span>
+  <span class="p art" style="--src:url('prints/fish.svg'); width:104px; height:104px; left:78px; top:480px; rotate:-20deg"></span>
+  <span class="p art" style="--src:url('prints/camel.svg'); width:120px; height:120px; right:70px; top:470px"></span>
+  <span class="p art" style="--src:url('prints/chai.svg'); width:88px; height:88px; left:300px; bottom:120px; rotate:-8deg"></span>
+  <span class="p art" style="--src:url('prints/mudra.svg'); width:96px; height:96px; left:492px; bottom:96px"></span>
+  <span class="p art" style="--src:url('prints/genda.svg'); width:92px; height:92px; right:300px; bottom:118px; rotate:12deg"></span>
+  <span class="p mandala mandala--sm" style="left:-70px; top:-70px"></span>
+  <span class="p mandala mandala--sm" style="right:-70px; left:auto; top:-70px"></span>
+  <span class="p mandala mandala--sm" style="left:-70px; top:auto; bottom:-70px"></span>
+  <span class="p mandala mandala--sm" style="right:-70px; left:auto; top:auto; bottom:-70px"></span>
+
+  <span class="ring ring--1"></span>
+  <span class="ring ring--2"></span>
+
+  <div class="mark">
+    <span class="jh jh--back" id="jh-back"></span>
+    <img src="s-mark.png" alt="Sankhya S">
+    <span class="jh jh--front" id="jh-front"></span>
+  </div>
+</div>
+
+<script>
+  // jhumka, viewBox 0 0 40 88; pierced through the top of its little hook (20 5)
+  const defs = `<defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF2B8"/><stop offset=".32" stop-color="#F6CB45"/><stop offset=".68" stop-color="#D3900F"/><stop offset="1" stop-color="#8C5507"/></linearGradient>
+    <linearGradient id="dome" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#FFF0B0"/><stop offset=".35" stop-color="#F2C23C"/><stop offset=".75" stop-color="#C9850C"/><stop offset="1" stop-color="#8A5206"/></linearGradient>
+    <radialGradient id="b" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF4C4"/><stop offset=".45" stop-color="#EDB52C"/><stop offset="1" stop-color="#9A5F08"/></radialGradient>
+    <radialGradient id="p" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F3EAD6"/><stop offset="1" stop-color="#B9A684"/></radialGradient>
+  </defs>`;
+  const wire = (d) => `<path d="${d}" fill="none" stroke="#2E1C03" stroke-width="2.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="url(#g)" stroke-width="1.7" stroke-linecap="round"/>`;
+  // hook: a small ring through the S — whole ring behind, the left/bottom in front
+  const hookBack = wire('M20 5 a5.5 5.5 0 1 1 0 11 a5.5 5.5 0 1 1 0 -11');
+  const hookFront = `<ellipse cx="20" cy="5" rx="1.6" ry="1" fill="#000" opacity=".6"/>` + wire('M25.4 11.5 A5.5 5.5 0 1 1 20 5');
+  let drops = '';
+  for (let i = 0; i < 9; i++) {
+    const x = 6 + i * 3.5;
+    drops += `<path d="M${x} 63.5 V67" stroke="#6B4106" stroke-width=".6"/><circle cx="${x}" cy="68.6" r="1.55" fill="url(#p)" stroke="#7D6A4A" stroke-width=".3"/>`;
+  }
+  let ribs = '';
+  for (let i = 1; i < 10; i++) {
+    const t = i / 10, x = 5 + 30 * t, y = 60 - 24 * Math.sin(Math.PI * t) ** .7;
+    ribs += `<path d="M${(20 + (x - 20) * .55).toFixed(1)} ${(60 - (60 - y) * .55).toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#8A5206" stroke-width=".45" opacity=".7"/>`;
+  }
+  const body = `
+    <path d="M20 16.3 V27" stroke="#6B4106" stroke-width=".9"/>
+    <circle cx="20" cy="20.5" r="2.2" fill="url(#b)" stroke="#4A2C05" stroke-width=".35"/>
+    <path d="M4 60 C4 27, 36 27, 36 60 Z" fill="url(#dome)" stroke="#3A2304" stroke-width=".7"/>
+    <path d="M13.5 33.5 Q20 24 26.5 33.5 Z" fill="url(#dome)" stroke="#4A2C05" stroke-width=".45"/>
+    <circle cx="20" cy="30.4" r="1.05" fill="#C1272D"/>
+    ${ribs}
+    <path d="M10 60 C10 37, 30 37, 30 60" fill="none" stroke="#8A5206" stroke-width=".5"/>
+    <path d="M14.5 60 C14.5 47, 25.5 47, 25.5 60" fill="none" stroke="#C1272D" stroke-width="1.1"/>
+    <path d="M7.4 45 Q10.5 37.5 17 35.8" fill="none" stroke="#FFF8D8" stroke-width=".7" stroke-linecap="round" opacity=".85"/>
+    <rect x="3.5" y="59.2" width="33" height="4.3" rx="1.6" fill="url(#g)" stroke="#3A2304" stroke-width=".5"/>
+    ${Array.from({ length: 11 }, (_, i) => `<circle cx="${(5.5 + i * 2.9).toFixed(1)}" cy="61.35" r=".75" fill="#FFF0B0" opacity=".9"/>`).join('')}
+    ${drops}`;
+  const svg = (inner) => `<svg viewBox="0 0 40 88" aria-hidden="true">${defs}${inner}</svg>`;
+  document.getElementById('jh-back').innerHTML = svg(hookBack);
+  document.getElementById('jh-front').innerHTML = svg(hookFront + body);
+</script>
+</body>
+</html>

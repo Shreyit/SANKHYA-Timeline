@@ -17,7 +17,7 @@ export function initMotion() {
   // Marquee, reacting to scroll velocity
   const track = $('[data-marquee]');
   if (track) {
-    const loop = gsap.to(track, { xPercent: -50, duration: 40, ease: 'none', repeat: -1 });
+    const loop = gsap.to(track, { xPercent: -50, duration: 90, ease: 'none', repeat: -1 });
     ScrollTrigger.create({
       onUpdate: (self) => {
         const v = gsap.utils.clamp(-4, 4, self.getVelocity() / 400);
@@ -74,7 +74,7 @@ export function initMotion() {
   }
 
   // Footer mark: slides in from the left like a car crossing the line
-  if ($('.footer__mark')) gsap.from('.footer__mark .logo', {
+  if ($('.footer__mark')) gsap.from('.footer__mark .logo-wrap', {
     xPercent: -30, opacity: 0, duration: 1.2, ease: 'expo.out', clearProps: 'opacity,transform',
     scrollTrigger: { trigger: '.footer__mark', start: 'top 95%', once: true },
   });

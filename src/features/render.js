@@ -1,9 +1,8 @@
 // Renders data-driven blocks (stats, event photographs, core team…) from data.js.
 import { gsap, ScrollTrigger, SplitText } from '../core/gsap.js';
 import { $, $$, reduce, finePointer, esc, pad2 } from '../core/env.js';
-import { fest, marquee, recap, core, culture, lineup } from '../data.js';
+import { fest, recap, core, culture, lineup } from '../data.js';
 import { COMMITTEES } from './volunteer-options.js';
-import { glyphSvg } from '../brand/artifacts.js';
 
 /* ── Render content from data.js ───────────────────────
    Every block is guarded: index.html and recap.html share this bundle but
@@ -17,7 +16,11 @@ export function render() {
 
   const mq = $('[data-marquee]');
   if (mq) {
-    const group = marquee.map((m) => `<span class="marquee__item">${esc(m)}</span>${glyphSvg('bloom', 'marquee__sep')}`).join('');
+    // every event in the tentative line-up ("A or B" becomes two), with a
+    // mehendi ornament between each
+    const events = lineup.days.flatMap((d) => d.items.flatMap((i) => i.split(/\s+or\s+/)));
+    const orns = ['jhumka-sm', 'mandala', 'pendant'];
+    const group = events.map((m, i) => `<span class="marquee__item">${esc(m)}</span><span class="orn orn--${orns[i % orns.length]} marquee__sep" aria-hidden="true"></span>`).join('');
     mq.innerHTML = `<div class="marquee__group">${group}</div><div class="marquee__group">${group}</div>`;
   }
 
@@ -84,6 +87,7 @@ export function render() {
     ${m.phone ? `<a class="reach" href="tel:${esc(m.phone)}" data-cursor="Call ${esc(m.name.split(' ')[0])}">${phone}<span>${esc(showPhone(m.phone))}</span></a>` : ''}`;
   const lead = (m) => `
     <li class="lead">
+      <span class="orn orn--mandala lead__orn" aria-hidden="true"></span>
       ${face(m)}
       <span class="lead__who"><b>${esc(m.name)}</b><span>${esc(m.role)}</span></span>
       <span class="lead__reach">${reach(m)}</span>

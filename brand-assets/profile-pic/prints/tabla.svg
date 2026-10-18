@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" stroke="#000"  viewBox="-8 -8 136 136" aria-hidden="true" focusable="false" data-artifact="tabla">
+    
+    <g ><g stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M10 68 Q11 104 39 104 Q67 104 68 68 Z" fill="none"/>
+      <path d="M18 80 Q39 88 60 80" fill="none" stroke="#000" stroke-width="2" opacity=".55"/>
+      <path d="M72 48 L106 48 L103 104 L75 104 Z" fill="none"/>
+      <path d="M76 50 L75 100" stroke="#000" stroke-width="1.4"/><path d="M82.2 50 L81.1 100" stroke="#000" stroke-width="1.4"/><path d="M88.4 50 L87.2 100" stroke="#000" stroke-width="1.4"/><path d="M94.6 50 L93.3 100" stroke="#000" stroke-width="1.4"/><path d="M100.8 50 L99.4 100" stroke="#000" stroke-width="1.4"/>
+      <rect x="73" y="84" width="6" height="9" rx="1.5" fill="none" stroke-width="1.2"/><rect x="81" y="84" width="6" height="9" rx="1.5" fill="none" stroke-width="1.2"/><rect x="89" y="84" width="6" height="9" rx="1.5" fill="none" stroke-width="1.2"/><rect x="97" y="84" width="6" height="9" rx="1.5" fill="none" stroke-width="1.2"/>
+      <ellipse cx="89" cy="104" rx="15" ry="4" fill="#000"/>
+    </g>
+    <g  stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="39" cy="68" rx="29" ry="8" fill="#000"/><ellipse cx="33" cy="68" rx="9" ry="3.2" fill="#000"/>
+      <ellipse cx="89" cy="48" rx="17" ry="5.2" fill="#000"/><ellipse cx="89" cy="48" rx="6.4" ry="2" fill="#000"/>
+    </g></g>
+    <g ><g  opacity="0" fill="none" style="stroke:var(--fx-ink,#1E1412)" stroke-width="2" stroke-linecap="round">
+      <path d="M30 52 Q24 44 30 36"/><path d="M40 50 Q36 40 42 32"/><path d="M92 36 Q98 28 92 20"/><path d="M84 36 Q80 28 84 22"/></g></g>
+  </svg>

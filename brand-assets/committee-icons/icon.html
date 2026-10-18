@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Sankhya committee icon (1:1) for WhatsApp community groups.
+     icon.html?c=<committee id>. The committee's own folk sticker (the same
+     one the site uses), large, in a gold-rimmed medallion on the
+     profile-picture background.
+     Everything sits inside the circle WhatsApp crops to. Rendered by render.mjs. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sankhya committee icon</title>
+<style>
+  :root { --red: #8A1116; --print: #5C080C; --gold: #E9B95A; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; background: var(--red); }
+  .canvas { position: relative; width: 1080px; height: 1080px; overflow: hidden; isolation: isolate;
+    background:
+      radial-gradient(circle at 50% 44%, rgba(255,150,90,.2), transparent 42%),
+      radial-gradient(circle at 50% 50%, transparent 52%, rgba(30,2,4,.55) 100%),
+      url('../../public/patterns/paper-dusk.webp') 0 0 / 512px 512px,
+      var(--red); }
+  .p { position: absolute; background: var(--print); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+  .mandala { --src: url('../../public/ornaments/mandala.svg'); width: 900px; height: 900px; left: 90px; top: 90px; opacity: .55; }
+  .mandala--sm { width: 260px; height: 260px; opacity: .8; }
+  .band { position: absolute; left: 0; right: 0; height: 58px; background: var(--print); opacity: .85;
+    -webkit-mask: url('../../public/ornaments/band.svg') 0 0 / 48px 58px repeat-x; mask: url('../../public/ornaments/band.svg') 0 0 / 48px 58px repeat-x; }
+  .ring { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; pointer-events: none; }
+  .ring--1 { width: 1000px; height: 1000px; border: 3px solid var(--gold); opacity: .55; }
+  .ring--2 { width: 976px; height: 976px; border: 3px dotted var(--gold); opacity: .45; }
+  /* the medallion: a gold-beaded rim, a ring of rangoli petals, cream centre */
+  .petals { position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; translate: -50% -50%; }
+  .medal { position: absolute; left: 50%; top: 50%; width: 740px; height: 740px; translate: -50% -50%; border-radius: 50%;
+    background: radial-gradient(circle at 40% 34%, #FFF8E8, #F4E3BE 62%, #E4C995);
+    box-shadow: 0 30px 60px rgba(25,2,4,.55), 0 0 0 14px #8A1116, 0 0 0 20px var(--gold), 0 0 0 26px #5C080C; }
+  .medal::before { content: ''; position: absolute; inset: 30px; border-radius: 50%; border: 3px dashed rgba(138,17,22,.32); }
+  .medal::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #8A1116; opacity: .07;
+    -webkit-mask: url('../../public/ornaments/mandala.svg') center / 92% no-repeat; mask: url('../../public/ornaments/mandala.svg') center / 92% no-repeat; }
+  .art { position: absolute; left: 50%; top: 50%; width: 600px; translate: -50% -50%; filter: drop-shadow(0 14px 18px rgba(60,10,8,.35)); }
+  .art svg { display: block; width: 100%; height: auto; overflow: visible; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <span class="p mandala"></span>
+  <span class="band" style="top: 18px"></span>
+  <span class="band" style="bottom: 18px"></span>
+  <span class="p mandala mandala--sm" style="left:-70px; top:-70px"></span>
+  <span class="p mandala mandala--sm" style="right:-70px; top:-70px"></span>
+  <span class="p mandala mandala--sm" style="left:-70px; bottom:-70px"></span>
+  <span class="p mandala mandala--sm" style="right:-70px; bottom:-70px"></span>
+  <span class="ring ring--1"></span>
+  <span class="ring ring--2"></span>
+  <svg class="petals" id="petals" viewBox="0 0 900 900" aria-hidden="true"></svg>
+  <span class="medal"></span>
+  <div class="art" id="art"></div>
+</div>
+<script type="module">
+  import { artifactSvg } from '../../src/brand/artifacts.js';
+  import { COMMITTEES } from '../../src/features/volunteer-options.js';
+  const c = COMMITTEES.find((x) => x.id === new URLSearchParams(location.search).get('c')) || COMMITTEES[0];
+  document.getElementById('art').innerHTML = artifactSvg(c.artifact, { title: '' });
+  // a ring of gold rangoli petals and beads around the medallion
+  let ring = '';
+  for (let k = 0; k < 24; k++) {
+    const a = (k / 24) * Math.PI * 2, b = a + Math.PI / 24;
+    const p = (r, t) => `${(450 + r * Math.cos(t)).toFixed(1)} ${(450 + r * Math.sin(t)).toFixed(1)}`;
+    ring += `<path d="M${p(396, a - .08)} Q${p(436, a - .07)} ${p(446, a)} Q${p(436, a + .07)} ${p(396, a + .08)} Z" fill="#E9B95A" opacity=".9"/>`;
+    ring += `<circle cx="${(450 + 418 * Math.cos(b)).toFixed(1)}" cy="${(450 + 418 * Math.sin(b)).toFixed(1)}" r="5" fill="#E9B95A" opacity=".75"/>`;
+  }
+  document.getElementById('petals').innerHTML = ring;
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
