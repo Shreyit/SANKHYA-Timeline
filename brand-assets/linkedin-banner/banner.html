@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- Sankhya LinkedIn banner. banner.html?w=1128&h=191 (company page cover)
+     or ?w=1584&h=396 (personal profile background). The hero logo in the
+     middle, kept modest; the site's folk stickers fanned out left and right.
+     Served by Vite (imports /src); rendered by render.mjs. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sankhya LinkedIn banner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow: hidden; background: #8A1116; }
+  /* everything is sized in units of the banner height (--u = 1% of height) */
+  .banner { position: relative; width: var(--w); height: var(--h); overflow: hidden; --print: #5C080C; --gold: #E9B95A;
+    background:
+      radial-gradient(38% 90% at 50% 50%, rgba(255,140,90,.2), transparent 70%),
+      radial-gradient(120% 140% at 50% 50%, transparent 55%, rgba(30,2,4,.5)),
+      url('/patterns/paper-dusk.webp') 0 0 / calc(var(--u) * 260) auto, #8A1116; }
+  .band { position: absolute; left: 0; right: 0; height: calc(var(--u) * 9); background: var(--print); opacity: .9;
+    -webkit-mask: url('/ornaments/band.svg') 0 0 / calc(var(--u) * 7.45) calc(var(--u) * 9) repeat-x; mask: url('/ornaments/band.svg') 0 0 / calc(var(--u) * 7.45) calc(var(--u) * 9) repeat-x; }
+  .rule { position: absolute; left: 0; right: 0; height: max(1px, calc(var(--u) * .5)); background: var(--gold); opacity: .55; }
+  .mandala { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 150); aspect-ratio: 1; translate: -50% -50%; background: var(--print); opacity: .55;
+    -webkit-mask: url('/ornaments/mandala.svg') center / contain no-repeat; mask: url('/ornaments/mandala.svg') center / contain no-repeat; }
+  .logo { position: absolute; left: 50%; top: 47%; height: calc(var(--u) * 62); translate: -50% -50%; filter: drop-shadow(0 calc(var(--u) * 3) calc(var(--u) * 4) rgba(25,2,4,.55)); }
+  .tag { position: absolute; left: 0; right: 0; top: 80%; text-align: center; font: 600 calc(var(--u) * 5.6)/1 'Geist', Arial, sans-serif; letter-spacing: .32em; color: #F4E7C3; opacity: .9; }
+  .tag b { color: var(--gold); font-weight: 600; }
+  .st { position: absolute; translate: -50% -50%; filter: drop-shadow(0 calc(var(--u) * 1.5) calc(var(--u) * 2) rgba(25,2,4,.45)); }
+  .st svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .dot { position: absolute; width: calc(var(--u) * 2.4); aspect-ratio: 1; border-radius: 50%; background: var(--gold); opacity: .6; translate: -50% -50%; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="banner" id="b">
+  <span class="band" style="top: 2%"></span>
+  <span class="band" style="bottom: 2%"></span>
+  <span class="rule" style="top: 13%"></span>
+  <span class="rule" style="bottom: 13%"></span>
+  <span class="mandala"></span>
+  <img class="logo" src="logo.png" alt="Sankhya">
+  <p class="tag">CULTURAL DIVERSITY <b>·</b> TISS MUMBAI <b>·</b> 2027</p>
+</div>
+<script type="module">
+  import { artifactSvg } from '/src/brand/artifacts.js';
+  const q = new URLSearchParams(location.search);
+  const W = +q.get('w') || 1128, H = +q.get('h') || 191;
+  const b = document.getElementById('b');
+  b.style.cssText = `--w:${W}px;--h:${H}px;--u:${H / 100}px`;
+  // stickers fanned out each side, laid out in the free strip between the
+  // edge and the logo: [artifact, x (0 = edge … 1 = next to the logo), y (% of
+  // height), size (% of height), tilt]; mirrored for the right side
+  const L = [
+    ['peacock', .17, 52, 64, -6], ['tabla', .41, 34, 42, 8], ['diya', .43, 72, 38, -4],
+    ['elephant', .67, 52, 56, 5], ['kite', .91, 32, 36, -12], ['chai', .93, 70, 36, 6],
+  ];
+  const R = [
+    ['lotus', .17, 52, 58, 5], ['camel', .41, 33, 42, -6], ['mudra', .43, 70, 40, 8],
+    ['fish', .67, 52, 50, -8], ['sun', .91, 32, 38, 10], ['bell', .93, 70, 38, -6],
+  ];
+  const logo = document.querySelector('.logo');
+  const logoW = H * .62 * (logo.naturalWidth / logo.naturalHeight);
+  const side = W / 2 - logoW / 2 - H * .55;          // free strip each side
+  const fit = Math.min(1, side / (H * 1.6));          // the cover's strip is ~1.6 × its height
+  const put = ([name, x, y, s, r], dir) => {
+    const el = document.createElement('span');
+    el.className = 'st';
+    const px = x * side;
+    el.style.cssText = `left:${dir < 0 ? px : W - px}px;top:${y}%;width:${s * H / 100 * fit}px;rotate:${r * dir}deg`;
+    el.innerHTML = artifactSvg(name, { title: '' });
+    b.appendChild(el);
+  };
+  await logo.decode();
+  L.forEach((a) => put(a, -1));
+  R.forEach((a) => put(a, 1));
+  [side + H * .12, W - side - H * .12].forEach((x) => { const d = document.createElement('span'); d.className = 'dot'; d.style.cssText = `left:${x}px;top:50%`; b.appendChild(d); });
+  await Promise.all([...document.images].map((i) => i.decode()));
+  await document.fonts.ready;
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

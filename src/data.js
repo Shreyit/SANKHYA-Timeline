@@ -372,11 +372,33 @@ export const core = {
     { name: 'Shreyit Sinha', role: 'Convenor', email: 'm2024bsass027@stud.tiss.ac.in', phone: '+917759811300', photo: '' },
     { name: 'Ravi Pratap Singh', role: 'Convenor', email: 'm2024bsass022@stud.tiss.ac.in', phone: '+916392637140', photo: '' },
   ],
-  // committee heads, keyed by committee id (2–4 each once elected).
+  // committee heads, keyed by committee id.
   // A committee with no heads yet reads "Heads to be announced".
   heads: {
-    logistics: [], fashion: [], design: [], 'digital-media': [],
-    decor: [], stage: [], 'pr-sponsorship': [], prakriti: [],
+    logistics: [
+      { name: 'Jeel', phone: '+919512231208' },
+      { name: 'Yeshashwini', phone: '+919665528546' },
+    ],
+    fashion: [{ name: 'Arya', phone: '+918603996055' }],
+    design: [{ name: 'Utkarsh', phone: '+919850343055' }],
+    'digital-media': [{ name: 'Riya', phone: '+919606314422' }],
+    decor: [{ name: 'Merry', phone: '+919188783419' }],
+    stage: [{ name: 'Aarushi', phone: '+919372984001' }],
+    'pr-sponsorship': [
+      { name: 'Divy', phone: '+919454658280' },
+      { name: 'Yug', phone: '+918355915300' },
+    ],
+    prakriti: [],
   },
-  website: { name: 'Shreyit Sinha', role: 'Website maintainer', email: 'm2024bsass027@stud.tiss.ac.in', phone: '' },
+  // a committee run with a partner organisation instead of (or as well as)
+  // student heads. logo: a transparent image in public/partners/ ('' shows the name);
+  // scripts/build-partner-logo.py cleans one supplied on white
+  partners: {
+    prakriti: {
+      name: 'REVYVE', logo: '/partners/revyve.webp',
+      instagram: 'https://www.instagram.com/revyve.club',
+      linkedin: 'https://www.linkedin.com/company/revyveclub/',
+    },
+  },
+  website: { name: 'Shreyit Sinha', role: 'Website maintainer', email: 'm2024bsass027@stud.tiss.ac.in', phone: '', github: 'https://github.com/Shreyit' },
 };

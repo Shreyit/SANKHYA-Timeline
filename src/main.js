@@ -22,6 +22,7 @@ import { initArtifacts } from './fx/artifacts.js';
 import { initArtifactFields } from './fx/artifactField.js';
 import { initOffscreenPause } from './fx/offscreen.js';
 import { initLogoJhumka } from './brand/logo-jhumka.js';
+import { initFoilCards } from './fx/foil-card.js';
 import { initRive } from './rive/rive.js';
 import { initMascot } from './mascot/index.js';
 
@@ -29,6 +30,7 @@ import { initMascot } from './mascot/index.js';
    so the CSS-hidden intro states never flash for reduced-motion users. */
 
 render();
+initFoilCards();
 initScroll();
 const pageTransition = initPageTransitions();
 initNavState();
