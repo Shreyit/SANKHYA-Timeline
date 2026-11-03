@@ -82,7 +82,7 @@ export const SECTIONS = [
   },
   {
     key: 'vol-apply', artifact: 'fish', selector: '.vol-apply', label: 'Application', mood: 'curious',
-    tips: ['Use your TISS email, @stud.tiss.ac.in or @tiss.edu. Pick the ending from the menu.', 'Fashion designs and makes every outfit for the fashion show.', 'The Sustainability committee tracks our emissions and writes the GHG and sustainability reports.'],
+    tips: ['Use your TISS email, @stud.tiss.ac.in or @stud.tiss.edu. Pick the ending from the menu.', 'Fashion designs and makes every outfit for the fashion show.', 'The Sustainability committee tracks our emissions and writes the GHG and sustainability reports.'],
   },
   // ── both ─────────────────────────────────────────────
   {

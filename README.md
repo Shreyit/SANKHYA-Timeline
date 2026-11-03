@@ -162,7 +162,7 @@ stops the free project from pausing after seven quiet days.
 | Rule | Detail |
 | :--- | :--- |
 | Who can apply | BS Analytics & Sustainability Studies (BSASS) and MSc Analytics only |
-| Email | `@stud.tiss.ac.in` or `@tiss.edu`, picked from a menu |
+| Email | `@stud.tiss.ac.in` or `@stud.tiss.edu`, picked from a menu |
 | Batches | BSASS: 2023-27, 2024-28, 2025-29, 2026-30 · MSc: 2025-27, 2026-28 |
 | Committees | Logistics, Fashion, Design, Digital Media, Decor, Stage & Anchoring, PR & Sponsorship, Sustainability |
 | Second committee | BSASS 2024-28 may pick one or two (`committee`, `committee_2`); everyone else picks one |

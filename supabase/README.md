@@ -41,7 +41,7 @@ Row Level Security is on with no policies, so the public can neither read nor wr
 
 The rules live in `src/features/volunteer-options.js` (form), `functions/volunteer/index.ts` (server), and the CHECK constraints in the SQL (database).
 
-- The email must end in `@stud.tiss.ac.in` or `@tiss.edu`.
+- The email must end in `@stud.tiss.ac.in` or `@stud.tiss.edu`.
 - BSASS students pick batch 2023-27, 2024-28, 2025-29 or 2026-30. MSc Analytics students pick 2025-27 or 2026-28.
 - Each applicant picks one committee; BSASS 2024-28 may add a second choice (`committee_2`).
 - Only one application is allowed per email and per WhatsApp number.

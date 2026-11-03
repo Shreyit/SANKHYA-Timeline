@@ -153,7 +153,7 @@ flow = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="
 {box(440, 260, 320, 120, RED, 'SUPABASE · EDGE FUNCTION', 'quick-function', ['validates · blocks duplicates', 'replies, then sends the email'], ink='#FFF3D5')}
 {box(870, 260, 290, 120, PAPER, 'SUPABASE · POSTGRES', 'volunteers table', ['CHECK rules · row level security', 'view: volunteer_counts'])}
 {box(440, 480, 320, 120, PAPER, 'GMAIL SMTP', 'Confirmation email', ['folk-art letter, both choices', 'status saved in email_sent'])}
-{box(40, 480, 290, 120, PAPER, 'TISS INBOX', 'Applicant', ['@stud.tiss.ac.in / @tiss.edu'])}
+{box(40, 480, 290, 120, PAPER, 'TISS INBOX', 'Applicant', ['@stud.tiss.ac.in / @stud.tiss.edu'])}
 {box(870, 480, 290, 120, GRN, 'CONVENORS', 'Dashboard', ['Table Editor · Export CSV', 'status: selected / waitlisted'], ink='#FFF3D5')}
 {wire('w1', 'M185 166 V252', '1 · loads the page', 196, 214, 0, 1, anchor='start')}
 {wire('w2', 'M336 306 H432', '2 · POST', 384, 296, 1.2, 2.2)}

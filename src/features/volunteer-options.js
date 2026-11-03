@@ -1,7 +1,7 @@
 // Volunteer drive options. The same rules are enforced in
 // supabase/functions/volunteer/index.ts and the table's CHECK constraints
 // (supabase/migrations) — change all three together.
-export const EMAIL_DOMAINS = ['stud.tiss.ac.in', 'tiss.edu'];
+export const EMAIL_DOMAINS = ['stud.tiss.ac.in', 'stud.tiss.edu'];
 
 export const COURSES = [
   { id: 'bs-ass', label: 'BS Analytics & Sustainability Studies', short: 'BSASS', batches: ['2023-27', '2024-28', '2025-29', '2026-30'] },

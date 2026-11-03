@@ -9,7 +9,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import nodemailer from 'npm:nodemailer@6.9.16';
 
-const EMAIL_DOMAINS = ['stud.tiss.ac.in', 'tiss.edu'];
+const EMAIL_DOMAINS = ['stud.tiss.ac.in', 'stud.tiss.edu'];
 const COURSES: Record<string, { label: string; batches: string[] }> = {
   'bs-ass': { label: 'BS Analytics & Sustainability Studies', batches: ['2023-27', '2024-28', '2025-29', '2026-30'] },
   'msc-analytics': { label: 'MSc Analytics', batches: ['2025-27', '2026-28'] },
@@ -58,7 +58,7 @@ function validate(b: Record<string, unknown>): Application | string {
 
   const email = str('email').trim().toLowerCase();
   const [local, domain] = email.split('@');
-  if (!EMAIL_DOMAINS.includes(domain)) return 'Use your TISS email (@stud.tiss.ac.in or @tiss.edu).';
+  if (!EMAIL_DOMAINS.includes(domain)) return 'Use your TISS email (@stud.tiss.ac.in or @stud.tiss.edu).';
   if (!/^[a-z0-9](?:[a-z0-9._+-]{0,62}[a-z0-9])?$/.test(local)) return "That email address doesn't look right.";
 
   const course = COURSES[str('course')];

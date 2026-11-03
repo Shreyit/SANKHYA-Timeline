@@ -192,7 +192,7 @@ function initForm(form) {
     if (dom !== undefined) {
       local.value = u;
       if (EMAIL_DOMAINS.includes(dom)) domainSel.value = dom;
-      else if (dom) setErr('email', 'Use your TISS email — @stud.tiss.ac.in or @tiss.edu.');
+      else if (dom) setErr('email', 'Use your TISS email — @stud.tiss.ac.in or @stud.tiss.edu.');
     }
   });
 
