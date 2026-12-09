@@ -1,0 +1,21 @@
+name: Content change
+description: Update text, committees, events, partners or dates on the site.
+labels: [content]
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Paste the exact new text where you can.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Page or section
+      placeholder: Home → Core committee
+  - type: textarea
+    id: todo
+    attributes:
+      label: Checklist
+      description: Optional. Lines starting with "- [ ]" are copied into the PR.

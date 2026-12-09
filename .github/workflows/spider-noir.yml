@@ -1,0 +1,41 @@
+# spider-noir — implementation paperwork, no AI (see .github/scripts/spider-noir.mjs).
+# New issues get area labels. Assigning an issue, or labelling it spider-noir, creates a branch
+# issue-<n>-<slug>. The first push to that branch opens a draft PR that closes the issue.
+name: spider-noir
+
+on:
+  issues:
+    types: [opened, assigned, labeled]
+  push:
+    branches: ['issue-*']
+
+concurrency:
+  group: spider-noir-${{ github.event.issue.number || github.ref }}
+
+permissions:
+  contents: read
+
+jobs:
+  paperwork:
+    if: >-
+      github.event_name == 'push'
+      || github.event.action != 'labeled'
+      || github.event.label.name == 'spider-noir'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: spider-noir
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name == 'push' && 'push' || github.event.action }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          BRANCH: ${{ github.ref_name }}
+        run: node .github/scripts/spider-noir.mjs

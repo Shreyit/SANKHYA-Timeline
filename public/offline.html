@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reconnecting · Sankhya '27</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#8A1116" />
+  <link rel="icon" href="/logo/sankhya-popart-mark.svg" type="image/svg+xml" />
+  <!-- Served by sw.js when the institute's network answers with an error page.
+       It retries on its own, so a visitor never has to keep pressing reload. -->
+  <style>
+    :root { --red: #8A1116; --maroon: #5E0A0E; --sand: #F4E7C3; --cream: #FFF3D5; --yellow: #FFD129; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh; display: grid; place-items: center; padding: 32px 16px;
+      background: radial-gradient(ellipse at 50% 30%, #9C1419 0%, var(--red) 45%, var(--maroon) 100%);
+      color: var(--sand); font: 400 16px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      text-align: center;
+    }
+    main { width: min(100%, 620px); }
+    .kicker { margin: 0 0 20px; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--yellow); }
+    img { display: block; width: min(100%, 420px); height: auto; margin: 0 auto 28px; }
+    h1 { margin: 0; font: 600 clamp(28px, 6vw, 44px)/1.1 Georgia, serif; color: var(--cream); }
+    p.lede { margin: 16px auto 28px; max-width: 46ch; color: #F1DDB6; }
+    .status { margin: 0 0 24px; font-size: 14px; color: var(--yellow); min-height: 1.5em; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    button, a.btn {
+      display: inline-block; padding: 12px 22px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer;
+      text-decoration: none; border: 1.5px solid rgba(244,231,195,.55); background: none; color: var(--sand);
+    }
+    button.primary { background: var(--yellow); border-color: var(--yellow); color: #2A0D0F; }
+    button:hover, button:focus-visible, a.btn:hover, a.btn:focus-visible { border-color: var(--cream); outline: none; }
+    footer { margin-top: 40px; font-size: 13px; color: rgba(244,231,195,.7); }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">Reconnecting</p>
+    <img src="/logo/SANKHYA%20Graffiti%20Comic%20Logo.png" alt="Sankhya" width="1774" height="887" />
+    <h1>Just a moment, we're reconnecting.</h1>
+    <p class="lede">The institute's network gave us a hiccup. This usually clears within a few seconds, and this page will reload itself.</p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <nav>
+      <button class="primary" id="retry" type="button">Try again now</button>
+      <a class="btn" id="mirror" href="https://sankhya-timeline.vercel.app/">Open backup link</a>
+    </nav>
+    <footer>Organised by the students of Analytics, TISS Mumbai · <a href="mailto:sankhya@tiss.ac.in">sankhya@tiss.ac.in</a></footer>
+  </main>
+  <script>
+    (function () {
+      var status = document.getElementById('status');
+      var mirror = document.getElementById('mirror');
+      mirror.href = 'https://sankhya-timeline.vercel.app' + location.pathname + location.search + location.hash;
+      document.getElementById('retry').onclick = function () { location.reload(); };
+
+      // 3s, 6s, 12s … capped at 30s; the attempt count survives the reloads.
+      var key = 'sankhya-reconnect', tries = 0;
+      try { tries = +sessionStorage.getItem(key) || 0; sessionStorage.setItem(key, tries + 1); } catch (e) {}
+      var left = Math.min(3 * Math.pow(2, tries), 30);
+      (function tick() {
+        status.textContent = 'Retrying in ' + left + 's…';
+        if (left-- <= 0) { location.reload(); return; }
+        setTimeout(tick, 1000);
+      })();
+    })();
+  </script>
+</body>
+</html>

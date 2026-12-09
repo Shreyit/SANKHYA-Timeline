@@ -1,0 +1,90 @@
+# ghost-protocol — release operations.
+# Actions → ghost-protocol → Run workflow on main with a version (v1.0.0). Starting it is the approval.
+#   1. prepare: release notes, co-author check, production build and smoke test.
+#   2. verify: Vercel already deploys every push to main, so this waits until the live site serves
+#      this commit (the sankhya-build meta tag) and its pages load.
+#   3. release: tags the commit and publishes the GitHub release. Nothing is pushed to main.
+# nights-watch opens an issue if any step fails.
+name: ghost-protocol
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, e.g. v1.0.0
+        required: true
+
+concurrency:
+  group: ghost-protocol
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    name: release checks
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: Release notes and co-author check
+        run: |
+          node .github/scripts/release-notes.mjs "${{ inputs.version }}" > release-notes.md
+          cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
+      - run: npm ci
+      - run: npm run build
+      - name: Smoke test
+        run: node .github/scripts/smoke.mjs dist
+      - uses: actions/upload-artifact@v5
+        with:
+          name: release-notes
+          path: release-notes.md
+
+  verify:
+    name: live site is this commit
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Wait for Vercel to serve ${{ github.sha }}
+        run: |
+          want="${GITHUB_SHA::7}"
+          # The vercel.app alias is the same production deployment and avoids TISS DNS.
+          for i in $(seq 1 40); do
+            live=$(curl -fsS https://sankhya-timeline.vercel.app/ | grep -o 'name="sankhya-build" content="[^"]*"' | sed 's/.*+\(.*\)"/\1/' || true)
+            echo "attempt $i: live build ${live:-unknown}, want $want"
+            [ "$live" = "$want" ] && break
+            [ "$i" = 40 ] && { echo "::error::The live site is not serving $want. Check the Vercel deployment, or release the commit that is live."; exit 1; }
+            sleep 15
+          done
+          for path in / /recap.html /volunteer.html; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://sankhya-timeline.vercel.app$path")
+            echo "$path → $code"; [ "$code" = 200 ] || exit 1
+          done
+          echo "Live site serves \`$want\`." >> "$GITHUB_STEP_SUMMARY"
+
+  release:
+    name: tag and publish
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v5
+        with:
+          name: release-notes
+      - name: Tag and publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '\n\n**Live:** https://sankhya.tiss.ac.in/ (build `%s`)\n' "${GITHUB_SHA::7}" >> release-notes.md
+          gh release create "${{ inputs.version }}" --target "$GITHUB_SHA" --title "Sankhya '27 site ${{ inputs.version }}" --notes-file release-notes.md

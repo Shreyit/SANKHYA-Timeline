@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 // dist/ is wiped on every build. This guard refuses to build if dist/ holds any
@@ -26,8 +26,19 @@ function protectDist() {
   };
 }
 
+// Stamps each page with the package version and the commit Vercel built, so
+// ghost-protocol can confirm a release is the one actually live.
+function buildStamp() {
+  const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
+  const sha = (process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || 'local').slice(0, 7);
+  return {
+    name: 'build-stamp',
+    transformIndexHtml: () => [{ tag: 'meta', attrs: { name: 'sankhya-build', content: `${version}+${sha}` }, injectTo: 'head' }],
+  };
+}
+
 export default defineConfig({
-  plugins: [protectDist()],
+  plugins: [protectDist(), buildStamp()],
   build: {
     // three.js ships as one ~570 kB chunk; it is lazy-loaded at idle (mascot/), never on first paint
     chunkSizeWarningLimit: 600,
