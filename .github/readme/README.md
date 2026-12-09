@@ -6,6 +6,9 @@ The hero embeds the site's hero logo (exported to
 twinkling stars and a turning mandala. All other artwork is native SVG
 geometry and text.
 
+`tagline.svg` sets "Students of Analytics" in gold on sindoor red, with a
+breathing halo and a shine that sweeps across the letters.
+
 `registration-flow.svg` and `three-locks.svg` draw the volunteer backend; a
 yellow token travels each step in order (SVG `animateMotion`). The rotating
 print accent, travelling rule and architecture connectors use CSS animation. `prefers-reduced-motion` disables them. No scripts, external

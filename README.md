@@ -4,8 +4,14 @@
 
 <h1 align="center">Many roots. One Sankhya.</h1>
 
+<p align="center">The annual cultural fest of the</p>
+
 <p align="center">
-  The annual cultural fest of the <a href="https://tiss.ac.in/view/11/projects/all-projects/labour-market-research-facility/">Labour Market Research Facility (LMRF)</a>,<br />
+  <img src=".github/readme/tagline.svg" width="560" alt="Students of Analytics" />
+</p>
+
+<p align="center">
+  <a href="https://tiss.ac.in/view/11/projects/all-projects/labour-market-research-facility/">Labour Market Research Facility (LMRF)</a>,<br />
   Tata Institute of Social Sciences, Mumbai.
 </p>
 
@@ -28,8 +34,10 @@ floating festival guide, share a small, modular JavaScript application. Voluntee
 **Supabase** and confirmed by email; the site itself is static and hosted on
 **Vercel**.
 
-Live: **[sankhya-timeline.vercel.app](https://sankhya-timeline.vercel.app)** ·
-volunteer drive: **[/volunteer.html](https://sankhya-timeline.vercel.app/volunteer.html)**
+Live: **[sankhya.tiss.ac.in](https://sankhya.tiss.ac.in/)** (TISS academic domain) ·
+volunteer drive: **[/volunteer.html](https://sankhya.tiss.ac.in/volunteer.html)** ·
+recap: **[/recap.html](https://sankhya.tiss.ac.in/recap.html)**<br />
+Backup server: **[sankhya-timeline.vercel.app](https://sankhya-timeline.vercel.app)**, the same site, if the TISS domain doesn't load.
 
 ## Quick start
 

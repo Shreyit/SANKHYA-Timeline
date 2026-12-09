@@ -192,4 +192,35 @@ locks = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role=
 {chips}
 </svg>"""
 (DEST / 'three-locks.svg').write_text(locks)
-print('Built README hero, stack, architecture, registration-flow and three-locks SVGs.')
+
+# "Students of Analytics": gold lettering on sindoor red. A soft halo breathes behind it and a
+# highlight sweeps across the letters; reduced motion leaves a steady glow.
+WORDS = 'Students of Analytics'
+gem = lambda x, d: f'<path class="tw" style="animation-delay:{d}s;transform-origin:{x}px 54px" d="M{x} 44 {x+6} 54 {x} 64 {x-6} 54z" fill="#FFD129"/>'
+tagline = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 108" role="img" aria-labelledby="tt">
+<title id="tt">Students of Analytics</title>
+<style>
+  .halo {{ animation:breathe 3.6s ease-in-out infinite; }}
+  .tw {{ animation:twinkle 3.6s ease-in-out infinite; }}
+  @keyframes breathe {{ 0%,100% {{ opacity:.45; }} 50% {{ opacity:1; }} }}
+  @keyframes twinkle {{ 0%,100% {{ opacity:.35;transform:scale(.6); }} 50% {{ opacity:1;transform:scale(1); }} }}
+  @media(prefers-reduced-motion:reduce) {{ .halo,.tw {{ animation:none;opacity:.8; }} .sweep {{ display:none; }} }}
+</style>
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C2"/><stop offset=".55" stop-color="#FFD129"/><stop offset="1" stop-color="#C9922F"/></linearGradient>
+  <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="glow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+  <clipPath id="letters"><text x="380" y="70" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="46" letter-spacing="1">{WORDS}</text></clipPath>
+</defs>
+<rect x="2" y="2" width="756" height="104" rx="52" fill="#8A1116" stroke="#E9B95A" stroke-width="2"/>
+<rect x="10" y="10" width="740" height="88" rx="44" fill="none" stroke="#E9B95A" stroke-opacity=".35" stroke-dasharray="2 6"/>
+{gem(52, 0)}{gem(708, 1.8)}
+<text class="halo" x="380" y="70" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="46" letter-spacing="1" fill="#FFD129" filter="url(#glow)">{WORDS}</text>
+<text x="380" y="70" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="46" letter-spacing="1" fill="url(#gold)">{WORDS}</text>
+<g clip-path="url(#letters)"><rect class="sweep" x="-160" y="0" width="140" height="108" fill="url(#shine)" transform="skewX(-20)">
+  <animate attributeName="x" values="-160;900;900" keyTimes="0;.55;1" dur="4.5s" repeatCount="indefinite"/></rect></g>
+</svg>'''
+(DEST / 'tagline.svg').write_text(tagline)
+print('Built README hero, stack, architecture, registration-flow, three-locks and tagline SVGs.')
