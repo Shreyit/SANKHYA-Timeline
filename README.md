@@ -4,8 +4,14 @@
 
 <h1 align="center">Many roots. One Sankhya.</h1>
 
+<p align="center">The annual cultural fest of the</p>
+
 <p align="center">
-  The annual cultural fest of the <a href="https://tiss.ac.in/view/11/projects/all-projects/labour-market-research-facility/">Labour Market Research Facility (LMRF)</a>,<br />
+  <img src=".github/readme/tagline.svg" width="560" alt="Students of Analytics" />
+</p>
+
+<p align="center">
+  <a href="https://tiss.ac.in/view/11/projects/all-projects/labour-market-research-facility/">Labour Market Research Facility (LMRF)</a>,<br />
   Tata Institute of Social Sciences, Mumbai.
 </p>
 
