@@ -58,3 +58,11 @@ Promise.race([
   ScrollTrigger.refresh();
   pageTransition.reveal().then(() => initMascot());
 });
+
+// The service worker rides out the institute's flaky DNS for returning
+// visitors (see public/sw.js). Reaching this line means the real site loaded,
+// so the reconnect page's back-off counter starts fresh next time.
+try { sessionStorage.removeItem('sankhya-reconnect'); } catch { /* storage blocked */ }
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}

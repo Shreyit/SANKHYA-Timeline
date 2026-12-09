@@ -304,6 +304,29 @@ the macOS system font directory by default.
 
 </details>
 
+## Uptime, error pages and repository bots
+
+**Error pages.** `public/404.html` is served by Vercel for unknown paths.
+Part of the TISS DNS (`ns2.tiss.edu`) still points `sankhya.tiss.ac.in` at an
+old institute server that answers *Bad Request (400)*, so a visit sometimes
+lands there. For anyone who has visited before, `public/sw.js` retries the
+request, serves the last good copy of the page, or shows `public/offline.html`,
+which reloads itself. Bump `VERSION` in `sw.js` when you change it.
+
+Five GitHub Actions run in `.github/workflows/`, with no AI:
+
+| Bot | Role | When | What it does |
+| :--- | :--- | :--- | :--- |
+| **ci** | Build check | Every push to `main` and every PR | Builds the site and runs a smoke test: pages load, unknown paths get the 404 page, the service worker ships, and every file the HTML references exists. |
+| **spider-noir** | Implementation | New issues; assigning an issue or labelling it `spider-noir`; pushes to `issue-*` branches | Labels issues by area. Creates `issue-<n>-<slug>` from `main` and comments how to check it out. The first push opens a draft PR that closes the issue and carries its checklist, then starts `ci` and gotham-sentinel on it. |
+| **gotham-sentinel** | Code review | Every PR and every push to `main` | Blocks co-author lines, env files, key-shaped strings (including Supabase service-role keys), `dist/` files, reference art, volunteer exports and files over 5 MB. Warns about edited migrations, edge-function changes, service-worker changes without a `VERSION` bump, lockfile drift and brochure PDFs without their source. |
+| **nights-watch** | Monitoring | Nightly at 02:00 IST, and after every `ci`, ghost-protocol and keep-Supabase-awake run on `main` | Asks every TISS nameserver where `sankhya.tiss.ac.in` points, loads the site, its pages, the 404 page and the vercel.app backup, and pings the volunteer function. Opens one issue per failing check or workflow, labels it `recurring-failure` from the second failure, and closes it on recovery. |
+| **ghost-protocol** | Releases | Actions → ghost-protocol → Run workflow on `main` with a version such as `v1.0.0` | Writes release notes from the commits since the last tag, refuses co-author lines, builds and smoke-tests, waits until Vercel serves that exact commit (the `sankhya-build` meta tag), then tags it and publishes the GitHub release. |
+
+Vercel still deploys every push to `main`; ghost-protocol marks a known-good
+version rather than deploying. Run any script locally with `DRY_RUN=1`, for
+example `DRY_RUN=1 node .github/scripts/site-watch.mjs`.
+
 ## Motion and accessibility
 
 - Reduced motion disables scroll choreography and the page curtain.

@@ -1,0 +1,27 @@
+name: Something is broken
+description: The site, the volunteer form or a page isn't working.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect? Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Page or link
+      placeholder: https://sankhya.tiss.ac.in/volunteer.html
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options: [Phone, Laptop / desktop, Tablet]
+  - type: textarea
+    id: todo
+    attributes:
+      label: Checklist for the fix
+      description: Optional. Lines starting with "- [ ]" are copied into the PR.
+      placeholder: "- [ ] Fix ...\n- [ ] Check on a phone"

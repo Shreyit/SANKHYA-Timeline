@@ -1,0 +1,21 @@
+name: Design or asset
+description: Brochures, posters, logos, banners, photos or a new visual.
+labels: [design]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What is needed?
+      description: Size (A3, A4, A5, LinkedIn banner …), where it's used, and the deadline.
+    validations:
+      required: true
+  - type: textarea
+    id: refs
+    attributes:
+      label: References or files
+      description: Drag in images, or link the source (Canva, Drive).
+  - type: textarea
+    id: todo
+    attributes:
+      label: Checklist
+      description: Optional. Lines starting with "- [ ]" are copied into the PR.

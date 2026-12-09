@@ -1,0 +1,56 @@
+# nights-watch — monitoring.
+# Nightly (02:00 IST) live checks: TISS DNS on every nameserver, the site and its 404 page on Vercel,
+# and the volunteer function (.github/scripts/site-watch.mjs). It also watches every ci, ghost-protocol
+# and keep-supabase-awake run on main. One issue per failing thing, closed on recovery.
+name: nights-watch
+
+on:
+  schedule:
+    - cron: '30 20 * * *' # 02:00 IST
+  workflow_dispatch:
+  workflow_run:
+    workflows: [ci, ghost-protocol, Keep Supabase awake]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  live-site:
+    name: live site checks
+    if: github.event_name != 'workflow_run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Check DNS, site and volunteer function
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/site-watch.mjs
+
+  watch-runs:
+    name: watch ${{ github.event.workflow_run.name }}
+    if: >-
+      github.event_name == 'workflow_run'
+      && github.event.workflow_run.head_branch == 'main'
+      && github.event.workflow_run.event != 'pull_request'
+      && github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Track result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WATCH_NAME: ${{ github.event.workflow_run.name }}
+          WATCH_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          WATCH_RUN_ID: ${{ github.event.workflow_run.id }}
+          WATCH_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: node .github/scripts/nights-watch.mjs
