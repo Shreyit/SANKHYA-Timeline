@@ -34,8 +34,10 @@ floating festival guide, share a small, modular JavaScript application. Voluntee
 **Supabase** and confirmed by email; the site itself is static and hosted on
 **Vercel**.
 
-Live: **[sankhya-timeline.vercel.app](https://sankhya-timeline.vercel.app)** ·
-volunteer drive: **[/volunteer.html](https://sankhya-timeline.vercel.app/volunteer.html)**
+Live: **[sankhya.tiss.ac.in](https://sankhya.tiss.ac.in/)** (TISS academic domain) ·
+volunteer drive: **[/volunteer.html](https://sankhya.tiss.ac.in/volunteer.html)** ·
+recap: **[/recap.html](https://sankhya.tiss.ac.in/recap.html)**<br />
+Backup server: **[sankhya-timeline.vercel.app](https://sankhya-timeline.vercel.app)**, the same site, if the TISS domain doesn't load.
 
 ## Quick start
 
